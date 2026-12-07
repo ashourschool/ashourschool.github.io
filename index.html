@@ -618,8 +618,11 @@
                 </div>
 
                 <!-- Existing Items List -->
-                <div class="glass-panel rounded-2xl p-6">
-                    <h3 class="text-base font-black mb-4">العناصر الحالية في المعرض (<span id="adm-pf-count">0</span>)</h3>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-black">العناصر الحالية في المعرض (<span id="adm-pf-count">0</span>)</h3>
+                        <span class="text-xs text-slate-400">اضغط <strong class="text-cyan-300">تعديل</strong> لتحديث أي عمل، أو <strong class="text-ashour-300">+ زود للفولدر</strong> لإضافة صور/فيديوهات لنفس العميل</span>
+                    </div>
                     <div id="adm-portfolio-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
             </div>
@@ -1402,6 +1405,75 @@
                 <button onclick="navigateMediaModal(1)" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-cyan-400 flex items-center gap-1.5">
                     <span data-i18n="next_item">التالي</span>
                     <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Portfolio Item Modal -->
+    <div id="admin-edit-pf-modal" class="hidden fixed inset-0 z-[75] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEditPortfolioModal()">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-cyan-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+                <h3 class="text-base sm:text-lg font-black text-cyan-300 flex items-center gap-2">
+                    <i data-lucide="edit-3" class="w-5 h-5"></i>
+                    <span>تعديل بيانات العمل في المعرض</span>
+                </h3>
+                <button type="button" onclick="closeEditPortfolioModal()" class="p-1.5 rounded-xl hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <input id="edit-pf-id" type="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">التصنيف الكبير</label>
+                    <select id="edit-pf-type" onchange="syncEditPortfolioSubcats()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
+                        <option value="photo">صور (Photos)</option>
+                        <option value="video">فيديوهات (Videos)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">التصنيف الفرعي</label>
+                    <select id="edit-pf-subcat" class="w-full px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm"></select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">اسم الفولدر / العميل (عربي)</label>
+                    <input id="edit-pf-folder-ar" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">Folder / Client Name (EN)</label>
+                    <input id="edit-pf-folder-en" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">عنوان العمل (عربي)</label>
+                    <input id="edit-pf-title-ar" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-slate-300">Item Title (EN)</label>
+                    <input id="edit-pf-title-en" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" />
+                </div>
+            </div>
+
+            <div class="space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div>
+                    <label class="block text-xs font-bold mb-1 text-cyan-300">رابط الصورة أو الفيديو (YouTube / MP4 / Image URL)</label>
+                    <input id="edit-pf-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" />
+                </div>
+                <div id="edit-pf-thumb-wrap">
+                    <label class="block text-xs font-bold mb-1 text-slate-300">رابط صورة الغلاف للفيديو (اختياري)</label>
+                    <input id="edit-pf-thumb" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" />
+                </div>
+                <div id="edit-pf-file-wrap">
+                    <label class="block text-xs font-bold mb-1 text-ashour-300">أو استبدال الصورة بملف جديد من جهازك</label>
+                    <input id="edit-pf-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-4 file:py-1.5 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white" />
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditPortfolioModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-white/30">إلغاء</button>
+                <button type="button" onclick="saveEditedPortfolioItem()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white hover:opacity-95">
+                    حفظ التعديلات على Firebase
                 </button>
             </div>
         </div>
@@ -3298,17 +3370,30 @@
             if (pfCount) pfCount.textContent = (siteData.portfolio || []).length;
             if (pfList) {
                 pfList.innerHTML = (siteData.portfolio || []).map(item => `
-                    <div class="glass-panel rounded-xl p-3 flex items-center justify-between gap-3 border border-white/10">
+                    <div class="glass-panel rounded-xl p-3 flex flex-col justify-between gap-3 border border-white/10">
                         <div class="flex items-center gap-3 min-w-0">
-                            <img src="${getItemThumbnail(item)}" alt="" class="w-12 h-12 rounded-lg object-cover shrink-0" />
-                            <div class="min-w-0">
-                                <div class="text-xs font-black truncate">${item.titleAr || item.titleEn}</div>
-                                <div class="text-[11px] text-cyan-300 truncate">${item.type === "photo" ? "صور" : "فيديو"} • ${item.subcat} • ${item.folderAr}</div>
+                            <img src="${getItemThumbnail(item)}" alt="" class="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/10" />
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-black truncate text-white">${item.titleAr || item.titleEn}</div>
+                                <div class="text-[11px] text-cyan-300 truncate mt-0.5">${item.type === "photo" ? "صور" : "فيديو"} • ${item.subcat}</div>
+                                <div class="text-[11px] text-slate-400 truncate">📁 ${item.folderAr}</div>
                             </div>
                         </div>
-                        <button onclick="deletePortfolioItem('${item.id}')" class="p-2 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600/40 shrink-0">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
+                        <div class="flex items-center justify-between gap-1.5 pt-2 border-t border-white/10">
+                            <button type="button" onclick="prefillAddToSameFolder('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-ashour-600/30 text-ashour-200 hover:bg-ashour-600/50 text-[11px] font-extrabold flex items-center gap-1" title="إضافة صور أو فيديوهات لنفس الفولدر">
+                                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                                <span>+ زود للفولدر</span>
+                            </button>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="openEditPortfolioModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg bg-cyan-600/25 text-cyan-300 hover:bg-cyan-600/45 text-[11px] font-extrabold flex items-center gap-1">
+                                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                    <span>تعديل</span>
+                                </button>
+                                <button type="button" onclick="deletePortfolioItem('${item.id}')" class="p-1.5 rounded-lg bg-rose-600/20 text-rose-300 hover:bg-rose-600/40 shrink-0" title="حذف">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                 `).join("");
             }
@@ -3503,6 +3588,109 @@
 
             populateAdminLists();
             await savePortfolioItemsToCollection(newlyCreatedItems);
+        };
+
+        window.prefillAddToSameFolder = function(id) {
+            const item = (siteData.portfolio || []).find(x => x.id === id);
+            if (!item) return;
+            const typeSel = document.getElementById("adm-pf-type");
+            if (typeSel) {
+                typeSel.value = item.type || "photo";
+                syncAdminSubcategories();
+            }
+            const subSel = document.getElementById("adm-pf-subcat");
+            if (subSel) subSel.value = item.subcat || "events";
+            const fAr = document.getElementById("adm-pf-folder-ar");
+            const fEn = document.getElementById("adm-pf-folder-en");
+            const tAr = document.getElementById("adm-pf-title-ar");
+            const tEn = document.getElementById("adm-pf-title-en");
+            if (fAr) fAr.value = item.folderAr || "";
+            if (fEn) fEn.value = item.folderEn || "";
+            if (tAr) tAr.value = "";
+            if (tEn) tEn.value = "";
+            document.getElementById("admin-panel-portfolio")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast(`تم تجهيز الفولدر "${item.folderAr}" — أضف الصور أو الفيديوهات الجديدة الآن`);
+        };
+
+        window.syncEditPortfolioSubcats = function(selectedSub = null) {
+            const type = document.getElementById("edit-pf-type")?.value || "photo";
+            const subSel = document.getElementById("edit-pf-subcat");
+            const thumbWrap = document.getElementById("edit-pf-thumb-wrap");
+            const fileWrap = document.getElementById("edit-pf-file-wrap");
+            if (thumbWrap) thumbWrap.classList.toggle("hidden", type !== "video");
+            if (fileWrap) fileWrap.classList.toggle("hidden", type !== "photo");
+
+            const subs = type === "photo" ? PHOTO_SUBCATS : VIDEO_SUBCATS;
+            if (subSel) {
+                subSel.innerHTML = subs.map(s => `<option value="${s.id}">${s.ar} (${s.en})</option>`).join("");
+                if (selectedSub && subs.some(s => s.id === selectedSub)) {
+                    subSel.value = selectedSub;
+                }
+            }
+        };
+
+        window.openEditPortfolioModal = function(id) {
+            const item = (siteData.portfolio || []).find(x => x.id === id);
+            if (!item) return;
+            document.getElementById("edit-pf-id").value = item.id;
+            document.getElementById("edit-pf-type").value = item.type || "photo";
+            syncEditPortfolioSubcats(item.subcat);
+            document.getElementById("edit-pf-folder-ar").value = item.folderAr || "";
+            document.getElementById("edit-pf-folder-en").value = item.folderEn || "";
+            document.getElementById("edit-pf-title-ar").value = item.titleAr || "";
+            document.getElementById("edit-pf-title-en").value = item.titleEn || "";
+            document.getElementById("edit-pf-url").value = item.url || "";
+            document.getElementById("edit-pf-thumb").value = item.thumb || "";
+            const fileInp = document.getElementById("edit-pf-file");
+            if (fileInp) fileInp.value = "";
+
+            document.getElementById("admin-edit-pf-modal")?.classList.remove("hidden");
+            if (window.lucide) window.lucide.createIcons();
+        };
+
+        window.closeEditPortfolioModal = function() {
+            document.getElementById("admin-edit-pf-modal")?.classList.add("hidden");
+        };
+
+        window.saveEditedPortfolioItem = async function() {
+            const id = document.getElementById("edit-pf-id")?.value;
+            const idx = (siteData.portfolio || []).findIndex(x => x.id === id);
+            if (idx === -1) return;
+
+            const oldItem = siteData.portfolio[idx];
+            const type = document.getElementById("edit-pf-type")?.value || oldItem.type;
+            const subcat = document.getElementById("edit-pf-subcat")?.value || oldItem.subcat;
+            const folderAr = document.getElementById("edit-pf-folder-ar")?.value.trim() || oldItem.folderAr;
+            const folderEn = document.getElementById("edit-pf-folder-en")?.value.trim() || folderAr;
+            const titleAr = document.getElementById("edit-pf-title-ar")?.value.trim() || folderAr;
+            const titleEn = document.getElementById("edit-pf-title-en")?.value.trim() || titleAr;
+            let url = document.getElementById("edit-pf-url")?.value.trim() || oldItem.url;
+            const thumb = document.getElementById("edit-pf-thumb")?.value.trim() || "";
+
+            const newFile = document.getElementById("edit-pf-file")?.files?.[0];
+            if (type === "photo" && newFile) {
+                url = await fileToCompressedDataUrl(newFile);
+            }
+
+            const updatedItem = {
+                ...oldItem,
+                type,
+                subcat,
+                folderAr,
+                folderEn,
+                titleAr,
+                titleEn,
+                url,
+                thumb: type === "video" ? thumb : "",
+                order: oldItem.order || Date.now()
+            };
+
+            siteData.portfolio[idx] = updatedItem;
+            closeEditPortfolioModal();
+            populateAdminLists();
+            renderPortfolio();
+            await savePortfolioItemsToCollection([updatedItem]);
+            showToast("تم تعديل وحفظ العمل بنجاح");
         };
 
         window.deletePortfolioItem = async function(id) {
