@@ -1431,6 +1431,7 @@
         let isFirebaseReady = false;
         let currentAdminUser = null;
         let cloudPortfolioDocs = [];
+        let legacyConfigPortfolio = [];
         let hasCloudPortfolioLoaded = false;
 
         const PHOTO_SUBCATS = [
@@ -1609,7 +1610,7 @@
         let currentMediaType = "photo";
         let currentSubcat = "events";
         let selectedFolderKey = null;
-        let folderViewMode = "motion"; // "motion" (side-by-side animated grid) or "3d" (coverflow stage)
+        let folderViewMode = "motion";
         let coverflowIndex = 0;
         let selectedTrainingPlaceId = null;
         let selectedTrainingSubTab = "photos";
@@ -2003,6 +2004,44 @@
             const msg = `طلب حجز جديد - ASHOUR SCHOOL\nالاسم: ${name}\nرقم التواصل: ${clientPhone}\nالخدمة: ${service}\nالتاريخ المقترح: ${date}\nالمكان: ${loc}\nملاحظات: ${notes}`;
             window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
         };
+
+        function normalizePortfolioItem(raw, idx = 0) {
+            if (!raw || typeof raw !== "object") return null;
+            const resolvedUrl = raw.url || raw.videoUrl || raw.link || raw.src || "";
+            const isVideo = raw.type === "video" || (!raw.type && /youtu\.be|youtube\.com|\.mp4|\.mov|\.webm/i.test(resolvedUrl));
+            const type = isVideo ? "video" : "photo";
+            const validSubs = (type === "photo" ? PHOTO_SUBCATS : VIDEO_SUBCATS).map(s => s.id);
+            const rawSub = String(raw.subcat || raw.category || "").toLowerCase();
+            const subcat = validSubs.includes(rawSub) ? rawSub : validSubs[0];
+            return {
+                ...raw,
+                id: raw.id || `migrated-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+                type,
+                subcat,
+                folderAr: (raw.folderAr || raw.clientAr || raw.folder || "أعمال عامة").trim(),
+                folderEn: (raw.folderEn || raw.clientEn || raw.folderAr || "General Works").trim(),
+                titleAr: (raw.titleAr || raw.title || raw.folderAr || "عمل").trim(),
+                titleEn: (raw.titleEn || raw.titleAr || raw.title || "Work").trim(),
+                url: resolvedUrl,
+                thumb: raw.thumb || raw.thumbnail || ""
+            };
+        }
+
+        function mergeAllPortfolioSources() {
+            const byId = new Map();
+            const seenUrls = new Set();
+            [...cloudPortfolioDocs, ...legacyConfigPortfolio].forEach((raw, idx) => {
+                const item = normalizePortfolioItem(raw, idx);
+                if (!item || !item.url) return;
+                const dedupKey = `${item.type}__${item.folderAr}__${item.url}`;
+                if (byId.has(item.id) || seenUrls.has(dedupKey)) return;
+                byId.set(item.id, item);
+                seenUrls.add(dedupKey);
+            });
+            const merged = Array.from(byId.values());
+            merged.sort((a, b) => (b.order || 0) - (a.order || 0));
+            return merged;
+        }
 
         function getYouTubeId(url = "") {
             const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
@@ -3032,6 +3071,20 @@
             });
         }
 
+        async function migrateLegacyPortfolioIfNeeded() {
+            if (!isFirebaseReady || !db || !currentAdminUser || !legacyConfigPortfolio.length) return;
+            const toMigrate = legacyConfigPortfolio.map((raw, idx) => normalizePortfolioItem(raw, idx)).filter(x => x && x.url);
+            if (!toMigrate.length) return;
+            try {
+                await savePortfolioItemsToCollection(toMigrate);
+                await setDoc(doc(db, "ashour_school", "main_config"), { portfolio: [] }, { merge: true });
+                legacyConfigPortfolio = [];
+                showToast("تم استعادة وترحيل كل فيديوهاتك وصورك القديمة بنجاح");
+            } catch (err) {
+                console.warn("Legacy portfolio migration error:", err);
+            }
+        }
+
         function initFirebaseBackend() {
             try {
                 const app = initializeApp(firebaseConfig);
@@ -3043,13 +3096,18 @@
                 onSnapshot(doc(db, "ashour_school", "main_config"), async (snap) => {
                     if (snap.exists()) {
                         const cloud = snap.data();
-                        const legacyPortfolio = Array.isArray(cloud.portfolio) ? cloud.portfolio : [];
+                        legacyConfigPortfolio = Array.isArray(cloud.portfolio) ? cloud.portfolio : [];
                         delete cloud.portfolio;
-                        siteData = { ...DEFAULT_DATA, ...cloud, portfolio: hasCloudPortfolioLoaded ? cloudPortfolioDocs : siteData.portfolio };
 
-                        if (legacyPortfolio.length > 0 && currentAdminUser && !hasCloudPortfolioLoaded) {
-                            await savePortfolioItemsToCollection(legacyPortfolio);
-                            await setDoc(doc(db, "ashour_school", "main_config"), { portfolio: [] }, { merge: true });
+                        const mergedPortfolio = mergeAllPortfolioSources();
+                        siteData = {
+                            ...DEFAULT_DATA,
+                            ...cloud,
+                            portfolio: mergedPortfolio.length ? mergedPortfolio : (hasCloudPortfolioLoaded ? DEMO_PORTFOLIO : siteData.portfolio)
+                        };
+
+                        if (legacyConfigPortfolio.length > 0 && currentAdminUser) {
+                            await migrateLegacyPortfolioIfNeeded();
                         }
 
                         applyLanguageTexts();
@@ -3064,9 +3122,9 @@
                     hasCloudPortfolioLoaded = true;
                     const items = [];
                     querySnap.forEach((d) => items.push({ id: d.id, ...d.data() }));
-                    items.sort((a, b) => (b.order || 0) - (a.order || 0));
                     cloudPortfolioDocs = items;
-                    siteData.portfolio = items.length ? items : DEMO_PORTFOLIO;
+                    const mergedPortfolio = mergeAllPortfolioSources();
+                    siteData.portfolio = mergedPortfolio.length ? mergedPortfolio : DEMO_PORTFOLIO;
                     try { localStorage.setItem("ashour_site_cache", JSON.stringify(siteData)); } catch (_) {}
                     renderPortfolio();
                     populateAdminLists();
@@ -3074,11 +3132,12 @@
                     console.warn("Portfolio collection snapshot notice:", err);
                 });
 
-                onAuthStateChanged(auth, (user) => {
+                onAuthStateChanged(auth, async (user) => {
                     currentAdminUser = user || null;
                     const emailEl = document.getElementById("admin-user-email");
                     if (user) {
                         if (emailEl) emailEl.textContent = `مسجل الدخول: ${user.email}`;
+                        await migrateLegacyPortfolioIfNeeded();
                         openAdminDashboard();
                     } else {
                         if (emailEl) emailEl.textContent = "غير مسجل الدخول";
@@ -3428,7 +3487,6 @@
                     newlyCreatedItems.push(newVid);
                 });
 
-                // Reset video inputs
                 const rowsWrap = document.getElementById("adm-video-rows");
                 if (rowsWrap) {
                     rowsWrap.innerHTML = `
@@ -3449,6 +3507,7 @@
 
         window.deletePortfolioItem = async function(id) {
             siteData.portfolio = (siteData.portfolio || []).filter(x => x.id !== id);
+            legacyConfigPortfolio = legacyConfigPortfolio.filter(x => x.id !== id);
             populateAdminLists();
             await removePortfolioItemFromCollection(id);
             showToast("تم حذف العنصر بنجاح");
@@ -3471,6 +3530,7 @@
         window.clearAllPortfolioItems = async function() {
             const oldIds = (siteData.portfolio || []).map(x => x.id);
             siteData.portfolio = [];
+            legacyConfigPortfolio = [];
             populateAdminLists();
             for (const id of oldIds) {
                 await removePortfolioItemFromCollection(id);
