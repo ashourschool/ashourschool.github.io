@@ -5,6 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي</title>
 
+    <!-- Primary SEO Meta Tags -->
+    <meta name="title" content="ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي" />
+    <meta name="description" content="ASHOUR SCHOOL — استوديو متخصص في التصوير السينمائي وإنتاج الفيديو والريلز وتغطية الإيفنتات والمدارس والشركات والحفلات والعقارات، مع تدريب عملي في موقعك." />
+    <meta name="keywords" content="ASHOUR SCHOOL, عاشور سكول, التدريب مع عاشور, تصوير سينمائي, إنتاج فيديو, تصوير إيفنتات, تصوير مدارس, تصوير عقارات, تصوير ريلز, مصور محترف, استوديو تصوير" />
+    <meta name="author" content="ASHOUR SCHOOL" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#6919b0" />
+    <link rel="canonical" href="https://ashourschool.github.io/" />
+
+    <!-- Favicon (ASHOUR SCHOOL Brand Mark) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%236919b0'/%3E%3Crect x='22' y='20' width='76' height='68' rx='14' fill='%23ffffff'/%3E%3Cpolygon points='49,38 78,54 49,70' fill='%236919b0'/%3E%3Ctext x='60' y='105' text-anchor='middle' fill='%23ffffff' font-family='Arial Black, sans-serif' font-weight='900' font-style='italic' font-size='15' letter-spacing='2'%3ESCHOOL%3C/text%3E%3C/svg%3E" />
+
+    <!-- Open Graph / Facebook / WhatsApp Preview Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ASHOUR SCHOOL" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:url" content="https://ashourschool.github.io/" />
+    <meta property="og:title" content="ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي" />
+    <meta property="og:description" content="إنتاج بصري بمستوى سينمائي.. من الفكرة حتى الشاشة. تصوير إيفنتات، مدارس، شركات، حفلات، عقارات، ريلز، وتدريب عملي في مكانك." />
+    <meta property="og:image" content="https://placehold.co/1200x630/20053b/ffffff?text=ASHOUR+SCHOOL+%7C+Cinematic+Production" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ASHOUR SCHOOL - استوديو التصوير والإنتاج السينمائي" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://ashourschool.github.io/" />
+    <meta name="twitter:title" content="ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي" />
+    <meta name="twitter:description" content="إنتاج بصري بمستوى سينمائي.. من الفكرة حتى الشاشة. استكشف معرض الأعمال واحجز مشروعك أو جلسة تدريب." />
+    <meta name="twitter:image" content="https://placehold.co/1200x630/20053b/ffffff?text=ASHOUR+SCHOOL+%7C+Cinematic+Production" />
+
+    <!-- Structured Data (Schema.org JSON-LD for Google Search) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfessionalService",
+      "name": "ASHOUR SCHOOL",
+      "alternateName": "عاشور سكول",
+      "url": "https://ashourschool.github.io/",
+      "description": "استوديو متخصص في التصوير السينمائي وإنتاج الفيديو والريلز وتغطية الفعاليات والمدارس والشركات والعقارات والتدريب العملي.",
+      "areaServed": "EG",
+      "knowsLanguage": ["ar", "en"]
+    }
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -13,6 +58,7 @@
             theme: {
                 extend: {
                     fontFamily: {
+                        alexandria: ['Alexandria', 'Cairo', 'sans-serif'],
                         cairo: ['Cairo', 'sans-serif'],
                         tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
                         inter: ['Inter', 'sans-serif'],
@@ -61,9 +107,7 @@
             --border-light: rgba(105, 25, 176, 0.16);
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: 'Tajawal', 'Cairo', 'Inter', sans-serif;
@@ -78,11 +122,8 @@
             color: #140b24;
         }
 
-        html[lang="en"] body {
-            font-family: 'Inter', 'Cairo', sans-serif;
-        }
+        html[lang="en"] body { font-family: 'Inter', 'Cairo', sans-serif; }
 
-        /* 3D Canvas Background */
         #cinema-3d-canvas {
             position: fixed;
             inset: 0;
@@ -94,11 +135,8 @@
             transition: opacity 0.35s ease;
         }
 
-        html:not(.dark) #cinema-3d-canvas {
-            opacity: 0.35;
-        }
+        html:not(.dark) #cinema-3d-canvas { opacity: 0.35; }
 
-        /* Subtle Ambient Vignette */
         .cinema-vignette {
             position: fixed;
             inset: 0;
@@ -113,7 +151,6 @@
                         radial-gradient(circle at 85% 80%, rgba(6, 182, 212, 0.07), transparent 50%);
         }
 
-        /* Marquee Animation */
         @keyframes marqueeScroll {
             0% { transform: translateX(0%); }
             100% { transform: translateX(-50%); }
@@ -125,9 +162,7 @@
             animation: marqueeScroll 26s linear infinite;
         }
 
-        .animate-marquee:hover {
-            animation-play-state: paused;
-        }
+        .animate-marquee:hover { animation-play-state: paused; }
 
         .hero-headline {
             font-family: 'Alexandria', 'Cairo', 'Tajawal', sans-serif;
@@ -142,7 +177,6 @@
             word-spacing: normal;
         }
 
-        /* Glass & Section Borders */
         .glass-panel {
             background: var(--surface-dark);
             backdrop-filter: blur(14px);
@@ -156,7 +190,6 @@
             box-shadow: 0 12px 32px -12px rgba(105, 25, 176, 0.12);
         }
 
-        /* 3D Interactive Cards + Spotlight */
         .spotlight-card {
             position: relative;
             transform-style: preserve-3d;
@@ -184,23 +217,16 @@
             box-shadow: 0 20px 42px -14px rgba(105, 25, 176, 0.38);
         }
 
-        .spotlight-card:hover::after {
-            opacity: 1;
-        }
+        .spotlight-card:hover::after { opacity: 1; }
 
-        /* Scroll Reveal Animations */
         .reveal-item {
             opacity: 0;
             transform: translateY(24px) scale(0.985);
             transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .reveal-item.is-visible {
-            opacity: 1;
-            transform: none;
-        }
+        .reveal-item.is-visible { opacity: 1; transform: none; }
 
-        /* 3D Folder Card */
         .folder-3d-card {
             transform-style: preserve-3d;
             transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
@@ -221,16 +247,9 @@
             opacity: 0.75;
         }
 
-        /* Video Motion Grid Staggered Entrance */
         @keyframes videoCardPop {
-            0% {
-                opacity: 0;
-                transform: translateY(28px) scale(0.92) rotateX(10deg);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1) rotateX(0deg);
-            }
+            0% { opacity: 0; transform: translateY(28px) scale(0.92) rotateX(10deg); }
+            100% { opacity: 1; transform: translateY(0) scale(1) rotateX(0deg); }
         }
 
         .video-motion-card {
@@ -244,16 +263,12 @@
             box-shadow: 0 24px 50px -14px rgba(6, 182, 212, 0.35), 0 0 24px rgba(150, 56, 255, 0.25);
         }
 
-        /* Enhanced Glass Shine Sweep & Section Entrance Motion */
         @keyframes shineSweep {
             0% { transform: translateX(-140%) skewX(-22deg); }
             60%, 100% { transform: translateX(240%) skewX(-22deg); }
         }
 
-        .shine-effect {
-            position: relative;
-            overflow: hidden;
-        }
+        .shine-effect { position: relative; overflow: hidden; }
 
         .shine-effect::before {
             content: "";
@@ -265,9 +280,7 @@
             pointer-events: none;
         }
 
-        .shine-effect:hover::before {
-            animation: shineSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-        }
+        .shine-effect:hover::before { animation: shineSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1); }
 
         .reveal-zoom {
             opacity: 0;
@@ -275,12 +288,8 @@
             transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .reveal-zoom.is-visible {
-            opacity: 1;
-            transform: none;
-        }
+        .reveal-zoom.is-visible { opacity: 1; transform: none; }
 
-        /* Enhanced Cinema Motion & Section Separators */
         @keyframes floatCinema {
             0%, 100% { transform: translateY(0px) rotateZ(-0.6deg); }
             50% { transform: translateY(-12px) rotateZ(0.8deg); }
@@ -301,22 +310,10 @@
             50% { transform: translateX(8px) scale(1.08); opacity: 1; }
         }
 
-        .motion-float {
-            animation: floatCinema 5s ease-in-out infinite;
-        }
-
-        .motion-lens-pulse {
-            animation: pulseLens 3.2s ease-in-out infinite;
-        }
-
-        .motion-orbit-3d {
-            animation: orbitSpin3D 16s linear infinite;
-            transform-style: preserve-3d;
-        }
-
-        .motion-drift {
-            animation: driftGlow 4.6s ease-in-out infinite;
-        }
+        .motion-float { animation: floatCinema 5s ease-in-out infinite; }
+        .motion-lens-pulse { animation: pulseLens 3.2s ease-in-out infinite; }
+        .motion-orbit-3d { animation: orbitSpin3D 16s linear infinite; transform-style: preserve-3d; }
+        .motion-drift { animation: driftGlow 4.6s ease-in-out infinite; }
 
         .section-divider {
             position: relative;
@@ -354,7 +351,6 @@
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 14px 34px -22px rgba(105, 25, 176, 0.16);
         }
 
-        /* Enhanced FAQ Accordion Styling */
         .faq-card {
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
         }
@@ -365,11 +361,7 @@
             box-shadow: 0 16px 34px -16px rgba(6, 182, 212, 0.28);
         }
 
-        /* 3D Coverflow Stage */
-        .coverflow-stage {
-            perspective: 1400px;
-            transform-style: preserve-3d;
-        }
+        .coverflow-stage { perspective: 1400px; transform-style: preserve-3d; }
 
         .coverflow-card {
             position: absolute;
@@ -380,18 +372,9 @@
             -webkit-box-reflect: below 8px linear-gradient(transparent 68%, rgba(255, 255, 255, 0.14));
         }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 10, 28, 0.6);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #7b1fe8, #06b6d4);
-            border-radius: 999px;
-        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 10, 28, 0.6); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #7b1fe8, #06b6d4); border-radius: 999px; }
     </style>
 </head>
 <body class="selection:bg-ashour-500 selection:text-white">
@@ -410,9 +393,7 @@
         <span id="toast-text">تم التنفيذ</span>
     </div>
 
-    <!-- =====================================================================
-         STANDALONE PORTFOLIO VIEW (When ?view=portfolio or toggled)
-    ====================================================================== -->
+    <!-- STANDALONE PORTFOLIO VIEW -->
     <div id="standalone-portfolio-view" class="hidden fixed inset-0 z-40 overflow-y-auto bg-[#07050e]/95 text-slate-100 backdrop-blur-xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
             <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 mb-6">
@@ -441,12 +422,9 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         FULL-PAGE DEDICATED CMS DASHBOARD (Hidden until Firebase Admin Login)
-    ====================================================================== -->
+    <!-- FULL-PAGE DEDICATED CMS DASHBOARD -->
     <div id="admin-dashboard-view" class="hidden fixed inset-0 z-50 overflow-y-auto bg-[#07050e] text-slate-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
-            <!-- Dashboard Header -->
             <div class="glass-panel rounded-2xl p-4 sm:p-5 mb-6 flex flex-wrap items-center justify-between gap-4 border border-ashour-400/40">
                 <div class="flex items-center gap-3">
                     <div id="admin-logo"></div>
@@ -540,7 +518,7 @@
                 </div>
             </div>
 
-            <!-- TAB 2: Portfolio (Photos & Multi-Videos -> Subcategories -> Client/Place Folders) -->
+            <!-- TAB 2: Portfolio -->
             <div id="admin-panel-portfolio" class="admin-panel hidden space-y-6">
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
@@ -585,14 +563,12 @@
                         </div>
                     </div>
 
-                    <!-- Photo Upload Multiple -->
                     <div id="adm-photo-fields" class="space-y-3 p-4 rounded-xl bg-white/5 border border-white/10">
                         <label class="block text-xs font-extrabold text-ashour-300">رفع صورة أو عدة صور من جهازك (يتم ضغطها تلقائياً)</label>
                         <input id="adm-pf-files" type="file" accept="image/*" multiple class="block w-full text-xs text-slate-300 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white hover:file:bg-ashour-500" />
                         <input id="adm-pf-img-url" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/10 text-xs" dir="ltr" placeholder="أو الصق رابط صورة مباشر (اختياري)" />
                     </div>
 
-                    <!-- Multi-Video Fields for Same Client -->
                     <div id="adm-video-fields" class="hidden space-y-3 p-4 rounded-xl bg-white/5 border border-cyan-400/25">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <label class="block text-xs font-extrabold text-cyan-300">روابط الفيديوهات لنفس العميل (YouTube أو MP4 — يمكنك إضافة أكثر من فيديو)</label>
@@ -617,7 +593,6 @@
                     </button>
                 </div>
 
-                <!-- Existing Items List -->
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-base font-black">العناصر الحالية في المعرض (<span id="adm-pf-count">0</span>)</h3>
@@ -679,7 +654,6 @@
 
             <!-- TAB 4: Training, Gear & Policy -->
             <div id="admin-panel-sections" class="admin-panel hidden space-y-6">
-                <!-- Add Completed Training Venue -->
                 <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/30">
                     <h2 class="text-lg font-black text-cyan-300">إضافة مكان تم التدريب فيه بالفعل (التدريب مع عاشور)</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -717,7 +691,6 @@
                     <div id="adm-training-places-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
                 </div>
 
-                <!-- Add Gear -->
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <h2 class="text-lg font-black text-cyan-300">إضافة معدة جديدة إلى المعدات المتوفرة</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -734,7 +707,6 @@
                     <div id="adm-gear-list" class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2"></div>
                 </div>
 
-                <!-- Add Policy Rule -->
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <h2 class="text-lg font-black text-ashour-300">إضافة بند جديد لسياسة التعامل</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -783,7 +755,6 @@
                     </button>
                 </div>
 
-                <!-- Add FAQ -->
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <h2 class="text-lg font-black text-cyan-300">إضافة سؤال شائع</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -799,9 +770,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         MAIN PUBLIC WEBSITE WRAPPER
-    ====================================================================== -->
+    <!-- MAIN PUBLIC WEBSITE WRAPPER -->
     <div id="main-site-wrapper" class="relative z-10">
         <!-- Top Announcement Marquee -->
         <div class="bg-gradient-to-r from-ashour-800 via-ashour-600 to-ashour-800 text-white text-xs sm:text-sm font-extrabold py-2 overflow-hidden border-b border-white/10">
@@ -816,7 +785,7 @@
         <!-- Sticky Navigation Header -->
         <header class="sticky top-0 z-30 glass-panel border-b border-ashour-400/20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-3">
-                <!-- Original ASHOUR SCHOOL Logo (5 clicks triggers secret admin modal) -->
+                <!-- Original Large ASHOUR SCHOOL Logo (5 clicks triggers secret admin modal) -->
                 <button type="button" onclick="handleLogoSecretClick()" class="flex items-center focus:outline-none group shrink-0 py-1.5" aria-label="ASHOUR SCHOOL">
                     <div id="main-navbar-logo" class="transition-transform duration-300 group-hover:scale-105"></div>
                 </button>
@@ -848,9 +817,7 @@
             </div>
         </header>
 
-        <!-- =====================================================
-             SECTION 1: HERO CINEMA SHOWCASE
-        ====================================================== -->
+        <!-- SECTION 1: HERO CINEMA SHOWCASE -->
         <section class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto reveal-item">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
@@ -928,9 +895,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 2: HIERARCHICAL 3D PORTFOLIO (PHOTOS & MULTI-VIDEOS -> SUBCATS -> CLIENT FOLDERS)
-        ====================================================== -->
+        <!-- SECTION 2: HIERARCHICAL 3D PORTFOLIO -->
         <section id="portfolio" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
                 <div class="text-center max-w-3xl mx-auto mb-7 relative z-10">
@@ -953,7 +918,6 @@
                     </div>
                 </div>
 
-                <!-- Main Category Switcher: Photos vs Videos + Subcategories -->
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6 relative z-10">
                     <div class="inline-flex p-1.5 rounded-2xl glass-panel border border-ashour-400/30">
                         <button onclick="selectPortfolioMediaType('photo')" id="btn-media-photo" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-ashour-600 text-white flex items-center gap-2 transition-all">
@@ -969,16 +933,13 @@
                     <div id="portfolio-subcat-pills" class="flex items-center gap-2 flex-wrap"></div>
                 </div>
 
-                <!-- Dynamic Mount for Folders Grid, Motion Video Grid & 3D Coverflow Stage -->
                 <div id="portfolio-mount" class="relative z-10"></div>
             </div>
         </section>
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 3: CLIENT REVIEWS ("أراء العملاء عنا")
-        ====================================================== -->
+        <!-- SECTION 3: CLIENT REVIEWS -->
         <section id="reviews" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item">
                 <div class="text-center max-w-2xl mx-auto mb-8 relative z-10">
@@ -993,7 +954,6 @@
                 <div class="glass-panel rounded-3xl p-4 sm:p-7 border border-ashour-400/20 relative z-10 space-y-6">
                     <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-                    <!-- Client Feedback Submission Box -->
                     <form onsubmit="submitClientFeedback(event)" class="spotlight-card rounded-2xl p-5 sm:p-6 bg-white/[0.03] border border-cyan-400/25 space-y-4">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div>
@@ -1045,9 +1005,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 4: AVAILABLE GEAR ("المعدات المتوفرة")
-        ====================================================== -->
+        <!-- SECTION 4: AVAILABLE GEAR -->
         <section id="gear" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
                 <div class="text-center max-w-2xl mx-auto mb-8 relative z-10">
@@ -1065,9 +1023,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 5: TRAINING WITH ASHOUR ("التدريب مع عاشور")
-        ====================================================== -->
+        <!-- SECTION 5: TRAINING WITH ASHOUR -->
         <section id="training" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item space-y-8">
                 <div class="text-center max-w-3xl mx-auto relative z-10">
@@ -1079,7 +1035,6 @@
                     <p class="text-xs sm:text-sm text-slate-400 mt-1.5" data-i18n="tr_showcase_sub">استعرض الأماكن اللي تم التدريب فيها بالفعل بالصور والفيديوهات والآراء والفويسات والنبذة، ثم اطلب جلسة</p>
                 </div>
 
-                <!-- Past Training Venues Showcase (Photos, Videos, Reviews, Voices, Brief) -->
                 <div class="space-y-4 relative z-10">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h3 class="text-lg sm:text-xl font-black text-cyan-300 flex items-center gap-2">
@@ -1091,7 +1046,6 @@
                     <div id="training-place-detail" class="glass-panel rounded-3xl p-5 sm:p-7 border border-ashour-400/25"></div>
                 </div>
 
-                <!-- Request Training Session Form -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10 pt-2">
                     <div class="lg:col-span-5 space-y-4">
                         <h3 class="text-xl sm:text-2xl font-black" data-i18n="tr_form_title">اطلب جلسة تدريب</h3>
@@ -1133,9 +1087,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 6: WORK POLICY ("سياسة التعامل")
-        ====================================================== -->
+        <!-- SECTION 6: WORK POLICY -->
         <section id="policy" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
                 <div class="text-center max-w-2xl mx-auto mb-8 relative z-10">
@@ -1153,9 +1105,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 7: ABOUT WITH 3D PORTRAIT ("نبذة عن")
-        ====================================================== -->
+        <!-- SECTION 7: ABOUT -->
         <section id="about" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item">
                 <div class="text-center max-w-2xl mx-auto mb-8 relative z-10">
@@ -1167,7 +1117,6 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-                    <!-- 3D Portrait Frame -->
                     <div class="lg:col-span-5 flex justify-center">
                         <div class="spotlight-card motion-float relative w-64 sm:w-72 aspect-[4/5] rounded-3xl p-2.5 bg-gradient-to-br from-ashour-500/50 via-transparent to-cyan-400/50 border border-ashour-400/40 shadow-2xl">
                             <img id="about-avatar-img" src="https://placehold.co/600x750/20053b/ffffff?text=ASHOUR+SCHOOL" alt="ASHOUR SCHOOL" class="w-full h-full object-cover rounded-2xl" onerror="this.src='https://placehold.co/600x750/20053b/ffffff?text=ASHOUR+SCHOOL'" />
@@ -1178,7 +1127,6 @@
                         </div>
                     </div>
 
-                    <!-- Bio & Stats -->
                     <div class="lg:col-span-7 space-y-5">
                         <p id="about-bio-text" class="text-sm sm:text-base text-slate-300 leading-relaxed">
                             منصة واستوديو متخصص في التصوير السينمائي وتغطية الفعاليات والمدارس والشركات والحفلات والعقارات والريلز، بالإضافة لتقديم برامج تدريبية تطبيقية في مواقع العملاء.
@@ -1204,9 +1152,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 8: FAQ ("الأسئلة الشائعة")
-        ====================================================== -->
+        <!-- SECTION 8: FAQ -->
         <section id="faq" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-4xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
                 <div class="text-center max-w-2xl mx-auto mb-8 relative z-10">
@@ -1223,9 +1169,7 @@
 
         <div class="section-divider"></div>
 
-        <!-- =====================================================
-             SECTION 9: CONTACT US & BOOK WITH US ("تواصل معنا" + "احجز معنا")
-        ====================================================== -->
+        <!-- SECTION 9: CONTACT US & BOOK WITH US -->
         <section id="contact" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item space-y-8">
                 <div class="text-center max-w-2xl mx-auto relative z-10">
@@ -1237,7 +1181,6 @@
                     <p class="text-xs sm:text-sm text-slate-400 mt-1.5" data-i18n="contact_subtitle">تقدر تنسخ الرقم أو تتواصل فوراً عبر الواتساب أو الهاتف أو الفيسبوك، أو تحجز موعدك مباشرة</p>
                 </div>
 
-                <!-- Direct Contact Cards (Phone, WhatsApp, Facebook with Copy & Direct Action) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 relative z-10">
                     <!-- Phone Card -->
                     <div class="spotlight-card glass-panel rounded-3xl p-5 border border-ashour-400/30 flex flex-col justify-between gap-4">
@@ -1309,7 +1252,7 @@
                     </div>
                 </div>
 
-                <!-- Book With Us ("احجز معنا") Interactive Form -->
+                <!-- Book With Us Interactive Form -->
                 <div id="booking" class="spotlight-card glass-panel rounded-3xl p-5 sm:p-7 border border-cyan-400/30 relative z-10">
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
                         <div>
@@ -1348,9 +1291,7 @@
             </div>
         </section>
 
-        <!-- =====================================================
-             FOOTER
-        ====================================================== -->
+        <!-- FOOTER -->
         <footer class="py-8 px-4 sm:px-6 border-t border-ashour-400/20 mt-6">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
                 <div id="footer-logo"></div>
@@ -1359,9 +1300,6 @@
         </footer>
     </div>
 
-    <!-- =====================================================================
-         MODALS: ADMIN LOGIN & MEDIA VIEWER
-    ====================================================================== -->
     <!-- Secret Admin Login Modal -->
     <div id="admin-login-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-ashour-400/40 space-y-4">
@@ -1479,9 +1417,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         APPLICATION LOGIC (Firebase + 3D + I18N + Portfolio + Training + CMS)
-    ====================================================================== -->
+    <!-- APPLICATION LOGIC (Firebase + 3D + I18N + Portfolio + Training + CMS) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -1909,7 +1845,7 @@
             }
         };
 
-        // Exact Original ASHOUR SCHOOL Logo SVG matching the uploaded brand images (with true transparent mask cutouts)
+        // Exact Original ASHOUR SCHOOL Large Logo SVG matching your uploaded screenshot
         function getOriginalLogoSVG(sizeClass = "h-12 sm:h-14", maskId = "ashourLogoMask") {
             return `
                 <svg viewBox="0 0 620 156" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} w-auto select-none block">
@@ -2169,6 +2105,11 @@
             renderPortfolio();
         };
 
+        window.setCoverflowIndex = function(idx) {
+            coverflowIndex = idx;
+            renderPortfolio();
+        };
+
         function getFilteredItems() {
             return (siteData.portfolio || []).filter(item => item.type === currentMediaType && item.subcat === currentSubcat);
         }
@@ -2333,7 +2274,7 @@
                                     const itemTitle = currentLang === "ar" ? it.titleAr : it.titleEn;
                                     const thumb = getItemThumbnail(it);
                                     return `
-                                        <div onclick="${abs === 0 ? `openMediaModalByIndex(${idx})` : `coverflowIndex=${idx}; renderPortfolio();`}"
+                                        <div onclick="${abs === 0 ? `openMediaModalByIndex(${idx})` : `setCoverflowIndex(${idx})`}"
                                              style="z-index:${zIndex}; opacity:${opacity}; transform: translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${ry}deg) scale(${scale});"
                                              class="coverflow-card cursor-pointer w-[240px] sm:w-[360px] rounded-2xl overflow-hidden glass-panel border ${abs === 0 ? "border-cyan-400/70 shadow-2xl" : "border-white/15"}">
                                             <div class="relative aspect-video bg-black">
@@ -2445,7 +2386,7 @@
                 subContentHtml = photos.length ? `
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                         ${photos.map((src, i) => `
-                            <div onclick="openSingleImageModal('${placeName}', '${src.replace(/'/g, "\\'")}')" class="spotlight-card cursor-pointer rounded-2xl overflow-hidden border border-white/10 bg-black/40 aspect-[16/10]">
+                            <div onclick="openSingleImageModal('${placeName.replace(/'/g, "\\'")}', '${src.replace(/'/g, "\\'")}')" class="spotlight-card cursor-pointer rounded-2xl overflow-hidden border border-white/10 bg-black/40 aspect-[16/10]">
                                 <img src="${src}" alt="${placeName} ${i + 1}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x500/20053b/ffffff?text=Training'" />
                             </div>
                         `).join("")}
@@ -2773,7 +2714,6 @@
         function renderAllSections() {
             const dict = I18N[currentLang] || I18N.ar;
 
-            // Reviews
             const revGrid = document.getElementById("reviews-grid");
             if (revGrid) {
                 revGrid.innerHTML = (siteData.reviews || []).map(r => {
@@ -2818,7 +2758,6 @@
                 }).join("");
             }
 
-            // Gear
             const gearGrid = document.getElementById("gear-grid");
             if (gearGrid) {
                 gearGrid.innerHTML = (siteData.gear || []).map(g => {
@@ -2838,7 +2777,6 @@
                 }).join("");
             }
 
-            // Policy
             const polGrid = document.getElementById("policy-grid");
             if (polGrid) {
                 polGrid.innerHTML = (siteData.policy || []).map((p, idx) => {
@@ -2854,7 +2792,6 @@
                 }).join("");
             }
 
-            // About
             const about = siteData.about || DEFAULT_DATA.about;
             const aboutHeading = document.getElementById("about-heading");
             const aboutCardName = document.getElementById("about-card-name");
@@ -2866,7 +2803,6 @@
             if (aboutBio) aboutBio.textContent = currentLang === "ar" ? about.bioAr : about.bioEn;
             if (aboutImg && about.avatar) aboutImg.src = about.avatar;
 
-            // FAQ
             const faqList = document.getElementById("faq-list");
             if (faqList) {
                 faqList.innerHTML = (siteData.faq || []).map((f, i) => {
@@ -2897,7 +2833,6 @@
             observeScrollReveals();
         }
 
-        // Training WhatsApp Submission
         window.submitTrainingRequest = function(e) {
             e.preventDefault();
             const org = document.getElementById("tr-org")?.value.trim() || "";
@@ -2925,7 +2860,6 @@
             openMediaModalByIndex(0);
         };
 
-        // Spotlight & 3D Tilt
         function bindSpotlightCards() {
             document.querySelectorAll(".spotlight-card").forEach(card => {
                 if (card.dataset.spotlightBound) return;
@@ -2950,7 +2884,6 @@
             });
         }
 
-        // Scroll Reveal Observer
         function observeScrollReveals() {
             const items = document.querySelectorAll(".reveal-item:not(.is-visible), .reveal-zoom:not(.is-visible)");
             if (!("IntersectionObserver" in window)) {
@@ -2968,7 +2901,6 @@
             items.forEach(el => obs.observe(el));
         }
 
-        // Scroll Progress Bar
         window.addEventListener("scroll", () => {
             const docEl = document.documentElement;
             const scrollable = docEl.scrollHeight - docEl.clientHeight;
@@ -2977,7 +2909,6 @@
             if (bar) bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
         }, { passive: true });
 
-        // Three.js 3D Cinema Lens Background
         function initCinema3DBackground() {
             const canvas = document.getElementById("cinema-3d-canvas");
             if (!canvas || !window.THREE) return;
@@ -3054,9 +2985,6 @@
             } catch (_) {}
         }
 
-        // =====================================================================
-        // FIREBASE AUTH & FIRESTORE SYNC + ADMIN DASHBOARD LOGIC
-        // =====================================================================
         function updateSyncBadge(text, mode = "warn") {
             const badge = document.getElementById("sync-status-badge");
             if (!badge) return;
@@ -3918,7 +3846,6 @@
             await persistSiteDataToCloud();
         };
 
-        // Keyboard shortcut for Admin Login (Ctrl + Shift + L)
         window.addEventListener("keydown", (e) => {
             if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "l") {
                 e.preventDefault();
@@ -3927,7 +3854,6 @@
             }
         });
 
-        // Boot App
         function bootApp() {
             try {
                 const cached = localStorage.getItem("ashour_site_cache");
