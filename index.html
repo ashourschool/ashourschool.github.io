@@ -1931,39 +1931,77 @@
         }
 
         // Render Brand Logo SVG or Custom Uploaded Logo
-        function buildBrandLogoHtml(sizeClass = "h-10 sm:h-12") {
-            if (state.data.customLogoUrl) {
-                return `<img src="${escHtml(state.data.customLogoUrl)}" alt="ASHOUR SCHOOL" class="${sizeClass} w-auto object-contain rounded-lg" />`;
-            }
+        function getOriginalLogoSVG(sizeClass = "h-12 sm:h-14", maskId = "ashourLogoMask") {
             return `
-                <div class="flex items-center gap-2 select-none">
-                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-ashour-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-ashour-600/30">
-                        <svg viewBox="0 0 24 24" class="w-5 h-5 fill-white"><polygon points="8,5 19,12 8,19"></polygon></svg>
-                    </div>
-                    <div class="leading-none text-right">
-                        <div class="text-sm sm:text-base font-black tracking-wider text-white">ASHOUR</div>
-                        <div class="text-[9px] sm:text-[10px] font-extrabold tracking-[0.28em] text-cyan-300">SCHOOL</div>
-                    </div>
-                </div>
+                <svg viewBox="0 0 620 156" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} w-auto select-none block">
+                    <defs>
+                        <mask id="${maskId}">
+                            <rect x="0" y="0" width="620" height="156" fill="white" />
+                            <rect x="47" y="36" width="16" height="40" rx="6" fill="black" />
+                            <rect x="47" y="98" width="16" height="58" fill="black" />
+                            <path d="M150 40H214V58H150C145.5 58 142 54.5 142 50V48C142 43.5 145.5 40 150 40Z" fill="black" />
+                            <path d="M108 92H172C176.5 92 180 95.5 180 100V102C180 106.5 176.5 110 172 110H108V92Z" fill="black" />
+                            <rect x="256" y="0" width="16" height="66" fill="black" />
+                            <rect x="256" y="90" width="16" height="66" fill="black" />
+                            <polygon points="351,34 391,57 351,80" fill="black" />
+                            <path d="M458 0H474V72C474 76.4 470.4 80 466 80C461.6 80 458 76.4 458 72V0Z" fill="black" />
+                            <rect x="559" y="34" width="16" height="34" rx="5" fill="black" />
+                            <path d="M598 76H620V92H598C594 92 591 88.5 591 84C591 79.5 594 76 598 76Z" fill="black" />
+                            <rect x="559" y="96" width="16" height="60" fill="black" />
+                            <text x="412" y="143" text-anchor="middle" fill="black" font-family="'Inter', 'Arial Black', sans-serif" font-weight="900" font-style="italic" font-size="25" letter-spacing="6">SCHOOL</text>
+                        </mask>
+                    </defs>
+                    <g mask="url(#${maskId})" fill="currentColor">
+                        <path d="M6 22C6 13.16 13.16 6 22 6H88C96.84 6 104 13.16 104 22V150H6V22Z" />
+                        <rect x="112" y="6" width="96" height="144" rx="14" />
+                        <path d="M216 20C216 12.27 222.27 6 230 6H298C305.73 6 312 12.27 312 20V118H512V150H286C278.27 150 272 143.73 272 136V150H216V20Z" />
+                        <rect x="320" y="6" width="92" height="102" rx="14" />
+                        <path d="M420 6H512V92C512 100.84 504.84 108 496 108H436C427.16 108 420 100.84 420 92V6Z" />
+                        <path d="M520 18C520 11.37 525.37 6 532 6H600C607.73 6 614 12.27 614 20V150H520V18Z" />
+                    </g>
+                </svg>
             `;
         }
 
         function renderAllLogos() {
-            const html = buildBrandLogoHtml();
-            ["main-navbar-logo", "footer-logo", "standalone-logo", "admin-logo"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.innerHTML = html;
+            const isDark = document.documentElement.classList.contains("dark");
+            const colorClass = isDark ? "text-white" : "text-[#6919b0]";
+            const customUrl = state.data.customLogoUrl || "";
+            const targets = [
+                { id: "main-navbar-logo", size: "h-12 sm:h-14" },
+                { id: "footer-logo", size: "h-11 sm:h-12" },
+                { id: "standalone-logo", size: "h-11 sm:h-12" },
+                { id: "admin-logo", size: "h-11 sm:h-12" }
+            ];
+            targets.forEach((t, idx) => {
+                const el = document.getElementById(t.id);
+                if (!el) return;
+                el.className = `${colorClass} inline-flex items-center`;
+                if (customUrl) {
+                    el.innerHTML = `<img src="${escHtml(customUrl)}" alt="ASHOUR SCHOOL" class="${t.size} w-auto object-contain select-none block rounded-lg" />`;
+                } else {
+                    el.innerHTML = getOriginalLogoSVG(t.size, `ashourLogoMask_${idx}`);
+                }
             });
         }
 
-        // Save config to localStorage & Firestore
+        // Save config to localStorage & Firestore (preserving original ashour_school/main_config path)
         async function persistSiteConfig(silent = false) {
             try {
-                const toSave = { ...state.data };
-                delete toSave.portfolio; // portfolio items stored individually in collection
+                const toSave = {
+                    ...state.data,
+                    about: {
+                        nameAr: state.data.aboutNameAr || state.data.about?.nameAr || DEFAULT_DATA.aboutNameAr,
+                        nameEn: state.data.aboutNameEn || state.data.about?.nameEn || DEFAULT_DATA.aboutNameEn,
+                        bioAr: state.data.aboutBioAr || state.data.about?.bioAr || DEFAULT_DATA.aboutBioAr,
+                        bioEn: state.data.aboutBioEn || state.data.about?.bioEn || DEFAULT_DATA.aboutBioEn,
+                        avatar: state.data.aboutAvatar || state.data.about?.avatar || DEFAULT_DATA.aboutAvatar
+                    }
+                };
+                delete toSave.portfolio;
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...toSave, portfolio: state.data.portfolio }));
                 if (isFirebaseReady && db) {
-                    await setDoc(doc(db, "siteConfig", "main"), toSave, { merge: true });
+                    await setDoc(doc(db, "ashour_school", "main_config"), toSave, { merge: true });
                 }
                 if (!silent) showToast(state.lang === "ar" ? "تم الحفظ بنجاح ✓" : "Saved successfully ✓");
             } catch (err) {
@@ -1975,6 +2013,7 @@
         async function savePortfolioDoc(item) {
             if (!item.id) item.id = "pf-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
             if (!item.createdAt) item.createdAt = Date.now();
+            if (!item.order) item.order = Date.now();
             const idx = state.data.portfolio.findIndex((x) => x.id === item.id);
             if (idx >= 0) state.data.portfolio[idx] = item;
             else state.data.portfolio.unshift(item);
@@ -1982,7 +2021,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
                 if (isFirebaseReady && db) {
-                    await setDoc(doc(db, "portfolioItems", item.id), item, { merge: true });
+                    await setDoc(doc(db, "ashour_portfolio_items", item.id), item, { merge: true });
                 }
             } catch (err) {
                 console.error("Portfolio doc save error:", err);
@@ -1994,7 +2033,7 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
                 if (isFirebaseReady && db) {
-                    await deleteDoc(doc(db, "portfolioItems", id));
+                    await deleteDoc(doc(db, "ashour_portfolio_items", id));
                 }
             } catch (err) {
                 console.error("Portfolio doc delete error:", err);
@@ -2029,17 +2068,27 @@
                     }
                 });
 
-                onSnapshot(doc(db, "siteConfig", "main"), (snap) => {
+                onSnapshot(doc(db, "ashour_school", "main_config"), (snap) => {
                     if (snap.exists()) {
                         const remote = snap.data();
                         if (Array.isArray(remote.portfolio) && remote.portfolio.length > 0) {
                             legacyConfigPortfolio = remote.portfolio;
                         }
                         const currentPf = state.data.portfolio;
-                        state.data = { ...DEFAULT_DATA, ...remote, portfolio: hasCloudPortfolioLoaded ? cloudPortfolioDocs : currentPf };
+                        const merged = {
+                            ...DEFAULT_DATA,
+                            ...remote,
+                            aboutNameAr: remote.aboutNameAr || remote.about?.nameAr || DEFAULT_DATA.aboutNameAr,
+                            aboutNameEn: remote.aboutNameEn || remote.about?.nameEn || DEFAULT_DATA.aboutNameEn,
+                            aboutBioAr: remote.aboutBioAr || remote.about?.bioAr || DEFAULT_DATA.aboutBioAr,
+                            aboutBioEn: remote.aboutBioEn || remote.about?.bioEn || DEFAULT_DATA.aboutBioEn,
+                            aboutAvatar: remote.aboutAvatar || remote.about?.avatar || DEFAULT_DATA.aboutAvatar,
+                            portfolio: hasCloudPortfolioLoaded ? cloudPortfolioDocs : currentPf
+                        };
                         if (hasCloudPortfolioLoaded && cloudPortfolioDocs.length === 0 && legacyConfigPortfolio.length > 0) {
-                            state.data.portfolio = legacyConfigPortfolio;
+                            merged.portfolio = legacyConfigPortfolio;
                         }
+                        state.data = merged;
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(state.data));
                         renderAllSections();
                         populateAdminInputs();
@@ -2047,11 +2096,11 @@
                     }
                 }, (err) => console.warn("Config listener:", err));
 
-                onSnapshot(collection(db, "portfolioItems"), (snap) => {
+                onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
                     hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs
                         .map((d) => ({ id: d.id, ...d.data() }))
-                        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        .sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
                     if (cloudPortfolioDocs.length > 0) {
                         state.data.portfolio = cloudPortfolioDocs;
                     } else if (legacyConfigPortfolio.length > 0) {
@@ -2426,6 +2475,8 @@
                 const name = isAr ? (r.nameAr || r.nameEn) : (r.nameEn || r.nameAr);
                 const role = isAr ? (r.roleAr || r.roleEn || "") : (r.roleEn || r.roleAr || "");
                 const quote = isAr ? (r.quoteAr || r.quoteEn || "") : (r.quoteEn || r.quoteAr || "");
+                const fbImg = r.feedbackImage || r.workPhoto || "";
+                const audioSrc = r.audioUrl || r.voiceUrl || "";
                 const avatarHtml = r.avatar
                     ? `<img src="${escHtml(r.avatar)}" alt="${escHtml(name)}" class="w-11 h-11 rounded-full object-cover border border-ashour-400/40 shrink-0" />`
                     : `<div class="w-11 h-11 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center font-black text-white shrink-0">${escHtml((name || "A").slice(0, 1))}</div>`;
@@ -2438,12 +2489,12 @@
                                 <span class="text-xs font-black text-amber-400">★ ${escHtml(r.rating || "5.0")}</span>
                             </div>
                             ${quote ? `<p class="text-xs sm:text-sm text-slate-200 leading-relaxed">"${escHtml(quote)}"</p>` : ""}
-                            ${r.feedbackImage ? `
-                                <div onclick="openImageLightbox('${escHtml(r.feedbackImage).replace(/'/g, "\\'")}', '${escHtml(name).replace(/'/g, "\\'")}')" class="cursor-pointer rounded-2xl overflow-hidden border border-white/15 bg-black/40 group">
-                                    <img src="${escHtml(r.feedbackImage)}" alt="Feedback" class="w-full max-h-52 object-cover group-hover:scale-105 transition-transform duration-300" />
+                            ${fbImg ? `
+                                <div onclick="openImageLightbox('${escHtml(fbImg).replace(/'/g, "\\'")}', '${escHtml(name).replace(/'/g, "\\'")}')" class="cursor-pointer rounded-2xl overflow-hidden border border-white/15 bg-black/40 group">
+                                    <img src="${escHtml(fbImg)}" alt="Feedback" class="w-full max-h-52 object-cover group-hover:scale-105 transition-transform duration-300" />
                                 </div>
                             ` : ""}
-                            ${r.audioUrl ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl)}" /></audio>` : ""}
+                            ${audioSrc ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(audioSrc)}" /></audio>` : ""}
                         </div>
                         <div class="flex items-center gap-3 pt-3 border-t border-white/10">
                             ${avatarHtml}
@@ -2537,8 +2588,12 @@
 
             const activePlace = places.find((p) => p.id === state.selectedTrainingId) || places[0];
             const photos = activePlace.photos || [];
-            const videos = activePlace.videos || [];
-            const voices = activePlace.voices || [];
+            const videos = (activePlace.videos || []).map((v) => (typeof v === "string" ? v : v?.url)).filter(Boolean);
+            const voices = (activePlace.voices || []).map((v) => (typeof v === "string" ? v : v?.url)).filter(Boolean);
+            const legacyRev = Array.isArray(activePlace.reviews) && activePlace.reviews[0] ? activePlace.reviews[0] : null;
+            const revText = activePlace.revText || legacyRev?.text || "";
+            const revAuthor = activePlace.revAuthor || legacyRev?.author || "";
+            const revRole = activePlace.revRole || legacyRev?.role || "";
 
             boxEl.innerHTML = `
                 <div class="space-y-6">
@@ -2577,10 +2632,10 @@
                         </div>
                     ` : ""}
 
-                    ${activePlace.revText ? `
+                    ${revText ? `
                         <div class="p-4 rounded-2xl bg-ashour-500/10 border border-ashour-400/25">
-                            <p class="text-xs sm:text-sm text-slate-200 italic">"${escHtml(activePlace.revText)}"</p>
-                            <div class="text-xs font-black text-cyan-300 mt-2">— ${escHtml(activePlace.revAuthor || "")} ${activePlace.revRole ? `(${escHtml(activePlace.revRole)})` : ""}</div>
+                            <p class="text-xs sm:text-sm text-slate-200 italic">"${escHtml(revText)}"</p>
+                            <div class="text-xs font-black text-cyan-300 mt-2">— ${escHtml(revAuthor)} ${revRole ? `(${escHtml(revRole)})` : ""}</div>
                         </div>
                     ` : ""}
                 </div>
@@ -2810,6 +2865,7 @@
                 icon.setAttribute("data-lucide", state.theme === "dark" ? "sun" : "moon");
                 if (window.lucide) lucide.createIcons();
             }
+            renderAllLogos();
         };
 
         window.toggleMobileMenu = () => {
@@ -2885,7 +2941,11 @@
         };
 
         window.openMediaFromPortfolio = (id) => {
-            const list = getFilteredItems().filter((i) => !state.pfOpenFolder || (i.folderAr || i.folderEn || "أعمال عامة").trim() === state.pfOpenFolder);
+            const list = getFilteredItems().filter((i) => {
+                if (state.pfOpenFolder && (i.folderAr || i.folderEn || "أعمال عامة").trim() !== state.pfOpenFolder) return false;
+                if (state.pfOpenSubfolder && (i.subfolderAr || i.subfolderEn || "").trim() !== state.pfOpenSubfolder) return false;
+                return true;
+            });
             const idx = list.findIndex((i) => i.id === id);
             state.lightboxList = list.length ? list : state.data.portfolio;
             state.lightboxIdx = idx >= 0 ? idx : 0;
