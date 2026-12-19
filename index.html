@@ -330,19 +330,41 @@
             <!-- TAB 2: Portfolio -->
             <div id="admin-panel-portfolio" class="admin-panel hidden space-y-6">
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <h2 class="text-lg font-black text-cyan-300">إضافة عمل جديد (عدة صور أو فولدر كامل أو فيديوهات)</h2>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 class="text-lg font-black text-cyan-300">إضافة عمل جديد (عدة صور أو فولدر كامل أو فيديوهات)</h2>
+                        <span class="text-xs text-slate-400">القائمة بالأسفل تتفلتر تلقائياً حسب النوع والقسم المختار</span>
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <select id="adm-pf-type" onchange="syncAdminSubcategories()" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
+                        <select id="adm-pf-type" onchange="syncAdminSubcategories(); populateAdminLists();" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
                             <option value="photo">صور (Photos)</option>
                             <option value="video">فيديوهات (Videos)</option>
                         </select>
-                        <select id="adm-pf-subcat" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm"></select>
-                        <input id="adm-pf-folder-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم الفولدر / المكان (عربي)" />
-                        <input id="adm-pf-folder-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Folder Name (EN)" />
+                        <select id="adm-pf-subcat" onchange="populateAdminLists()" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm"></select>
+                        <input id="adm-pf-folder-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم الفولدر الرئيسي (مثال: المدرسة البريطانية)" />
+                        <input id="adm-pf-folder-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Main Folder (EN)" />
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-3.5 rounded-xl bg-cyan-500/5 border border-cyan-400/20">
+                        <input id="adm-pf-subfolder-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم الساب فولدر (اختياري — مثال: حفل التخرج)" />
+                        <input id="adm-pf-subfolder-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Sub-folder Name (EN - Optional)" />
+                        <input id="adm-pf-subfolder-desc-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل الساب فولدر (اختياري)" />
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <input id="adm-pf-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان اللقطة (عربي)" />
+                        <input id="adm-pf-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان اللقطة / الفيديو (عربي)" />
                         <input id="adm-pf-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Title (EN)" />
+                    </div>
+                    <div class="p-4 rounded-xl bg-ashour-500/10 border border-ashour-400/25 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-ashour-200">🖼️ صورة غلاف اختيارية (تظهر للفولدر أو الساب فولدر أو الفيديو/الصورة)</span>
+                            <select id="adm-pf-cover-target" class="px-3 py-1.5 rounded-xl bg-[#130d24] border border-white/15 text-xs font-bold text-cyan-200">
+                                <option value="folder">غلاف للفولدر الرئيسي</option>
+                                <option value="subfolder">غلاف للساب فولدر</option>
+                                <option value="item">غلاف للعنصر نفسه</option>
+                            </select>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <input id="adm-pf-cover-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white" />
+                            <input id="adm-pf-cover-url" type="text" dir="ltr" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو رابط صورة الغلاف مباشرة (اختياري)" />
+                        </div>
                     </div>
                     <div id="adm-photo-fields" class="space-y-3 p-4 rounded-xl bg-white/5 border border-ashour-400/25">
                         <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-ashour-300">رفع صور أو فولدر كامل</span><span id="adm-pf-files-count" class="text-[11px] text-cyan-300 font-bold"></span></div>
@@ -364,8 +386,33 @@
                     </div>
                     <button onclick="addPortfolioItemFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة إلى المعرض وحفظ</button>
                 </div>
-                <div class="glass-panel rounded-2xl p-6 space-y-3">
-                    <h3 class="text-base font-black">العناصر الحالية (<span id="adm-pf-count">0</span>)</h3>
+
+                <!-- Interactive Folder & Sub-folder Explorer -->
+                <div class="glass-panel rounded-2xl p-6 space-y-5 border border-cyan-400/30">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-black text-cyan-300">📁 مستكشف وإدارة الفولدرات والساب فولدرات (<span id="adm-folders-count">0</span>)</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">اضغط "فتح" للدخول لأي فولدر أو ساب فولدر، أو أضف وعدّل واحذف منه مباشرة</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="adm-pf-search" type="text" oninput="setAdminPfSearch(this.value)" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs w-44 sm:w-56" placeholder="🔍 بحث باسم فولدر أو عنصر..." />
+                            <button type="button" id="adm-pf-show-all-btn" onclick="toggleAdminPortfolioShowAll()" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel text-cyan-200 hover:border-cyan-400">عرض كل المعرض</button>
+                        </div>
+                    </div>
+
+                    <!-- Breadcrumb & Context Actions -->
+                    <div id="adm-pf-breadcrumb" class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/30 border border-white/10"></div>
+
+                    <!-- Folders / Subfolders Grid -->
+                    <div id="adm-folders-manager" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Displayed Items Grid -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-black">العناصر المعروضة (<span id="adm-pf-count">0</span>)</h3>
+                        <span id="adm-pf-filter-label" class="text-xs font-bold text-cyan-300"></span>
+                    </div>
                     <div id="adm-portfolio-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
             </div>
@@ -382,7 +429,7 @@
                         <span class="text-xs text-cyan-300 font-bold">يمكن الاكتفاء بالصورة أو الفيديو فقط بدون كتابة أي بيانات</span>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                        <select id="adm-rev-category" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-cyan-400/40 text-sm font-bold text-cyan-200">
+                        <select id="adm-rev-category" onchange="populateAdminLists()" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-cyan-400/40 text-sm font-bold text-cyan-200">
                             <option value="clients">فيدباك العملاء</option>
                             <option value="training">فيدباك التدريب</option>
                         </select>
@@ -422,10 +469,20 @@
                     <textarea id="adm-rev-quote-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="كلام العميل أو المتدرب (اختياري)"></textarea>
                     <button onclick="addReviewFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة الفيدباك وحفظه</button>
                 </div>
-                <div class="glass-panel rounded-2xl p-6 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-base font-black">الفيدباك المنشور (<span id="adm-rev-count">0</span>)</h3>
-                        <span class="text-xs text-slate-400">استخدم ▲ / ▼ للترتيب، أو تعديل</span>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-base font-black">الفيدباك المنشور (<span id="adm-rev-count">0</span>) <span id="adm-rev-filter-label" class="text-xs font-bold text-cyan-300 mr-2"></span></h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input id="adm-rev-search" type="text" oninput="setAdminRevSearch(this.value)" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs w-44 sm:w-52" placeholder="🔍 بحث بالاسم أو النص..." />
+                            <select id="adm-rev-media-filter" onchange="setAdminRevMediaFilter(this.value)" class="px-3 py-1.5 rounded-xl bg-[#130d24] border border-white/15 text-xs font-bold text-slate-200">
+                                <option value="all">كل الأنواع</option>
+                                <option value="image">🖼️ صور فقط</option>
+                                <option value="video">🎬 فيديو فقط</option>
+                                <option value="audio">🎙 صوت فقط</option>
+                                <option value="text">✍️ نص فقط</option>
+                            </select>
+                            <button type="button" id="adm-rev-show-all-btn" onclick="toggleAdminReviewsShowAll()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold glass-panel text-cyan-200 hover:border-cyan-400">عرض كل الفيدباك</button>
+                        </div>
                     </div>
                     <div id="adm-reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
@@ -495,15 +552,15 @@
                 <div class="glass-panel rounded-2xl p-6 space-y-4 border border-ashour-400/25">
                     <h2 class="text-lg font-black text-ashour-300">إدارة المعدات المتوفرة (Gear)</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <input id="adm-gear-cat-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="التصنيف عربي (مثال: كاميرات، عدسات، إضاءة)" />
-                        <input id="adm-gear-cat-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Category EN (e.g. Cameras, Lenses)" />
                         <input id="adm-gear-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المعدة (عربي)" />
                         <input id="adm-gear-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Gear Name (EN)" />
-                        <input id="adm-gear-spec-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="المواصفات والوصف (عربي)" />
-                        <input id="adm-gear-spec-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Specs / Description (EN)" />
+                        <input id="adm-gear-cat-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="التصنيف (عربي — مثال: كاميرات)" />
+                        <input id="adm-gear-cat-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Category (EN — e.g. Cameras)" />
+                        <input id="adm-gear-spec-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="المواصفات (عربي)" />
+                        <input id="adm-gear-spec-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Specs (EN)" />
                     </div>
                     <button type="button" onclick="addGearFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة معدة وحفظ</button>
-                    <div id="adm-gear-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
+                    <div id="adm-gear-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
 
                 <!-- Policy Management -->
@@ -512,35 +569,35 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <input id="adm-pol-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان البند (عربي)" />
                         <input id="adm-pol-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Policy Title (EN)" />
-                        <textarea id="adm-pol-desc-ar" rows="2" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل البند (عربي)"></textarea>
-                        <textarea id="adm-pol-desc-en" rows="2" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Policy Details (EN)"></textarea>
+                        <textarea id="adm-pol-desc-ar" rows="2" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="التفاصيل (عربي)"></textarea>
+                        <textarea id="adm-pol-desc-en" rows="2" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Details (EN)"></textarea>
                     </div>
-                    <button type="button" onclick="addPolicyFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">إضافة بند سياسة وحفظ</button>
-                    <div id="adm-policy-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+                    <button type="button" onclick="addPolicyFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">إضافة بند وحفظ</button>
+                    <div id="adm-policy-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
             </div>
 
             <!-- TAB 6: About & FAQ -->
             <div id="admin-panel-aboutfaq" class="admin-panel hidden space-y-6">
-                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-ashour-400/25">
-                    <h2 class="text-lg font-black text-ashour-300">تعديل نبذة عن الاستوديو والصورة التعريفية</h2>
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h2 class="text-lg font-black text-ashour-300">تعديل نبذة عن الاستوديو</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <input id="adm-about-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="العنوان (عربي)" />
-                        <input id="adm-about-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="About Title (EN)" />
-                        <textarea id="adm-about-bio-ar" rows="3" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النبذة التعريفية (عربي)"></textarea>
-                        <textarea id="adm-about-bio-en" rows="3" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="About Bio (EN)"></textarea>
+                        <input id="adm-about-name-ar" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="العنوان (عربي)" />
+                        <input id="adm-about-name-en" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Title (EN)" />
+                        <textarea id="adm-about-bio-ar" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النبذة التعريفية (عربي)"></textarea>
+                        <textarea id="adm-about-bio-en" rows="3" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Bio (EN)"></textarea>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
                         <div>
-                            <label class="block text-xs font-bold text-ashour-200 mb-1">رفع صورة جديدة لقسم "نبذة عن"</label>
-                            <input id="adm-about-avatar-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white" />
+                            <label class="block text-xs font-bold mb-1">رفع صورة جديدة لقسم نبذة عن</label>
+                            <input id="adm-about-avatar-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-slate-300 mb-1">أو رابط الصورة مباشرة</label>
+                            <label class="block text-xs font-bold mb-1">أو رابط الصورة مباشرة</label>
                             <input id="adm-about-avatar-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://..." />
                         </div>
                     </div>
-                    <button type="button" onclick="saveAboutFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ بيانات نبذة عن</button>
+                    <button type="button" onclick="saveAboutFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ نبذة عن</button>
                 </div>
 
                 <!-- FAQ Management -->
@@ -553,7 +610,7 @@
                         <textarea id="adm-faq-a-en" rows="2" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Answer (EN)"></textarea>
                     </div>
                     <button type="button" onclick="addFaqFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">إضافة سؤال وحفظ</button>
-                    <div id="adm-faq-list" class="space-y-3 pt-2"></div>
+                    <div id="adm-faq-list" class="space-y-2.5"></div>
                 </div>
             </div>
         </div>
@@ -979,15 +1036,12 @@
         <footer class="py-8 px-4 sm:px-6 border-t border-ashour-400/20 mt-6">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
                 <div id="footer-logo"></div>
-                <div class="flex items-center gap-3 flex-wrap justify-center">
-                    <span id="footer-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30">● جاري الاتصال بـ Firebase...</span>
-                    <p data-i18n="footer_rights">© جميع الحقوق محفوظة لـ ASHOUR SCHOOL</p>
-                </div>
+                <p data-i18n="footer_rights">© جميع الحقوق محفوظة لـ ASHOUR SCHOOL</p>
             </div>
         </footer>
     </div>
 
-    <!-- Admin Login Modal (Secure: Email/Password Only) -->
+    <!-- Admin Login Modal -->
     <div id="admin-login-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-ashour-400/40 space-y-4">
             <div class="flex items-center justify-between">
@@ -1024,16 +1078,20 @@
 
     <!-- Admin Edit Review Modal -->
     <div id="admin-edit-rev-modal" class="hidden fixed inset-0 z-[76] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEditReviewModal()">
-        <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-ashour-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-ashour-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
-                <h3 class="text-base font-black text-ashour-300">تعديل الفيدباك</h3>
+                <h3 class="text-base font-black text-ashour-300">تعديل كامل للفيدباك</h3>
                 <button type="button" onclick="closeEditReviewModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <input id="edit-rev-id" type="hidden" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <select id="edit-rev-category" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
                     <option value="clients">فيدباك العملاء</option>
                     <option value="training">فيدباك التدريب</option>
+                </select>
+                <select id="edit-rev-status" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
+                    <option value="approved">منشور (Approved)</option>
+                    <option value="pending">مخفي / بانتظار الموافقة</option>
                 </select>
                 <select id="edit-rev-rating" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
                     <option value="5.0">★★★★★ (5.0)</option>
@@ -1042,17 +1100,39 @@
                     <option value="4.0">★★★★☆ (4.0)</option>
                     <option value="">بدون تقييم</option>
                 </select>
-                <input id="edit-rev-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الاسم (اختياري)" />
-                <input id="edit-rev-role-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الصفة / الجهة (اختياري)" />
             </div>
-            <textarea id="edit-rev-quote-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النص (اختياري)"></textarea>
-            <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10">
-                <input id="edit-rev-img-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط صورة الفيدباك (اختياري)" />
-                <input id="edit-rev-img-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
-                <input id="edit-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط فيديو الفيدباك (اختياري)" />
-                <input id="edit-rev-audio-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط ملف الصوت (اختياري)" />
-                <div>
-                    <label class="block text-[11px] font-bold text-emerald-300 mb-1">أو رفع فايل صوت جديد للاستبدال</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="edit-rev-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الاسم (عربي)" />
+                <input id="edit-rev-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Name (EN)" />
+                <input id="edit-rev-role-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الصفة / الجهة (عربي)" />
+                <input id="edit-rev-role-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Role / Company (EN)" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <textarea id="edit-rev-quote-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النص (عربي)"></textarea>
+                <textarea id="edit-rev-quote-en" rows="2" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Quote (EN)"></textarea>
+            </div>
+            <div class="space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-ashour-200">🖼️ صورة الفيدباك</label>
+                        <button type="button" onclick="document.getElementById('edit-rev-img-url').value=''; document.getElementById('edit-rev-img-file').value=''; showToast('تم مسح الصورة — اضغط حفظ للتأكيد')" class="text-[11px] font-bold text-rose-300 hover:underline">✕ إزالة الصورة</button>
+                    </div>
+                    <input id="edit-rev-img-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط صورة الفيدباك (اختياري)" />
+                    <input id="edit-rev-img-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-white/10">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-cyan-300">🎬 فيديو الفيدباك</label>
+                        <button type="button" onclick="document.getElementById('edit-rev-video-url').value=''; showToast('تم مسح الفيديو — اضغط حفظ للتأكيد')" class="text-[11px] font-bold text-rose-300 hover:underline">✕ إزالة الفيديو</button>
+                    </div>
+                    <input id="edit-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط فيديو الفيدباك YouTube / Shorts / MP4 (اختياري)" />
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-white/10">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-emerald-300">🎙 ملف الصوت</label>
+                        <button type="button" onclick="document.getElementById('edit-rev-audio-url').value=''; document.getElementById('edit-rev-audio-file').value=''; showToast('تم مسح الصوت — اضغط حفظ للتأكيد')" class="text-[11px] font-bold text-rose-300 hover:underline">✕ إزالة الصوت</button>
+                    </div>
+                    <input id="edit-rev-audio-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط ملف الصوت (اختياري)" />
                     <input id="edit-rev-audio-file" type="file" accept="audio/*" class="block w-full text-xs text-slate-300" />
                 </div>
             </div>
@@ -1076,6 +1156,141 @@
             <div id="reorder-modal-body" class="space-y-6"></div>
             <div class="flex justify-end pt-2 border-t border-white/10">
                 <button type="button" onclick="closeMediaReorderModal()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Folder / Subfolder Modal -->
+    <div id="admin-edit-folder-modal" class="hidden fixed inset-0 z-[78] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEditFolderModal()">
+        <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-cyan-400/40 space-y-4">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 id="edit-folder-modal-title" class="text-base font-black text-cyan-300">تعديل الفولدر</h3>
+                <button type="button" onclick="closeEditFolderModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <input id="edit-folder-mode" type="hidden" />
+            <input id="edit-folder-type" type="hidden" />
+            <input id="edit-folder-subcat" type="hidden" />
+            <input id="edit-folder-orig-main" type="hidden" />
+            <input id="edit-folder-orig-sub" type="hidden" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="edit-folder-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الاسم (عربي)" />
+                <input id="edit-folder-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Name (EN)" />
+            </div>
+            <div id="edit-folder-desc-wrap">
+                <textarea id="edit-folder-desc-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل الساب فولدر (اختياري)"></textarea>
+            </div>
+            <div class="space-y-2 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <label class="block text-xs font-extrabold text-ashour-200">🖼️ صورة الغلاف (اختياري)</label>
+                <input id="edit-folder-cover-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                <input id="edit-folder-cover-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو رابط صورة الغلاف (اتركه فارغاً للإزالة)" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditFolderModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel text-slate-300">إلغاء</button>
+                <button type="button" onclick="saveEditedFolder()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Edit Single Portfolio Item Modal -->
+    <div id="admin-edit-pf-item-modal" class="hidden fixed inset-0 z-[79] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEditPortfolioItemModal()">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-ashour-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 class="text-base font-black text-ashour-300">✏️ تعديل العنصر بالكامل</h3>
+                <button type="button" onclick="closeEditPortfolioItemModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <input id="edit-pf-id" type="hidden" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="edit-pf-type" onchange="syncEditPfSubcats()" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
+                    <option value="photo">صورة (Photo)</option>
+                    <option value="video">فيديو (Video)</option>
+                </select>
+                <select id="edit-pf-subcat" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm"></select>
+                <input id="edit-pf-folder-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الفولدر الرئيسي (عربي)" />
+                <input id="edit-pf-folder-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Main Folder (EN)" />
+                <input id="edit-pf-subfolder-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-cyan-400/30 text-sm" placeholder="الساب فولدر (اختياري — اتركه فارغاً لإخراجه)" />
+                <input id="edit-pf-subfolder-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-cyan-400/30 text-sm" placeholder="Sub-folder (EN - Optional)" />
+            </div>
+            <input id="edit-pf-subfolder-desc" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل الساب فولدر (اختياري)" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input id="edit-pf-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان العنصر (عربي)" />
+                <input id="edit-pf-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Title (EN)" />
+            </div>
+            <div class="space-y-3 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-extrabold text-cyan-300">🔗 رابط الصورة أو الفيديو (URL)</label>
+                    <input id="edit-pf-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://..." />
+                    <div id="edit-pf-replace-img-wrap" class="pt-1">
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">أو رفع صورة جديدة للاستبدال</label>
+                        <input id="edit-pf-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                    </div>
+                </div>
+                <div class="space-y-1.5 pt-2 border-t border-white/10">
+                    <div class="flex items-center justify-between">
+                        <label class="text-xs font-extrabold text-ashour-200">🖼️ صورة غلاف مخصصة للعنصر (اختياري)</label>
+                        <button type="button" onclick="document.getElementById('edit-pf-cover-url').value=''; document.getElementById('edit-pf-cover-file').value=''; showToast('تم مسح الغلاف — اضغط حفظ للتأكيد')" class="text-[11px] font-bold text-rose-300 hover:underline">✕ إزالة الغلاف</button>
+                    </div>
+                    <input id="edit-pf-cover-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط صورة الغلاف (اختياري)" />
+                    <input id="edit-pf-cover-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditPortfolioItemModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel text-slate-300">إلغاء</button>
+                <button type="button" onclick="saveEditedPortfolioItem()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Quick Add Inside Folder / Subfolder Modal -->
+    <div id="admin-quick-add-pf-modal" class="hidden fixed inset-0 z-[79] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickAddModal()">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-5 sm:p-6 border border-cyan-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="qa-modal-title" class="text-base font-black text-cyan-300">+ إضافة محتوى داخل الفولدر</h3>
+                    <p id="qa-modal-path" class="text-xs text-slate-400 mt-0.5"></p>
+                </div>
+                <button type="button" onclick="closeQuickAddModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <input id="qa-folder-ar" type="hidden" />
+            <input id="qa-folder-en" type="hidden" />
+            <input id="qa-subcat" type="hidden" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <select id="qa-type" onchange="syncQuickAddType()" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm font-bold">
+                    <option value="photo">📷 إضافة صور</option>
+                    <option value="video">🎬 إضافة فيديوهات</option>
+                </select>
+                <input id="qa-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان اللقطة / الفيديو (اختياري)" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-400/25">
+                <input id="qa-subfolder-ar" type="text" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" placeholder="اسم الساب فولدر (اختياري — مثال: حفل التخرج)" />
+                <input id="qa-subfolder-desc" type="text" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm" placeholder="تفاصيل الساب فولدر (اختياري)" />
+            </div>
+            <div id="qa-photo-box" class="space-y-2.5 p-3.5 rounded-2xl bg-white/5 border border-ashour-400/25">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1">اختيار صورة أو عدة صور</label>
+                        <input id="qa-files" type="file" accept="image/*" multiple class="block w-full text-xs text-slate-300" />
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-cyan-300 mb-1">أو رفع فولدر صور كامل</label>
+                        <input id="qa-folder-files" type="file" accept="image/*" webkitdirectory directory multiple class="block w-full text-xs text-slate-300" />
+                    </div>
+                </div>
+                <textarea id="qa-photo-urls" rows="2" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو روابط صور (رابط في كل سطر)"></textarea>
+            </div>
+            <div id="qa-video-box" class="hidden space-y-2 p-3.5 rounded-2xl bg-white/5 border border-cyan-400/25">
+                <label class="block text-xs font-extrabold text-cyan-300">روابط الفيديوهات (YouTube / Shorts / MP4 — رابط في كل سطر)</label>
+                <textarea id="qa-video-urls" rows="3" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://youtu.be/..."></textarea>
+            </div>
+            <div class="space-y-1.5 p-3.5 rounded-2xl bg-ashour-500/10 border border-ashour-400/25">
+                <label class="block text-xs font-extrabold text-ashour-200">🖼️ صورة غلاف اختيارية (للساب فولدر أو الفيديو)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input id="qa-cover-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                    <input id="qa-cover-url" type="text" dir="ltr" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو رابط صورة الغلاف" />
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeQuickAddModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel text-slate-300">إلغاء</button>
+                <button type="button" onclick="submitQuickAddPortfolio()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة وحفظ الآن ✓</button>
             </div>
         </div>
     </div>
@@ -1118,22 +1333,24 @@
         };
 
         let db = null, auth = null, storage = null, isFirebaseReady = false, currentAdminUser = null;
-        let cloudPortfolioDocs = [], legacyConfigPortfolio = [];
-        let cloudReviewsDocs = [], legacyConfigReviews = [];
-        let cloudPartnersDocs = [], legacyConfigPartners = [];
-        let cloudTrainingDocs = [], legacyConfigTraining = [];
+        let cloudPortfolioDocs = [], legacyConfigPortfolio = [], hasCloudPortfolioLoaded = false;
+        let cloudReviewsDocs = [], legacyConfigReviews = [], hasCloudReviewsLoaded = false;
+        let cloudPartnersDocs = [], legacyConfigPartners = [], hasCloudPartnersLoaded = false;
+        let cloudTrainingDocs = [], legacyConfigTraining = [], hasCloudTrainingLoaded = false;
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
             { id: "schools", ar: "مدارس", en: "Schools" },
             { id: "companies", ar: "شركات", en: "Companies" },
-            { id: "parties", ar: "حفلات", en: "Parties" }
+            { id: "parties", ar: "حفلات ومهرجانات", en: "Parties & Festivals" },
+            { id: "ministries", ar: "وزارات مصرية", en: "Egyptian Ministries" }
         ];
         const VIDEO_SUBCATS = [
             { id: "realestate", ar: "عقارات", en: "Real Estate" },
             { id: "schools", ar: "مدارس", en: "Schools" },
             { id: "events", ar: "إيفينت", en: "Events" },
-            { id: "reels", ar: "ريلز", en: "Reels" }
+            { id: "reels", ar: "ريلز", en: "Reels" },
+            { id: "ministries", ar: "وزارات مصرية", en: "Egyptian Ministries" }
         ];
 
         const DEFAULT_DATA = {
@@ -1208,9 +1425,9 @@
         const STORAGE_KEY = "ashour_school_cms_v3";
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, coverflowIdx: 0,
+            pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, coverflowIdx: 0, adminPfShowAll: false, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all",
             reviewFilter: "all", selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
-            _folderKeys: [], _trainingPhotos: [], _partnerPhotos: []
+            _folderKeys: [], _subfolderKeys: [], _trainingPhotos: [], _partnerPhotos: [], _adminFolderMap: []
         };
 
         // Safe localStorage helpers
@@ -1277,7 +1494,6 @@
             return "https://placehold.co/900x600/140b24/67e8f9?text=ASHOUR+VIDEO";
         }
 
-        // Compress image & upload to Firebase Storage (with Base64 fallback)
         function compressImageFile(file, maxDim = 1200, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1440,6 +1656,7 @@
                         await setDoc(doc(db, collectionName, item.id), item, { merge: true });
                         if (!silent) showToast(state.lang === "ar" ? "تم الحفظ على Firebase بنجاح ✓" : "Saved to Firebase ✓");
                     } else if (isPublicCreate && collectionName === "ashour_reviews") {
+                        // Public visitor submission uses clean create without merge
                         await setDoc(doc(db, collectionName, item.id), item);
                         if (!silent) showToast(state.lang === "ar" ? "تم الإرسال بنجاح ✓" : "Submitted ✓");
                     } else if (!silent) {
@@ -1463,7 +1680,7 @@
                     await deleteDoc(doc(db, collectionName, id));
                     showToast(state.lang === "ar" ? "تم الحذف من Firebase ✓" : "Deleted from Firebase ✓");
                 } else {
-                    showToast(state.lang === "ar" ? "تم الحذف محلياً (سجّل دخول الأدمن للحذف من Firebase)" : "Deleted locally (Admin login required)");
+                    showToast(state.lang === "ar" ? "تم الحذف في المعاينة فقط (سجّل دخول الأدمن للحذف من Firebase)" : "Deleted in preview only (Admin login required)");
                 }
             } catch (err) {
                 console.warn(`${collectionName} delete skipped:`, err?.message || err);
@@ -1472,18 +1689,14 @@
         }
 
         function setSyncBadge(connected) {
-            const adminBadge = document.getElementById("sync-status-badge");
-            const footerBadge = document.getElementById("footer-sync-badge");
-            const cls = connected
-                ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"
-                : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
-            if (adminBadge) {
-                adminBadge.className = cls;
-                adminBadge.textContent = connected ? "● متصل بـ Firebase" : "● وضع محلي";
-            }
-            if (footerBadge) {
-                footerBadge.className = cls;
-                footerBadge.textContent = connected ? "● متصل بـ Firebase (بيانات حية)" : "● وضع محلي";
+            const badge = document.getElementById("sync-status-badge");
+            if (!badge) return;
+            if (connected) {
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30";
+                badge.textContent = "● متصل بـ Firebase";
+            } else {
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
+                badge.textContent = "● وضع محلي";
             }
         }
 
@@ -1523,7 +1736,7 @@
                     if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
                     if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
 
-                    state.data = {
+                    const merged = {
                         ...DEFAULT_DATA,
                         ...remote,
                         aboutNameAr: remote.aboutNameAr || remote.about?.nameAr || DEFAULT_DATA.aboutNameAr,
@@ -1536,6 +1749,7 @@
                         partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
                         trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces)
                     };
+                    state.data = merged;
                     safeCacheSave(state.data);
                     renderAllSections();
                     populateAdminInputs();
@@ -1543,6 +1757,7 @@
                 }, (err) => console.warn("Config listener:", err));
 
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
+                    hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
                     state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
                     safeCacheSave(state.data);
@@ -1551,6 +1766,7 @@
                 }, (err) => console.warn("Portfolio listener:", err));
 
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
+                    hasCloudReviewsLoaded = true;
                     cloudReviewsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews);
                     safeCacheSave(state.data);
@@ -1560,6 +1776,7 @@
                 }, (err) => console.warn("Reviews listener:", err));
 
                 onSnapshot(collection(db, "ashour_partners"), (snap) => {
+                    hasCloudPartnersLoaded = true;
                     cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners);
                     safeCacheSave(state.data);
@@ -1568,6 +1785,7 @@
                 }, (err) => console.warn("Partners listener:", err));
 
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
+                    hasCloudTrainingLoaded = true;
                     cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces);
                     safeCacheSave(state.data);
@@ -1635,16 +1853,41 @@
             });
         }
 
+        function getItemCover(item) {
+            if (item.coverImage && item.coverImage.trim()) return item.coverImage.trim();
+            return item.type === "video" ? getVideoThumb(item.url, item.thumb) : item.url;
+        }
+
         function groupItemsByFolder(items) {
             const map = new Map();
             items.forEach((item) => {
                 const key = (item.folderAr || item.folderEn || "أعمال عامة").trim();
                 if (!map.has(key)) {
-                    map.set(key, { key, folderAr: item.folderAr || key, folderEn: item.folderEn || item.folderAr || key, items: [] });
+                    map.set(key, { key, folderAr: item.folderAr || key, folderEn: item.folderEn || item.folderAr || key, cover: "", items: [], subfolders: new Map() });
                 }
-                map.get(key).items.push(item);
+                const f = map.get(key);
+                f.items.push(item);
+                if (!f.cover && item.folderCover) f.cover = item.folderCover;
+
+                const subKey = (item.subfolderAr || item.subfolderEn || "").trim();
+                if (subKey) {
+                    if (!f.subfolders.has(subKey)) {
+                        f.subfolders.set(subKey, {
+                            key: subKey,
+                            subfolderAr: item.subfolderAr || subKey,
+                            subfolderEn: item.subfolderEn || item.subfolderAr || subKey,
+                            descAr: item.subfolderDescAr || "",
+                            cover: item.subfolderCover || "",
+                            items: []
+                        });
+                    }
+                    const sf = f.subfolders.get(subKey);
+                    sf.items.push(item);
+                    if (!sf.cover && item.subfolderCover) sf.cover = item.subfolderCover;
+                    if (!sf.descAr && item.subfolderDescAr) sf.descAr = item.subfolderDescAr;
+                }
             });
-            return Array.from(map.values());
+            return Array.from(map.values()).map((f) => ({ ...f, subfoldersList: Array.from(f.subfolders.values()) }));
         }
 
         function renderPortfolioInto(mountId) {
@@ -1671,39 +1914,46 @@
                 const activeFolder = folders.find((f) => f.key === state.pfOpenFolder);
                 if (!activeFolder) {
                     state.pfOpenFolder = null;
+                    state.pfOpenSubfolder = null;
                 } else {
-                    const itemsToShow = activeFolder.items;
-                    html += `<div class="flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-cyan-400/30">
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
-                            <button type="button" onclick="backToPortfolioFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${isAr ? "العودة للفولدرات" : "All Folders"}</button>
-                            <span class="text-white">${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="setPortfolioViewMode('grid')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'grid' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">${isAr ? "شبكة" : "Grid"}</button>
-                            <button type="button" onclick="setPortfolioViewMode('coverflow')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'coverflow' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">3D Flow</button>
-                        </div>
-                    </div>`;
+                    const hasSubfolders = activeFolder.subfoldersList.length > 0;
+                    const activeSubfolder = state.pfOpenSubfolder ? activeFolder.subfoldersList.find((sf) => sf.key === state.pfOpenSubfolder) : null;
+                    if (state.pfOpenSubfolder && !activeSubfolder) state.pfOpenSubfolder = null;
 
-                    if (state.pfViewMode === "coverflow") {
-                        const safeIdx = Math.min(Math.max(0, state.coverflowIdx), Math.max(0, itemsToShow.length - 1));
-                        state.coverflowIdx = safeIdx;
-                        html += `<div class="relative h-[320px] sm:h-[380px] coverflow-stage overflow-hidden rounded-3xl glass-panel border border-ashour-400/30">
-                            ${itemsToShow.map((item, idx) => {
-                                const diff = idx - safeIdx, abs = Math.abs(diff);
-                                const thumb = item.type === "video" ? getVideoThumb(item.url, item.thumb) : item.url;
-                                const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
-                                return `<div onclick="${idx === safeIdx ? `openMediaFromPortfolio('${escHtml(item.id)}')` : `setCoverflowIndex(${idx})`}" class="coverflow-card cursor-pointer w-[240px] sm:w-[340px] rounded-2xl overflow-hidden border border-cyan-400/40 bg-black shadow-2xl" style="transform: translate(-50%, -50%) translateX(${diff * 190}px) translateZ(${-abs * 140}px) rotateY(${diff * -26}deg); opacity:${abs > 2 ? 0 : 1 - abs * 0.25}; z-index:${20 - abs};">
-                                    <img src="${escHtml(thumb)}" alt="${escHtml(title)}" class="w-full aspect-video object-cover" />
-                                    <div class="p-3 bg-[#120b24]/95 text-xs font-extrabold text-white truncate">${escHtml(title)}</div>
-                                </div>`;
-                            }).join("")}
-                            <button type="button" onclick="stepCoverflow(-1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">‹</button>
-                            <button type="button" onclick="stepCoverflow(1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">›</button>
+                    if (hasSubfolders && !activeSubfolder) {
+                        state._subfolderKeys = activeFolder.subfoldersList.map((sf) => sf.key);
+                        const looseItems = activeFolder.items.filter((i) => !(i.subfolderAr || i.subfolderEn || "").trim());
+                        html += `<div class="flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-cyan-400/30">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
+                                <button type="button" onclick="backToPortfolioFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${isAr ? "العودة للفولدرات" : "All Folders"}</button>
+                                <span class="text-white">📁 ${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</span>
+                            </div>
                         </div>`;
-                    } else {
-                        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                            ${itemsToShow.map((item) => {
-                                const thumb = item.type === "video" ? getVideoThumb(item.url, item.thumb) : item.url;
+
+                        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${activeFolder.subfoldersList.map((sf, sfIdx) => {
+                            const c1 = sf.cover || getItemCover(sf.items[0]);
+                            const c2 = sf.items[1] ? getItemCover(sf.items[1]) : c1;
+                            return `<div onclick="openPortfolioSubfolderByIdx(${sfIdx})" class="folder-3d-card cursor-pointer glass-panel rounded-3xl p-4 border border-cyan-400/35 space-y-3">
+                                <div class="relative aspect-video">
+                                    <img src="${escHtml(c2)}" class="folder-fan-img folder-fan-back absolute inset-0 w-full h-full object-cover rounded-2xl opacity-45 scale-95" />
+                                    <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-black/50">
+                                        <img src="${escHtml(c1)}" class="w-full h-full object-cover" />
+                                        <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-[11px] font-black text-cyan-300 border border-cyan-400/40">${sf.items.length} ${isAr ? "عناصر" : "items"}</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-black text-sm text-white truncate">📂 ${escHtml(isAr ? sf.subfolderAr : sf.subfolderEn)}</span>
+                                        <span class="text-xs font-extrabold text-cyan-300 shrink-0">${isAr ? "فتح ←" : "Open →"}</span>
+                                    </div>
+                                    ${sf.descAr ? `<p class="text-xs text-slate-400 line-clamp-2">${escHtml(sf.descAr)}</p>` : ""}
+                                </div>
+                            </div>`;
+                        }).join("")}</div>`;
+
+                        if (looseItems.length) {
+                            html += `<div class="pt-4 space-y-3"><h4 class="text-xs font-black text-slate-300">${isAr ? "عناصر عامة داخل الفولدر" : "General Folder Items"}</h4><div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">${looseItems.map((item) => {
+                                const thumb = getItemCover(item);
                                 const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
                                 return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" class="cursor-pointer glass-panel rounded-2xl overflow-hidden border border-ashour-400/25 group">
                                     <div class="relative aspect-video bg-black/50 overflow-hidden">
@@ -1715,8 +1965,60 @@
                                         <span class="text-[11px] font-bold text-cyan-300 shrink-0">${item.type === "video" ? "▶ Video" : "🖼 Photo"}</span>
                                     </div>
                                 </div>`;
-                            }).join("")}
+                            }).join("")}</div></div>`;
+                        }
+                    } else {
+                        const itemsToShow = activeSubfolder ? activeSubfolder.items : activeFolder.items;
+                        html += `<div class="flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-cyan-400/30">
+                            <div class="flex items-center gap-2 text-xs sm:text-sm font-black flex-wrap">
+                                ${activeSubfolder
+                                    ? `<button type="button" onclick="backToMainFolderSubfolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</button><span class="text-white">📂 ${escHtml(isAr ? activeSubfolder.subfolderAr : activeSubfolder.subfolderEn)}</span>`
+                                    : `<button type="button" onclick="backToPortfolioFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${isAr ? "العودة للفولدرات" : "All Folders"}</button><span class="text-white">${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</span>`
+                                }
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="setPortfolioViewMode('grid')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'grid' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">${isAr ? "شبكة" : "Grid"}</button>
+                                <button type="button" onclick="setPortfolioViewMode('coverflow')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'coverflow' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">3D Flow</button>
+                            </div>
                         </div>`;
+                        if (activeSubfolder && activeSubfolder.descAr) {
+                            html += `<p class="text-xs sm:text-sm text-slate-300 px-2">${escHtml(activeSubfolder.descAr)}</p>`;
+                        }
+
+                        if (state.pfViewMode === "coverflow") {
+                            const safeIdx = Math.min(Math.max(0, state.coverflowIdx), Math.max(0, itemsToShow.length - 1));
+                            state.coverflowIdx = safeIdx;
+                            html += `<div class="relative h-[320px] sm:h-[380px] coverflow-stage overflow-hidden rounded-3xl glass-panel border border-ashour-400/30">
+                                ${itemsToShow.map((item, idx) => {
+                                    const diff = idx - safeIdx, abs = Math.abs(diff);
+                                    const thumb = getItemCover(item);
+                                    const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
+                                    return `<div onclick="${idx === safeIdx ? `openMediaFromPortfolio('${escHtml(item.id)}')` : `setCoverflowIndex(${idx})`}" class="coverflow-card cursor-pointer w-[240px] sm:w-[340px] rounded-2xl overflow-hidden border border-cyan-400/40 bg-black shadow-2xl" style="transform: translate(-50%, -50%) translateX(${diff * 190}px) translateZ(${-abs * 140}px) rotateY(${diff * -26}deg); opacity:${abs > 2 ? 0 : 1 - abs * 0.25}; z-index:${20 - abs};">
+                                        <img src="${escHtml(thumb)}" alt="${escHtml(title)}" class="w-full aspect-video object-cover" />
+                                        <div class="p-3 bg-[#120b24]/95 text-xs font-extrabold text-white truncate">${escHtml(title)}</div>
+                                    </div>`;
+                                }).join("")}
+                                <button type="button" onclick="stepCoverflow(-1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">‹</button>
+                                <button type="button" onclick="stepCoverflow(1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">›</button>
+                            </div>`;
+                        } else {
+                            html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                                ${itemsToShow.map((item) => {
+                                    const thumb = getItemCover(item);
+                                    const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
+                                    return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" class="cursor-pointer glass-panel rounded-2xl overflow-hidden border border-ashour-400/25 group">
+                                        <div class="relative aspect-video bg-black/50 overflow-hidden">
+                                            <img src="${escHtml(thumb)}" alt="${escHtml(title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                            ${item.type === "video" ? `<div class="absolute inset-0 bg-black/35 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
+                                        </div>
+                                        <div class="p-3.5 flex items-center justify-between gap-2">
+                                            <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escHtml(title)}</span>
+                                            <span class="text-[11px] font-bold text-cyan-300 shrink-0">${item.type === "video" ? "▶ Video" : "🖼 Photo"}</span>
+                                        </div>
+                                    </div>`;
+                                }).join("")}
+                            </div>`;
+                        }
                     }
                 }
             }
@@ -1726,14 +2028,14 @@
                 html += folders.length === 0
                     ? `<div class="text-center py-12 glass-panel rounded-3xl text-slate-400 text-sm">${isAr ? "لا توجد أعمال حالياً." : "No items yet."}</div>`
                     : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${folders.map((f, fIdx) => {
-                        const c1 = f.items[0].type === "video" ? getVideoThumb(f.items[0].url, f.items[0].thumb) : f.items[0].url;
-                        const c2 = f.items[1] ? (f.items[1].type === "video" ? getVideoThumb(f.items[1].url, f.items[1].thumb) : f.items[1].url) : c1;
+                        const c1 = f.cover || getItemCover(f.items[0]);
+                        const c2 = f.items[1] ? getItemCover(f.items[1]) : c1;
                         return `<div onclick="openPortfolioFolderByIdx(${fIdx})" class="folder-3d-card cursor-pointer glass-panel rounded-3xl p-4 border border-ashour-400/30 space-y-3">
                             <div class="relative aspect-video">
                                 <img src="${escHtml(c2)}" class="folder-fan-img folder-fan-back absolute inset-0 w-full h-full object-cover rounded-2xl opacity-45 scale-95" />
                                 <div class="relative z-10 w-full h-full rounded-2xl overflow-hidden border border-white/15 bg-black/50">
                                     <img src="${escHtml(c1)}" class="w-full h-full object-cover" />
-                                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-[11px] font-black text-cyan-300 border border-cyan-400/40">${f.items.length} ${isAr ? "عناصر" : "items"}</span>
+                                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 text-[11px] font-black text-cyan-300 border border-cyan-400/40">${f.subfoldersList.length ? `${f.subfoldersList.length} ${isAr ? "أقسام" : "folders"} • ` : ""}${f.items.length} ${isAr ? "عناصر" : "items"}</span>
                                 </div>
                             </div>
                             <div class="flex items-center justify-between gap-2">
@@ -1998,29 +2300,201 @@
         }
 
         function populateAdminLists() {
-            const pfSorted = getSortedPortfolio();
+            const selType = document.getElementById("adm-pf-type")?.value || "photo";
+            const selSubcat = document.getElementById("adm-pf-subcat")?.value || "";
+            const allPfSorted = getSortedPortfolio();
+            const searchQ = (state.adminPfSearch || "").trim().toLowerCase();
+
+            let basePf = state.adminPfShowAll
+                ? allPfSorted
+                : allPfSorted.filter((it) => it.type === selType && (!selSubcat || it.subcat === selSubcat));
+
+            if (searchQ) {
+                basePf = basePf.filter((it) =>
+                    (it.folderAr || "").toLowerCase().includes(searchQ) ||
+                    (it.folderEn || "").toLowerCase().includes(searchQ) ||
+                    (it.subfolderAr || "").toLowerCase().includes(searchQ) ||
+                    (it.subfolderEn || "").toLowerCase().includes(searchQ) ||
+                    (it.titleAr || "").toLowerCase().includes(searchQ) ||
+                    (it.titleEn || "").toLowerCase().includes(searchQ)
+                );
+            }
+
+            const pfShowAllBtn = document.getElementById("adm-pf-show-all-btn");
+            if (pfShowAllBtn) pfShowAllBtn.textContent = state.adminPfShowAll ? "فلترة حسب المختار" : "عرض كل المعرض";
+
+            const groupedAdmin = groupItemsByFolder(basePf);
+            state._adminFolderMap = groupedAdmin;
+
+            // Validate open folder/subfolder
+            let activeAdmFolder = state.adminPfOpenFolder ? groupedAdmin.find((f) => f.key === state.adminPfOpenFolder) : null;
+            if (state.adminPfOpenFolder && !activeAdmFolder) {
+                state.adminPfOpenFolder = null;
+                state.adminPfOpenSubfolder = null;
+            }
+            let activeAdmSub = (activeAdmFolder && state.adminPfOpenSubfolder)
+                ? activeAdmFolder.subfoldersList.find((sf) => sf.key === state.adminPfOpenSubfolder)
+                : null;
+            if (state.adminPfOpenSubfolder && !activeAdmSub) {
+                state.adminPfOpenSubfolder = null;
+            }
+
+            const activeFIdx = activeAdmFolder ? groupedAdmin.indexOf(activeAdmFolder) : -1;
+            const activeSfIdx = (activeAdmFolder && activeAdmSub) ? activeAdmFolder.subfoldersList.indexOf(activeAdmSub) : -1;
+
+            // Render Breadcrumb & Context Actions
+            const bcEl = document.getElementById("adm-pf-breadcrumb");
+            if (bcEl) {
+                if (!activeAdmFolder) {
+                    bcEl.innerHTML = `
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-white">
+                            <span>📁 كل الفولدرات الرئيسية (${groupedAdmin.length})</span>
+                        </div>
+                        <span class="text-[11px] text-slate-400">اختر أي فولدر للدخول وتعديل الساب فولدرات والعناصر بداخله</span>
+                    `;
+                } else if (!activeAdmSub) {
+                    bcEl.innerHTML = `
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black flex-wrap">
+                            <button type="button" onclick="adminBackToRootFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← كل الفولدرات</button>
+                            <span class="text-white">📁 ${escHtml(activeAdmFolder.folderAr)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, false)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/80 hover:bg-emerald-500 text-white">+ إضافة صور/فيديو هنا</button>
+                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, true)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-cyan-600/80 hover:bg-cyan-500 text-white">+ ساب فولدر جديد</button>
+                            <button type="button" onclick="openEditFolderModal('main', ${activeFIdx}, -1)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-ashour-600/40 text-ashour-200 hover:bg-ashour-600/60">✏️ تعديل الفولدر</button>
+                            <button type="button" onclick="deleteEntireFolder('main', ${activeFIdx}, -1)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600/30 text-rose-300 hover:bg-rose-600/50">🗑️ حذف الفولدر</button>
+                        </div>
+                    `;
+                } else {
+                    bcEl.innerHTML = `
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black flex-wrap">
+                            <button type="button" onclick="adminBackToRootFolders()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">كل الفولدرات</button>
+                            <button type="button" onclick="adminBackToMainFolder()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← 📁 ${escHtml(activeAdmFolder.folderAr)}</button>
+                            <span class="text-white">📂 ${escHtml(activeAdmSub.subfolderAr)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, ${activeSfIdx}, false)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/80 hover:bg-emerald-500 text-white">+ إضافة صور/فيديو هنا</button>
+                            <button type="button" onclick="openEditFolderModal('sub', ${activeFIdx}, ${activeSfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-600/35 text-cyan-200 hover:bg-cyan-600/55">✏️ تعديل الساب فولدر</button>
+                            <button type="button" onclick="deleteEntireFolder('sub', ${activeFIdx}, ${activeSfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600/30 text-rose-300 hover:bg-rose-600/50">🗑️ حذف الساب فولدر</button>
+                        </div>
+                    `;
+                }
+            }
+
+            // Render Explorer Folders / Subfolders Grid
+            const foldersMgr = document.getElementById("adm-folders-manager");
+            const foldersCount = document.getElementById("adm-folders-count");
+            if (!activeAdmFolder) {
+                if (foldersCount) foldersCount.textContent = String(groupedAdmin.length);
+                if (foldersMgr) {
+                    foldersMgr.innerHTML = groupedAdmin.length === 0
+                        ? `<p class="text-xs text-slate-400 col-span-full">لا توجد فولدرات في هذا القسم حالياً.</p>`
+                        : groupedAdmin.map((f, fIdx) => {
+                            const thumb = f.cover || getItemCover(f.items[0]);
+                            return `
+                            <div class="glass-panel rounded-2xl p-4 border border-cyan-400/25 space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sm font-black text-white truncate">📁 ${escHtml(f.folderAr)}</div>
+                                        <div class="text-[11px] text-slate-400">${f.items.length} عناصر ${f.subfoldersList.length ? `• ${f.subfoldersList.length} ساب فولدر` : ""}</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                                    <button type="button" onclick="adminOpenMainFolder(${fIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 فتح وإدارة</button>
+                                    <button type="button" onclick="openQuickAddModal(${fIdx}, -1, false)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">+ إضافة</button>
+                                    <button type="button" onclick="openEditFolderModal('main', ${fIdx}, -1)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">✏️ تعديل</button>
+                                    <button type="button" onclick="deleteEntireFolder('main', ${fIdx}, -1)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
+                                </div>
+                            </div>`;
+                        }).join("");
+                }
+            } else if (!activeAdmSub) {
+                const sfs = activeAdmFolder.subfoldersList;
+                if (foldersCount) foldersCount.textContent = String(sfs.length);
+                if (foldersMgr) {
+                    foldersMgr.innerHTML = sfs.length === 0
+                        ? `<div class="col-span-full flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white/5 text-xs text-slate-400"><span>لا توجد ساب فولدرات داخل "${escHtml(activeAdmFolder.folderAr)}" حالياً — كل العناصر معروضة بالأسفل.</span><button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, true)" class="px-3 py-1.5 rounded-xl font-black bg-cyan-600 text-white">+ إنشاء أول ساب فولدر</button></div>`
+                        : sfs.map((sf, sfIdx) => {
+                            const thumb = sf.cover || getItemCover(sf.items[0]);
+                            return `
+                            <div class="glass-panel rounded-2xl p-4 border border-ashour-400/30 space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-sm font-black text-cyan-200 truncate">📂 ${escHtml(sf.subfolderAr)}</div>
+                                        <div class="text-[11px] text-slate-400 truncate">${sf.items.length} عناصر ${sf.descAr ? `• ${escHtml(sf.descAr)}` : ""}</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                                    <button type="button" onclick="adminOpenSubfolder(${activeFIdx}, ${sfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 دخول وتعديل</button>
+                                    <button type="button" onclick="openQuickAddModal(${activeFIdx}, ${sfIdx}, false)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">+ إضافة هنا</button>
+                                    <button type="button" onclick="openEditFolderModal('sub', ${activeFIdx}, ${sfIdx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">✏️ تعديل</button>
+                                    <button type="button" onclick="deleteEntireFolder('sub', ${activeFIdx}, ${sfIdx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
+                                </div>
+                            </div>`;
+                        }).join("");
+                }
+            } else {
+                if (foldersCount) foldersCount.textContent = String(activeAdmSub.items.length);
+                if (foldersMgr) {
+                    foldersMgr.innerHTML = `<div class="col-span-full p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div>
+                            <span class="font-black text-cyan-200">أنت الآن داخل الساب فولدر: 📂 ${escHtml(activeAdmSub.subfolderAr)}</span>
+                            ${activeAdmSub.descAr ? `<p class="text-slate-300 mt-0.5">${escHtml(activeAdmSub.descAr)}</p>` : ""}
+                        </div>
+                        <span class="text-slate-300 font-bold">${activeAdmSub.items.length} عناصر بالأسفل</span>
+                    </div>`;
+                }
+            }
+
+            // Determine displayed items based on current Explorer location
+            const pfSorted = activeAdmSub
+                ? activeAdmSub.items
+                : activeAdmFolder
+                    ? activeAdmFolder.items
+                    : basePf;
+            state._adminDisplayedPf = pfSorted;
+
+            const pfFilterLbl = document.getElementById("adm-pf-filter-label");
+            if (pfFilterLbl) {
+                const subObj = [...PHOTO_SUBCATS, ...VIDEO_SUBCATS].find((s) => s.id === selSubcat);
+                if (activeAdmSub) pfFilterLbl.textContent = `داخل: ${activeAdmFolder.folderAr} ← ${activeAdmSub.subfolderAr}`;
+                else if (activeAdmFolder) pfFilterLbl.textContent = `داخل الفولدر: ${activeAdmFolder.folderAr}`;
+                else pfFilterLbl.textContent = state.adminPfShowAll ? "عرض الكل" : `معروض: ${selType === "video" ? "فيديوهات" : "صور"} ← ${subObj ? subObj.ar : selSubcat}`;
+            }
+
             const pfCount = document.getElementById("adm-pf-count");
             const pfList = document.getElementById("adm-portfolio-list");
             if (pfCount) pfCount.textContent = String(pfSorted.length);
             if (pfList) {
-                pfList.innerHTML = pfSorted.map((item, idx) => `
-                    <div class="glass-panel rounded-2xl p-3 border border-white/10 space-y-2">
-                        <img src="${escHtml(item.type === 'video' ? getVideoThumb(item.url, item.thumb) : item.url)}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
+                pfList.innerHTML = pfSorted.length === 0
+                    ? `<p class="text-xs text-slate-400 col-span-full">لا توجد عناصر هنا حالياً.</p>`
+                    : pfSorted.map((item, idx) => `
+                    <div class="glass-panel rounded-2xl p-3 border border-white/10 space-y-2.5">
+                        <div class="relative">
+                            <img src="${escHtml(getItemCover(item))}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
+                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-black/75 text-[10px] font-black text-cyan-300">${item.type === "video" ? "🎬 فيديو" : "📷 صورة"}</span>
+                        </div>
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
                                 <div class="text-xs font-black text-white truncate">${escHtml(item.titleAr || item.folderAr)}</div>
-                                <div class="text-[11px] text-cyan-300 truncate">📁 ${escHtml(item.folderAr || "")} • ${item.type === "video" ? "🎬 فيديو" : "📷 صورة"}</div>
+                                <div class="text-[11px] text-cyan-300 truncate">📁 ${escHtml(item.folderAr || "")}${item.subfolderAr ? ` / 📂 ${escHtml(item.subfolderAr)}` : ""}</div>
                             </div>
                             <div class="flex gap-1 shrink-0">
                                 <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▲</button>
                                 <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', 1)" ${idx === pfSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▼</button>
                             </div>
                         </div>
-                        <button type="button" onclick="deletePortfolioItem('${escHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        <div class="flex items-center gap-1.5 pt-1 border-t border-white/10">
+                            <button type="button" onclick="openEditPortfolioItemModal('${escHtml(item.id)}')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/45">✏️ تعديل العنصر</button>
+                            <button type="button" onclick="deletePortfolioItem('${escHtml(item.id)}')" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
+                        </div>
                     </div>
                 `).join("");
             }
 
+            // Reviews Admin with Full Control
             const allRevs = [...(state.data.reviews || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
             const pendingRevs = allRevs.filter((r) => r.status === "pending");
             const approvedRevs = allRevs.filter((r) => (r.status || "approved") === "approved");
@@ -2037,43 +2511,77 @@
                         <div class="text-xs font-black text-amber-300">بانتظار الموافقة — ${escHtml(r.nameAr || "بدون اسم")}</div>
                         ${r.quoteAr ? `<p class="text-xs text-slate-300">${escHtml(r.quoteAr)}</p>` : ""}
                         ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-40 object-contain rounded-xl bg-black/40" />` : ""}
+                        ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
                         ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
                         <div class="flex gap-2">
                             <button type="button" onclick="approveReviewFromAdmin('${escHtml(r.id)}')" class="flex-1 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white">✓ موافقة ونشر</button>
-                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-600/25 text-cyan-200">تعديل</button>
+                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-600/25 text-cyan-200">✏️ تعديل</button>
                             <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-rose-600/25 text-rose-300">✕ رفض</button>
                         </div>
                     </div>
                 `).join("");
             }
 
+            const selRevCat = document.getElementById("adm-rev-category")?.value || "clients";
+            const revQ = (state.adminRevSearch || "").trim().toLowerCase();
+            const revMedia = state.adminRevMediaFilter || "all";
+            let filteredApprovedRevs = state.adminRevShowAll
+                ? approvedRevs
+                : approvedRevs.filter((r) => (r.category || "clients") === selRevCat);
+            if (revMedia === "image") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.feedbackImage || r.workPhoto));
+            else if (revMedia === "video") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.videoUrl));
+            else if (revMedia === "audio") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.audioUrl || r.voiceUrl));
+            else if (revMedia === "text") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.quoteAr || r.quoteEn) && !r.feedbackImage && !r.videoUrl && !r.audioUrl);
+            if (revQ) {
+                filteredApprovedRevs = filteredApprovedRevs.filter((r) =>
+                    (r.nameAr || "").toLowerCase().includes(revQ) ||
+                    (r.nameEn || "").toLowerCase().includes(revQ) ||
+                    (r.roleAr || "").toLowerCase().includes(revQ) ||
+                    (r.quoteAr || "").toLowerCase().includes(revQ)
+                );
+            }
+            state._adminDisplayedRevs = filteredApprovedRevs;
+
+            const revShowAllBtn = document.getElementById("adm-rev-show-all-btn");
+            if (revShowAllBtn) revShowAllBtn.textContent = state.adminRevShowAll ? "فلترة حسب المختار" : "عرض كل الفيدباك";
+            const revFilterLbl = document.getElementById("adm-rev-filter-label");
+            if (revFilterLbl) revFilterLbl.textContent = state.adminRevShowAll ? "(الكل)" : `(${selRevCat === "training" ? "فيدباك التدريب" : "فيدباك العملاء"})`;
+
             const revCountEl = document.getElementById("adm-rev-count");
-            if (revCountEl) revCountEl.textContent = String(approvedRevs.length);
+            if (revCountEl) revCountEl.textContent = String(filteredApprovedRevs.length);
             const revList = document.getElementById("adm-reviews-list");
             if (revList) {
-                revList.innerHTML = approvedRevs.map((r, idx) => `
+                revList.innerHTML = filteredApprovedRevs.length === 0
+                    ? `<p class="text-xs text-slate-400 col-span-full">لا يوجد فيدباك مطابق للفلتر حالياً.</p>`
+                    : filteredApprovedRevs.map((r, idx) => `
                     <div class="glass-panel rounded-2xl p-4 border border-white/10 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${(r.category || 'clients') === 'training' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-ashour-500/25 text-ashour-200'}">${(r.category || 'clients') === 'training' ? 'فيدباك التدريب' : 'فيدباك العملاء'}</span>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${(r.category || 'clients') === 'training' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-ashour-500/25 text-ashour-200'}">${(r.category || 'clients') === 'training' ? 'فيدباك التدريب' : 'فيدباك العملاء'}</span>
+                                    ${r.feedbackImage ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/10 text-slate-300">🖼️ صورة</span>` : ""}
+                                    ${r.videoUrl ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-cyan-500/15 text-cyan-200">🎬 فيديو</span>` : ""}
+                                    ${(r.audioUrl || r.voiceUrl) ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-200">🎙 صوت</span>` : ""}
+                                </div>
                                 <div class="text-sm font-black text-white truncate mt-1">${escHtml(r.nameAr || r.nameEn || ((r.audioUrl || r.voiceUrl) ? "فيدباك صوتي" : r.videoUrl ? "فيدباك فيديو" : "فيدباك صورة"))}</div>
                                 ${r.quoteAr ? `<p class="text-xs text-slate-300 line-clamp-2">${escHtml(r.quoteAr)}</p>` : ""}
                             </div>
                             <div class="flex gap-1 shrink-0">
                                 <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', 1)" ${idx === approvedRevs.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', 1)" ${idx === filteredApprovedRevs.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
                             </div>
                         </div>
                         ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
+                        ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
                         ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
-                        <div class="flex gap-2 pt-1">
-                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-600/25 text-cyan-200">تعديل</button>
-                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
+                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/45">✏️ تعديل كامل</button>
+                            <button type="button" onclick="toggleReviewPublishStatus('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500/20 text-amber-300 hover:bg-amber-500/35" title="إخفاء الفيدباك مؤقتاً">👁️ إخفاء</button>
+                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
                         </div>
                     </div>
                 `).join("");
             }
-
             const partnersSorted = getSortedPartners();
             const pList = document.getElementById("adm-partners-list");
             if (pList) {
@@ -2114,67 +2622,56 @@
                     </div>
                 `).join("");
             }
-
-            // Admin Gear List
-            const gearArr = state.data.gear || [];
-            const gearListEl = document.getElementById("adm-gear-list");
-            if (gearListEl) {
-                gearListEl.innerHTML = gearArr.map((g, idx) => `
-                    <div class="glass-panel rounded-xl p-3 border border-white/10 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <span class="text-[10px] font-extrabold text-ashour-300">${escHtml(g.catAr || "")}</span>
-                                <div class="text-xs font-black text-white truncate">${escHtml(g.nameAr || "")}</div>
-                                <p class="text-[11px] text-slate-400 line-clamp-2">${escHtml(g.specAr || "")}</p>
-                            </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveGearOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveGearOrder(${idx}, 1)" ${idx === gearArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+            const gearList = document.getElementById("adm-gear-list");
+            if (gearList) {
+                const gArr = state.data.gear || [];
+                gearList.innerHTML = gArr.map((g, i) => `
+                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-white truncate">${escHtml(g.nameAr || g.nameEn)}</div>
+                            <div class="text-[10px] text-ashour-300 truncate">${escHtml(g.catAr || "")} — ${escHtml(g.specAr || "")}</div>
                         </div>
-                        <button type="button" onclick="deleteGearFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, 1)" ${i === gArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            <button type="button" onclick="deleteConfigArrayItem('gear', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
                     </div>
                 `).join("");
             }
 
-            // Admin Policy List
-            const polArr = state.data.policy || [];
-            const polListEl = document.getElementById("adm-policy-list");
-            if (polListEl) {
-                polListEl.innerHTML = polArr.map((p, idx) => `
-                    <div class="glass-panel rounded-xl p-3 border border-white/10 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-xs font-black text-cyan-300 truncate">${idx + 1}. ${escHtml(p.titleAr || "")}</div>
-                                <p class="text-[11px] text-slate-300 line-clamp-2 mt-0.5">${escHtml(p.descAr || "")}</p>
-                            </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="movePolicyOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="movePolicyOrder(${idx}, 1)" ${idx === polArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+            const polList = document.getElementById("adm-policy-list");
+            if (polList) {
+                const pArr = state.data.policy || [];
+                polList.innerHTML = pArr.map((p, i) => `
+                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-white truncate">${escHtml(p.titleAr || p.titleEn)}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${escHtml(p.descAr || "")}</div>
                         </div>
-                        <button type="button" onclick="deletePolicyFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, 1)" ${i === pArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            <button type="button" onclick="deleteConfigArrayItem('policy', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
                     </div>
                 `).join("");
             }
 
-            // Admin FAQ List
-            const faqArr = state.data.faq || [];
-            const faqListEl = document.getElementById("adm-faq-list");
-            if (faqListEl) {
-                faqListEl.innerHTML = faqArr.map((f, idx) => `
-                    <div class="glass-panel rounded-xl p-3.5 border border-white/10 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="text-xs font-black text-white">${escHtml(f.qAr || "")}</div>
-                                <p class="text-[11px] text-slate-300 mt-1">${escHtml(f.aAr || "")}</p>
-                            </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveFaqOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveFaqOrder(${idx}, 1)" ${idx === faqArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+            const faqAdmList = document.getElementById("adm-faq-list");
+            if (faqAdmList) {
+                const fArr = state.data.faq || [];
+                faqAdmList.innerHTML = fArr.map((f, i) => `
+                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-white truncate">${escHtml(f.qAr || f.qEn)}</div>
+                            <div class="text-[10px] text-slate-400 truncate">${escHtml(f.aAr || "")}</div>
                         </div>
-                        <button type="button" onclick="deleteFaqFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        <div class="flex gap-1 shrink-0">
+                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, 1)" ${i === fArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            <button type="button" onclick="deleteConfigArrayItem('faq', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
                     </div>
                 `).join("");
             }
@@ -2212,8 +2709,8 @@
         window.openStandalonePortfolio = () => { document.getElementById("standalone-portfolio-view")?.classList.remove("hidden"); renderPortfolioInto("standalone-portfolio-mount"); };
         window.exitStandalonePortfolio = () => document.getElementById("standalone-portfolio-view")?.classList.add("hidden");
         window.copyPortfolioDirectLink = () => copyTextSafe(window.location.href, "تم نسخ الرابط ✓");
-        window.setPortfolioType = (t) => { state.pfType = t; state.pfSubcat = "all"; state.pfOpenFolder = null; renderPortfolio(); };
-        window.setPortfolioSubcat = (s) => { state.pfSubcat = s; state.pfOpenFolder = null; renderPortfolio(); };
+        window.setPortfolioType = (t) => { state.pfType = t; state.pfSubcat = "all"; state.pfOpenFolder = null; state.pfOpenSubfolder = null; renderPortfolio(); };
+        window.setPortfolioSubcat = (s) => { state.pfSubcat = s; state.pfOpenFolder = null; state.pfOpenSubfolder = null; renderPortfolio(); };
         window.setPortfolioViewMode = (m) => { state.pfViewMode = m; renderPortfolio(); };
         window.openPortfolioFolder = (k) => { state.pfOpenFolder = k; state.coverflowIdx = 0; renderPortfolio(); };
         window.openPortfolioFolderByIdx = (idx) => {
@@ -2234,7 +2731,7 @@
             state.lightboxIdx = Math.min(Math.max(0, idx), list.length - 1);
             renderMediaModalCurrent();
         };
-        window.backToPortfolioFolders = () => { state.pfOpenFolder = null; renderPortfolio(); };
+        window.backToPortfolioFolders = () => { state.pfOpenFolder = null; state.pfOpenSubfolder = null; renderPortfolio(); };
         window.setCoverflowIndex = (i) => { state.coverflowIdx = i; renderPortfolio(); };
         window.stepCoverflow = (d) => { state.coverflowIdx = Math.max(0, state.coverflowIdx + d); renderPortfolio(); };
 
@@ -2426,31 +2923,291 @@
             if (el) el.textContent = c ? `تم اختيار ${c} صورة` : "";
         };
 
+        window.populateAdminLists = populateAdminLists;
+        window.toggleAdminPortfolioShowAll = () => { state.adminPfShowAll = !state.adminPfShowAll; populateAdminLists(); };
+        window.toggleAdminReviewsShowAll = () => { state.adminRevShowAll = !state.adminRevShowAll; populateAdminLists(); };
+        window.openPortfolioSubfolderByIdx = (idx) => {
+            const k = (state._subfolderKeys || [])[idx];
+            if (k !== undefined) { state.pfOpenSubfolder = k; state.coverflowIdx = 0; renderPortfolio(); }
+        };
+        window.backToMainFolderSubfolders = () => { state.pfOpenSubfolder = null; renderPortfolio(); };
+
+        window.openEditFolderModal = (mode, fIdx, sfIdx) => {
+            const f = (state._adminFolderMap || [])[fIdx];
+            if (!f) return;
+            const sf = mode === "sub" ? f.subfoldersList[sfIdx] : null;
+            document.getElementById("edit-folder-mode").value = mode;
+            document.getElementById("edit-folder-type").value = f.items[0]?.type || "photo";
+            document.getElementById("edit-folder-subcat").value = f.items[0]?.subcat || "";
+            document.getElementById("edit-folder-orig-main").value = f.key;
+            document.getElementById("edit-folder-orig-sub").value = sf ? sf.key : "";
+            document.getElementById("edit-folder-modal-title").textContent = mode === "sub" ? `تعديل الساب فولدر: ${sf.subfolderAr}` : `تعديل الفولدر الرئيسي: ${f.folderAr}`;
+            document.getElementById("edit-folder-name-ar").value = mode === "sub" ? sf.subfolderAr : f.folderAr;
+            document.getElementById("edit-folder-name-en").value = mode === "sub" ? sf.subfolderEn : f.folderEn;
+            document.getElementById("edit-folder-desc-ar").value = mode === "sub" ? (sf.descAr || "") : "";
+            document.getElementById("edit-folder-desc-wrap").classList.toggle("hidden", mode !== "sub");
+            document.getElementById("edit-folder-cover-url").value = mode === "sub" ? (sf.cover || "") : (f.cover || "");
+            document.getElementById("edit-folder-cover-file").value = "";
+            document.getElementById("admin-edit-folder-modal")?.classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
+        };
+        window.closeEditFolderModal = () => document.getElementById("admin-edit-folder-modal")?.classList.add("hidden");
+
+        window.saveEditedFolder = async () => {
+            const mode = document.getElementById("edit-folder-mode").value;
+            const origMain = document.getElementById("edit-folder-orig-main").value;
+            const origSub = document.getElementById("edit-folder-orig-sub").value;
+            const nameAr = document.getElementById("edit-folder-name-ar").value.trim();
+            const nameEn = document.getElementById("edit-folder-name-en").value.trim() || nameAr;
+            const descAr = document.getElementById("edit-folder-desc-ar").value.trim();
+            if (!nameAr) return showToast("أدخل الاسم أولاً");
+
+            let cover = document.getElementById("edit-folder-cover-url").value.trim();
+            const cf = document.getElementById("edit-folder-cover-file").files[0];
+            if (cf) cover = await compressImageFile(cf, 1100, 0.82);
+
+            const targets = (state.data.portfolio || []).filter((it) => {
+                const mKey = (it.folderAr || it.folderEn || "أعمال عامة").trim();
+                if (mKey !== origMain) return false;
+                if (mode === "sub") return (it.subfolderAr || it.subfolderEn || "").trim() === origSub;
+                return true;
+            });
+
+            for (const it of targets) {
+                const updated = mode === "sub"
+                    ? { ...it, subfolderAr: nameAr, subfolderEn: nameEn, subfolderDescAr: descAr, subfolderCover: cover }
+                    : { ...it, folderAr: nameAr, folderEn: nameEn, folderCover: cover };
+                await saveCollectionDoc("ashour_portfolio_items", "portfolio", updated, true);
+            }
+            window.closeEditFolderModal();
+            showToast("تم حفظ تعديلات الفولدر بنجاح ✓");
+            renderPortfolio();
+            populateAdminLists();
+        };
+
         window.addPortfolioItemFromAdmin = async () => {
             const type = document.getElementById("adm-pf-type").value;
             const subcat = document.getElementById("adm-pf-subcat").value;
             const folderAr = document.getElementById("adm-pf-folder-ar").value.trim() || "أعمال عامة";
             const folderEn = document.getElementById("adm-pf-folder-en").value.trim() || folderAr;
-            const titleAr = document.getElementById("adm-pf-title-ar").value.trim() || folderAr;
+            const subfolderAr = (document.getElementById("adm-pf-subfolder-ar")?.value || "").trim();
+            const subfolderEn = (document.getElementById("adm-pf-subfolder-en")?.value || "").trim() || subfolderAr;
+            const subfolderDescAr = (document.getElementById("adm-pf-subfolder-desc-ar")?.value || "").trim();
+            const titleAr = document.getElementById("adm-pf-title-ar").value.trim() || subfolderAr || folderAr;
             const titleEn = document.getElementById("adm-pf-title-en").value.trim() || titleAr;
+
+            let customCover = (document.getElementById("adm-pf-cover-url")?.value || "").trim();
+            const coverFile = document.getElementById("adm-pf-cover-file")?.files[0];
+            if (coverFile) customCover = await compressImageFile(coverFile, 1100, 0.82);
+            const coverTarget = document.getElementById("adm-pf-cover-target")?.value || "folder";
+            const coverFields = customCover
+                ? (coverTarget === "folder" ? { folderCover: customCover } : coverTarget === "subfolder" ? { subfolderCover: customCover } : { coverImage: customCover, thumb: customCover })
+                : {};
+
+            const baseFields = { type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr, ...coverFields };
             const toAdd = [];
             if (type === "photo") {
                 const files = collectImageFilesFromInputs(["adm-pf-files", "adm-pf-folder-files"]);
                 for (let i = 0; i < files.length; i++) {
-                    toAdd.push({ type, subcat, folderAr, folderEn, titleAr: files.length > 1 ? `${titleAr} (${i + 1})` : titleAr, titleEn, url: await compressImageFile(files[i], 1100, 0.78) });
+                    toAdd.push({ ...baseFields, titleAr: files.length > 1 ? `${titleAr} (${i + 1})` : titleAr, titleEn, url: await compressImageFile(files[i], 1100, 0.78) });
                 }
-                (document.getElementById("adm-pf-photo-bulk")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ type, subcat, folderAr, folderEn, titleAr, titleEn, url: u }));
+                (document.getElementById("adm-pf-photo-bulk")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ ...baseFields, titleAr, titleEn, url: u }));
             } else {
-                (document.getElementById("adm-pf-video-bulk")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ type, subcat, folderAr, folderEn, titleAr, titleEn, url: u, thumb: "" }));
+                (document.getElementById("adm-pf-video-bulk")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ ...baseFields, titleAr, titleEn, url: u, thumb: customCover && coverTarget === "item" ? customCover : "" }));
             }
             if (!toAdd.length) return showToast("ارفع صورة أو أدخل رابطاً واحداً على الأقل");
             for (const it of toAdd) await saveCollectionDoc("ashour_portfolio_items", "portfolio", it, true);
+            ["adm-pf-cover-file", "adm-pf-cover-url", "adm-pf-files", "adm-pf-folder-files", "adm-pf-photo-bulk", "adm-pf-video-bulk"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
             showToast(`تمت إضافة ${toAdd.length} عنصر ✓`);
             renderPortfolio();
             populateAdminLists();
         };
+        window.setAdminPfSearch = (v) => { state.adminPfSearch = v; populateAdminLists(); };
+        window.setAdminRevSearch = (v) => { state.adminRevSearch = v; populateAdminLists(); };
+        window.setAdminRevMediaFilter = (v) => { state.adminRevMediaFilter = v; populateAdminLists(); };
+
+        window.adminOpenMainFolder = (fIdx) => {
+            const f = (state._adminFolderMap || [])[fIdx];
+            if (!f) return;
+            state.adminPfOpenFolder = f.key;
+            state.adminPfOpenSubfolder = null;
+            populateAdminLists();
+        };
+        window.adminOpenSubfolder = (fIdx, sfIdx) => {
+            const f = (state._adminFolderMap || [])[fIdx];
+            const sf = f?.subfoldersList?.[sfIdx];
+            if (!f || !sf) return;
+            state.adminPfOpenFolder = f.key;
+            state.adminPfOpenSubfolder = sf.key;
+            populateAdminLists();
+        };
+        window.adminBackToRootFolders = () => {
+            state.adminPfOpenFolder = null;
+            state.adminPfOpenSubfolder = null;
+            populateAdminLists();
+        };
+        window.adminBackToMainFolder = () => {
+            state.adminPfOpenSubfolder = null;
+            populateAdminLists();
+        };
+
+        window.deleteEntireFolder = async (mode, fIdx, sfIdx) => {
+            const f = (state._adminFolderMap || [])[fIdx];
+            if (!f) return;
+            const sf = mode === "sub" ? f.subfoldersList[sfIdx] : null;
+            const targetItems = mode === "sub" ? (sf?.items || []) : f.items;
+            const label = mode === "sub" ? `الساب فولدر "${sf?.subfolderAr}"` : `الفولدر "${f.folderAr}" بالكامل`;
+            if (!confirm(`هل أنت متأكد من حذف ${label} وجميع العناصر بداخله (${targetItems.length} عنصر)؟`)) return;
+            for (const it of targetItems) {
+                await removeCollectionDoc("ashour_portfolio_items", "portfolio", it.id);
+            }
+            if (mode === "main") { state.adminPfOpenFolder = null; state.adminPfOpenSubfolder = null; }
+            else { state.adminPfOpenSubfolder = null; }
+            renderPortfolio();
+            populateAdminLists();
+        };
+
+        // Edit Single Portfolio Item Modal Handlers
+        window.syncEditPfSubcats = (selectedSubcat) => {
+            const type = document.getElementById("edit-pf-type")?.value || "photo";
+            const sel = document.getElementById("edit-pf-subcat");
+            const list = type === "photo" ? PHOTO_SUBCATS : VIDEO_SUBCATS;
+            if (sel) {
+                sel.innerHTML = list.map((s) => `<option value="${s.id}">${s.ar} (${s.en})</option>`).join("");
+                if (selectedSubcat && list.some((s) => s.id === selectedSubcat)) sel.value = selectedSubcat;
+            }
+            document.getElementById("edit-pf-replace-img-wrap")?.classList.toggle("hidden", type !== "photo");
+        };
+
+        window.openEditPortfolioItemModal = (id) => {
+            const it = (state.data.portfolio || []).find((x) => x.id === id);
+            if (!it) return;
+            document.getElementById("edit-pf-id").value = it.id;
+            document.getElementById("edit-pf-type").value = it.type || "photo";
+            window.syncEditPfSubcats(it.subcat);
+            document.getElementById("edit-pf-folder-ar").value = it.folderAr || "";
+            document.getElementById("edit-pf-folder-en").value = it.folderEn || "";
+            document.getElementById("edit-pf-subfolder-ar").value = it.subfolderAr || "";
+            document.getElementById("edit-pf-subfolder-en").value = it.subfolderEn || "";
+            document.getElementById("edit-pf-subfolder-desc").value = it.subfolderDescAr || "";
+            document.getElementById("edit-pf-title-ar").value = it.titleAr || "";
+            document.getElementById("edit-pf-title-en").value = it.titleEn || "";
+            document.getElementById("edit-pf-url").value = it.url || "";
+            document.getElementById("edit-pf-file").value = "";
+            document.getElementById("edit-pf-cover-url").value = it.coverImage || it.thumb || "";
+            document.getElementById("edit-pf-cover-file").value = "";
+            document.getElementById("admin-edit-pf-item-modal")?.classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeEditPortfolioItemModal = () => document.getElementById("admin-edit-pf-item-modal")?.classList.add("hidden");
+
+        window.saveEditedPortfolioItem = async () => {
+            const id = document.getElementById("edit-pf-id").value;
+            const existing = (state.data.portfolio || []).find((x) => x.id === id);
+            if (!existing) return;
+
+            const type = document.getElementById("edit-pf-type").value;
+            const subcat = document.getElementById("edit-pf-subcat").value;
+            const folderAr = document.getElementById("edit-pf-folder-ar").value.trim() || "أعمال عامة";
+            const folderEn = document.getElementById("edit-pf-folder-en").value.trim() || folderAr;
+            const subfolderAr = document.getElementById("edit-pf-subfolder-ar").value.trim();
+            const subfolderEn = document.getElementById("edit-pf-subfolder-en").value.trim() || subfolderAr;
+            const subfolderDescAr = document.getElementById("edit-pf-subfolder-desc").value.trim();
+            const titleAr = document.getElementById("edit-pf-title-ar").value.trim() || subfolderAr || folderAr;
+            const titleEn = document.getElementById("edit-pf-title-en").value.trim() || titleAr;
+
+            let url = document.getElementById("edit-pf-url").value.trim();
+            const newFile = document.getElementById("edit-pf-file").files[0];
+            if (newFile) url = await compressImageFile(newFile, 1100, 0.8);
+
+            let coverImage = document.getElementById("edit-pf-cover-url").value.trim();
+            const covFile = document.getElementById("edit-pf-cover-file").files[0];
+            if (covFile) coverImage = await compressImageFile(covFile, 1100, 0.82);
+
+            const updated = {
+                ...existing,
+                type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr,
+                titleAr, titleEn, url, coverImage, thumb: type === "video" ? coverImage : ""
+            };
+            await saveCollectionDoc("ashour_portfolio_items", "portfolio", updated);
+            window.closeEditPortfolioItemModal();
+            renderPortfolio();
+            populateAdminLists();
+        };
+
+        // Quick Add Inside Folder / Sub-folder Modal Handlers
+        window.syncQuickAddType = () => {
+            const t = document.getElementById("qa-type")?.value || "photo";
+            document.getElementById("qa-photo-box")?.classList.toggle("hidden", t !== "photo");
+            document.getElementById("qa-video-box")?.classList.toggle("hidden", t !== "video");
+        };
+
+        window.openQuickAddModal = (fIdx, sfIdx, focusSubfolder = false) => {
+            const f = (state._adminFolderMap || [])[fIdx];
+            if (!f) return;
+            const sf = sfIdx >= 0 ? f.subfoldersList[sfIdx] : null;
+            const firstItem = sf ? sf.items[0] : f.items[0];
+            document.getElementById("qa-folder-ar").value = f.folderAr;
+            document.getElementById("qa-folder-en").value = f.folderEn;
+            document.getElementById("qa-subcat").value = firstItem?.subcat || document.getElementById("adm-pf-subcat")?.value || "events";
+            document.getElementById("qa-type").value = firstItem?.type || "photo";
+            window.syncQuickAddType();
+            document.getElementById("qa-subfolder-ar").value = sf ? sf.subfolderAr : "";
+            document.getElementById("qa-subfolder-desc").value = sf ? (sf.descAr || "") : "";
+            ["qa-title-ar", "qa-files", "qa-folder-files", "qa-photo-urls", "qa-video-urls", "qa-cover-file", "qa-cover-url"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            document.getElementById("qa-modal-title").textContent = focusSubfolder ? `+ إنشاء ساب فولدر داخل: ${f.folderAr}` : (sf ? `+ إضافة داخل الساب فولدر: ${sf.subfolderAr}` : `+ إضافة داخل الفولدر: ${f.folderAr}`);
+            document.getElementById("qa-modal-path").textContent = `📁 ${f.folderAr}${sf ? ` ← 📂 ${sf.subfolderAr}` : ""}`;
+            document.getElementById("admin-quick-add-pf-modal")?.classList.remove("hidden");
+            if (focusSubfolder) setTimeout(() => document.getElementById("qa-subfolder-ar")?.focus(), 80);
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeQuickAddModal = () => document.getElementById("admin-quick-add-pf-modal")?.classList.add("hidden");
+
+        window.submitQuickAddPortfolio = async () => {
+            const folderAr = document.getElementById("qa-folder-ar").value.trim() || "أعمال عامة";
+            const folderEn = document.getElementById("qa-folder-en").value.trim() || folderAr;
+            const subcat = document.getElementById("qa-subcat").value || "events";
+            const type = document.getElementById("qa-type").value || "photo";
+            const subfolderAr = document.getElementById("qa-subfolder-ar").value.trim();
+            const subfolderEn = subfolderAr;
+            const subfolderDescAr = document.getElementById("qa-subfolder-desc").value.trim();
+            const titleAr = document.getElementById("qa-title-ar").value.trim() || subfolderAr || folderAr;
+            const titleEn = titleAr;
+
+            let cover = document.getElementById("qa-cover-url").value.trim();
+            const cf = document.getElementById("qa-cover-file").files[0];
+            if (cf) cover = await compressImageFile(cf, 1100, 0.82);
+            const coverFields = cover ? (subfolderAr ? { subfolderCover: cover } : { coverImage: cover, thumb: cover }) : {};
+            const base = { type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr, ...coverFields };
+
+            const toAdd = [];
+            if (type === "photo") {
+                const files = collectImageFilesFromInputs(["qa-files", "qa-folder-files"]);
+                for (let i = 0; i < files.length; i++) {
+                    toAdd.push({ ...base, titleAr: files.length > 1 ? `${titleAr} (${i + 1})` : titleAr, titleEn, url: await compressImageFile(files[i], 1100, 0.78) });
+                }
+                (document.getElementById("qa-photo-urls").value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ ...base, titleAr, titleEn, url: u }));
+            } else {
+                (document.getElementById("qa-video-urls").value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean).forEach((u) => toAdd.push({ ...base, titleAr, titleEn, url: u, thumb: cover || "" }));
+            }
+            if (!toAdd.length) return showToast("ارفع صورة أو أدخل رابطاً واحداً على الأقل");
+            for (const it of toAdd) await saveCollectionDoc("ashour_portfolio_items", "portfolio", it, true);
+            window.closeQuickAddModal();
+            showToast(`تمت إضافة ${toAdd.length} عنصر بنجاح ✓`);
+            renderPortfolio();
+            populateAdminLists();
+        };
+
         window.movePortfolioOrder = async (id, dir) => {
-            const list = getSortedPortfolio();
+            const list = (state._adminDisplayedPf && state._adminDisplayedPf.length) ? [...state._adminDisplayedPf] : getSortedPortfolio();
             const idx = list.findIndex((x) => x.id === id);
             const tIdx = idx + dir;
             if (idx < 0 || tIdx < 0 || tIdx >= list.length) return;
@@ -2522,8 +3279,18 @@
             populateAdminLists();
         };
 
+        window.toggleReviewPublishStatus = async (id) => {
+            const rev = (state.data.reviews || []).find((r) => r.id === id);
+            if (!rev) return;
+            const nextStatus = (rev.status || "approved") === "approved" ? "pending" : "approved";
+            await saveCollectionDoc("ashour_reviews", "reviews", { ...rev, status: nextStatus }, true);
+            showToast(nextStatus === "pending" ? "تم إخفاء الفيدباك ونقله لقائمة المراجعة ✓" : "تم نشر الفيدباك ✓");
+            renderReviews();
+            populateAdminLists();
+        };
+
         window.moveReviewOrder = async (id, dir) => {
-            const approved = getSortedApprovedReviews();
+            const approved = (state._adminDisplayedRevs && state._adminDisplayedRevs.length) ? [...state._adminDisplayedRevs] : getSortedApprovedReviews();
             const idx = approved.findIndex((r) => r.id === id);
             const tIdx = idx + dir;
             if (idx < 0 || tIdx < 0 || tIdx >= approved.length) return;
@@ -2544,10 +3311,14 @@
             if (!r) return;
             document.getElementById("edit-rev-id").value = r.id;
             document.getElementById("edit-rev-category").value = r.category || "clients";
+            document.getElementById("edit-rev-status").value = r.status || "approved";
             document.getElementById("edit-rev-rating").value = r.rating || "";
             document.getElementById("edit-rev-name-ar").value = r.nameAr || "";
+            document.getElementById("edit-rev-name-en").value = r.nameEn || "";
             document.getElementById("edit-rev-role-ar").value = r.roleAr || "";
+            document.getElementById("edit-rev-role-en").value = r.roleEn || "";
             document.getElementById("edit-rev-quote-ar").value = r.quoteAr || "";
+            document.getElementById("edit-rev-quote-en").value = r.quoteEn || "";
             document.getElementById("edit-rev-img-url").value = r.feedbackImage || r.workPhoto || "";
             document.getElementById("edit-rev-img-file").value = "";
             document.getElementById("edit-rev-video-url").value = r.videoUrl || "";
@@ -2577,18 +3348,24 @@
             }
 
             const nameAr = document.getElementById("edit-rev-name-ar").value.trim();
+            const nameEn = document.getElementById("edit-rev-name-en").value.trim() || nameAr;
             const roleAr = document.getElementById("edit-rev-role-ar").value.trim();
+            const roleEn = document.getElementById("edit-rev-role-en").value.trim() || roleAr;
             const quoteAr = document.getElementById("edit-rev-quote-ar").value.trim();
+            const quoteEn = document.getElementById("edit-rev-quote-en").value.trim() || quoteAr;
             const updated = {
                 ...existing,
                 category: document.getElementById("edit-rev-category").value || "clients",
+                status: document.getElementById("edit-rev-status").value || "approved",
                 rating: document.getElementById("edit-rev-rating").value,
-                nameAr, nameEn: nameAr,
-                roleAr, roleEn: roleAr,
-                quoteAr, quoteEn: quoteAr,
+                nameAr, nameEn,
+                roleAr, roleEn,
+                quoteAr, quoteEn,
                 feedbackImage,
+                workPhoto: "",
                 videoUrl: document.getElementById("edit-rev-video-url").value.trim(),
-                audioUrl
+                audioUrl,
+                voiceUrl: ""
             };
 
             await saveCollectionDoc("ashour_reviews", "reviews", updated);
@@ -2699,10 +3476,6 @@
                 briefAr: document.getElementById("adm-tr-brief-ar").value.trim(),
                 photos, videos: []
             });
-            ["adm-tr-place-ar", "adm-tr-date-ar", "adm-tr-brief-ar", "adm-tr-photos", "adm-tr-photos-folder"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.value = "";
-            });
             renderTrainingShowcase();
             populateAdminLists();
         };
@@ -2724,129 +3497,78 @@
             populateAdminLists();
         };
 
-        // Gear CRUD
+        window.saveAboutFromAdmin = async () => {
+            state.data.aboutNameAr = document.getElementById("adm-about-name-ar").value.trim();
+            state.data.aboutNameEn = document.getElementById("adm-about-name-en")?.value.trim() || state.data.aboutNameAr;
+            state.data.aboutBioAr = document.getElementById("adm-about-bio-ar").value.trim();
+            state.data.aboutBioEn = document.getElementById("adm-about-bio-en")?.value.trim() || state.data.aboutBioAr;
+            let avatar = (document.getElementById("adm-about-avatar-url")?.value || "").trim();
+            const af = document.getElementById("adm-about-avatar-file")?.files[0];
+            if (af) avatar = await compressImageFile(af, 900, 0.85);
+            if (avatar) state.data.aboutAvatar = avatar;
+            await persistSiteConfig();
+            renderPolicyAboutFaq();
+        };
+
         window.addGearFromAdmin = async () => {
             const nameAr = document.getElementById("adm-gear-name-ar").value.trim();
             if (!nameAr) return showToast("أدخل اسم المعدة");
+            const nameEn = document.getElementById("adm-gear-name-en").value.trim() || nameAr;
             const catAr = document.getElementById("adm-gear-cat-ar").value.trim() || "معدات";
             const catEn = document.getElementById("adm-gear-cat-en").value.trim() || catAr;
-            const nameEn = document.getElementById("adm-gear-name-en").value.trim() || nameAr;
             const specAr = document.getElementById("adm-gear-spec-ar").value.trim();
             const specEn = document.getElementById("adm-gear-spec-en").value.trim() || specAr;
-            state.data.gear = [...(state.data.gear || []), { id: "g-" + Date.now(), catAr, catEn, nameAr, nameEn, specAr, specEn }];
-            ["adm-gear-cat-ar", "adm-gear-cat-en", "adm-gear-name-ar", "adm-gear-name-en", "adm-gear-spec-ar", "adm-gear-spec-en"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.value = "";
-            });
+            state.data.gear = [...(state.data.gear || []), { id: "g-" + Date.now(), nameAr, nameEn, catAr, catEn, specAr, specEn }];
+            ["adm-gear-name-ar", "adm-gear-name-en", "adm-gear-cat-ar", "adm-gear-cat-en", "adm-gear-spec-ar", "adm-gear-spec-en"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ""; });
             await persistSiteConfig();
-            renderGear();
-            populateAdminLists();
-        };
-        window.deleteGearFromAdmin = async (idx) => {
-            const arr = [...(state.data.gear || [])];
-            arr.splice(idx, 1);
-            state.data.gear = arr;
-            await persistSiteConfig();
-            renderGear();
-            populateAdminLists();
-        };
-        window.moveGearOrder = async (idx, dir) => {
-            const arr = [...(state.data.gear || [])];
-            const tIdx = idx + dir;
-            if (tIdx < 0 || tIdx >= arr.length) return;
-            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
-            state.data.gear = arr;
-            await persistSiteConfig(true);
-            showToast("تم تحديث ترتيب المعدات ✓");
             renderGear();
             populateAdminLists();
         };
 
-        // Policy CRUD
         window.addPolicyFromAdmin = async () => {
             const titleAr = document.getElementById("adm-pol-title-ar").value.trim();
-            if (!titleAr) return showToast("أدخل عنوان بند السياسة");
+            if (!titleAr) return showToast("أدخل عنوان البند");
             const titleEn = document.getElementById("adm-pol-title-en").value.trim() || titleAr;
             const descAr = document.getElementById("adm-pol-desc-ar").value.trim();
             const descEn = document.getElementById("adm-pol-desc-en").value.trim() || descAr;
             state.data.policy = [...(state.data.policy || []), { id: "pol-" + Date.now(), titleAr, titleEn, descAr, descEn }];
-            ["adm-pol-title-ar", "adm-pol-title-en", "adm-pol-desc-ar", "adm-pol-desc-en"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.value = "";
-            });
+            ["adm-pol-title-ar", "adm-pol-title-en", "adm-pol-desc-ar", "adm-pol-desc-en"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ""; });
             await persistSiteConfig();
-            renderPolicyAboutFaq();
-            populateAdminLists();
-        };
-        window.deletePolicyFromAdmin = async (idx) => {
-            const arr = [...(state.data.policy || [])];
-            arr.splice(idx, 1);
-            state.data.policy = arr;
-            await persistSiteConfig();
-            renderPolicyAboutFaq();
-            populateAdminLists();
-        };
-        window.movePolicyOrder = async (idx, dir) => {
-            const arr = [...(state.data.policy || [])];
-            const tIdx = idx + dir;
-            if (tIdx < 0 || tIdx >= arr.length) return;
-            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
-            state.data.policy = arr;
-            await persistSiteConfig(true);
-            showToast("تم تحديث ترتيب بنود السياسة ✓");
             renderPolicyAboutFaq();
             populateAdminLists();
         };
 
-        // About Update (AR/EN + Avatar)
-        window.saveAboutFromAdmin = async () => {
-            state.data.aboutNameAr = document.getElementById("adm-about-name-ar").value.trim();
-            state.data.aboutNameEn = document.getElementById("adm-about-name-en").value.trim() || state.data.aboutNameAr;
-            state.data.aboutBioAr = document.getElementById("adm-about-bio-ar").value.trim();
-            state.data.aboutBioEn = document.getElementById("adm-about-bio-en").value.trim() || state.data.aboutBioAr;
-            let avatar = (document.getElementById("adm-about-avatar-url")?.value || "").trim();
-            const avatarFile = document.getElementById("adm-about-avatar-file")?.files[0];
-            if (avatarFile) avatar = await compressImageFile(avatarFile, 900, 0.85);
-            if (avatar) state.data.aboutAvatar = avatar;
-            const fileEl = document.getElementById("adm-about-avatar-file");
-            if (fileEl) fileEl.value = "";
-            await persistSiteConfig();
-            renderPolicyAboutFaq();
-        };
-
-        // FAQ CRUD
         window.addFaqFromAdmin = async () => {
             const qAr = document.getElementById("adm-faq-q-ar").value.trim();
-            const aAr = document.getElementById("adm-faq-a-ar").value.trim();
-            if (!qAr || !aAr) return showToast("أدخل السؤال والإجابة");
+            if (!qAr) return showToast("أدخل السؤال");
             const qEn = document.getElementById("adm-faq-q-en").value.trim() || qAr;
+            const aAr = document.getElementById("adm-faq-a-ar").value.trim();
             const aEn = document.getElementById("adm-faq-a-en").value.trim() || aAr;
             state.data.faq = [...(state.data.faq || []), { id: "faq-" + Date.now(), qAr, qEn, aAr, aEn }];
-            ["adm-faq-q-ar", "adm-faq-q-en", "adm-faq-a-ar", "adm-faq-a-en"].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.value = "";
-            });
+            ["adm-faq-q-ar", "adm-faq-q-en", "adm-faq-a-ar", "adm-faq-a-en"].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ""; });
             await persistSiteConfig();
             renderPolicyAboutFaq();
             populateAdminLists();
         };
-        window.deleteFaqFromAdmin = async (idx) => {
-            const arr = [...(state.data.faq || [])];
-            arr.splice(idx, 1);
-            state.data.faq = arr;
-            await persistSiteConfig();
-            renderPolicyAboutFaq();
-            populateAdminLists();
-        };
-        window.moveFaqOrder = async (idx, dir) => {
-            const arr = [...(state.data.faq || [])];
+
+        window.moveConfigArrayItem = async (key, idx, dir) => {
+            const arr = [...(state.data[key] || [])];
             const tIdx = idx + dir;
             if (tIdx < 0 || tIdx >= arr.length) return;
-            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
-            state.data.faq = arr;
+            const tmp = arr[idx]; arr[idx] = arr[tIdx]; arr[tIdx] = tmp;
+            state.data[key] = arr;
             await persistSiteConfig(true);
-            showToast("تم تحديث ترتيب الأسئلة الشائعة ✓");
-            renderPolicyAboutFaq();
+            showToast("تم تحديث الترتيب ✓");
+            renderAllSections();
+            populateAdminLists();
+        };
+
+        window.deleteConfigArrayItem = async (key, idx) => {
+            const arr = [...(state.data[key] || [])];
+            arr.splice(idx, 1);
+            state.data[key] = arr;
+            await persistSiteConfig();
+            renderAllSections();
             populateAdminLists();
         };
 
@@ -2935,7 +3657,7 @@
             const arr = [...(entity[field] || [])];
             const targetIdx = index + dir;
             if (targetIdx < 0 || targetIdx >= arr.length) return;
-            [arr[index], arr[targetIdx]] = [arr[targetIdx], arr[index]];
+            const tmp = arr[index]; arr[index] = arr[targetIdx]; arr[targetIdx] = tmp;
             await saveCollectionDoc(colName, stateKey, { ...entity, [field]: arr }, true);
             showToast("تم تحديث الترتيب ✓");
             renderMediaReorderModalBody();
