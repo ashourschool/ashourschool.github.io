@@ -10,6 +10,15 @@
     <meta name="description" content="ASHOUR SCHOOL — استوديو متخصص في التصوير السينمائي وإنتاج الفيديو والريلز وتغطية الإيفنتات والمدارس والشركات والحفلات والعقارات، مع تدريب عملي في موقعك." />
     <meta name="theme-color" content="#6919b0" />
 
+    <!-- Open Graph / Social Media Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ashourschool.github.io/" />
+    <meta property="og:title" content="ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي" />
+    <meta property="og:description" content="استوديو متخصص في التصوير السينمائي وإنتاج الفيديو والريلز وتغطية الإيفنتات والمدارس والشركات والعقارات، مع تدريب عملي في موقعك." />
+    <meta property="og:image" content="https://ashourschool.github.io/og-cover.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://ashourschool.github.io/og-cover.png" />
+
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='28' fill='%236919b0'/%3E%3Crect x='22' y='20' width='76' height='68' rx='14' fill='%23ffffff'/%3E%3Cpolygon points='49,38 78,54 49,70' fill='%236919b0'/%3E%3Ctext x='60' y='105' text-anchor='middle' fill='%23ffffff' font-family='Arial Black, sans-serif' font-weight='900' font-style='italic' font-size='15' letter-spacing='2'%3ESCHOOL%3C/text%3E%3C/svg%3E" />
 
@@ -481,15 +490,70 @@
                     <button onclick="addTrainingPlaceFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">حفظ مكان التدريب</button>
                     <div id="adm-training-places-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                 </div>
+
+                <!-- Gear Management -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-ashour-400/25">
+                    <h2 class="text-lg font-black text-ashour-300">إدارة المعدات المتوفرة (Gear)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="adm-gear-cat-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="التصنيف عربي (مثال: كاميرات، عدسات، إضاءة)" />
+                        <input id="adm-gear-cat-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Category EN (e.g. Cameras, Lenses)" />
+                        <input id="adm-gear-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المعدة (عربي)" />
+                        <input id="adm-gear-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Gear Name (EN)" />
+                        <input id="adm-gear-spec-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="المواصفات والوصف (عربي)" />
+                        <input id="adm-gear-spec-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Specs / Description (EN)" />
+                    </div>
+                    <button type="button" onclick="addGearFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة معدة وحفظ</button>
+                    <div id="adm-gear-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
+                </div>
+
+                <!-- Policy Management -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/25">
+                    <h2 class="text-lg font-black text-cyan-300">إدارة سياسة التعامل (Work Policy)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="adm-pol-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان البند (عربي)" />
+                        <input id="adm-pol-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Policy Title (EN)" />
+                        <textarea id="adm-pol-desc-ar" rows="2" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل البند (عربي)"></textarea>
+                        <textarea id="adm-pol-desc-en" rows="2" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Policy Details (EN)"></textarea>
+                    </div>
+                    <button type="button" onclick="addPolicyFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">إضافة بند سياسة وحفظ</button>
+                    <div id="adm-policy-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2"></div>
+                </div>
             </div>
 
             <!-- TAB 6: About & FAQ -->
             <div id="admin-panel-aboutfaq" class="admin-panel hidden space-y-6">
-                <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <h2 class="text-lg font-black text-ashour-300">تعديل نبذة عن</h2>
-                    <input id="adm-about-name-ar" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="العنوان" />
-                    <textarea id="adm-about-bio-ar" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النبذة التعريفية"></textarea>
-                    <button onclick="saveAboutFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ</button>
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-ashour-400/25">
+                    <h2 class="text-lg font-black text-ashour-300">تعديل نبذة عن الاستوديو والصورة التعريفية</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="adm-about-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="العنوان (عربي)" />
+                        <input id="adm-about-name-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="About Title (EN)" />
+                        <textarea id="adm-about-bio-ar" rows="3" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النبذة التعريفية (عربي)"></textarea>
+                        <textarea id="adm-about-bio-en" rows="3" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="About Bio (EN)"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                        <div>
+                            <label class="block text-xs font-bold text-ashour-200 mb-1">رفع صورة جديدة لقسم "نبذة عن"</label>
+                            <input id="adm-about-avatar-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-300 mb-1">أو رابط الصورة مباشرة</label>
+                            <input id="adm-about-avatar-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://..." />
+                        </div>
+                    </div>
+                    <button type="button" onclick="saveAboutFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ بيانات نبذة عن</button>
+                </div>
+
+                <!-- FAQ Management -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/25">
+                    <h2 class="text-lg font-black text-cyan-300">إدارة الأسئلة الشائعة (FAQ)</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="adm-faq-q-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="السؤال (عربي)" />
+                        <input id="adm-faq-q-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Question (EN)" />
+                        <textarea id="adm-faq-a-ar" rows="2" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الإجابة (عربي)"></textarea>
+                        <textarea id="adm-faq-a-en" rows="2" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Answer (EN)"></textarea>
+                    </div>
+                    <button type="button" onclick="addFaqFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">إضافة سؤال وحفظ</button>
+                    <div id="adm-faq-list" class="space-y-3 pt-2"></div>
                 </div>
             </div>
         </div>
@@ -915,12 +979,15 @@
         <footer class="py-8 px-4 sm:px-6 border-t border-ashour-400/20 mt-6">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-400">
                 <div id="footer-logo"></div>
-                <p data-i18n="footer_rights">© جميع الحقوق محفوظة لـ ASHOUR SCHOOL</p>
+                <div class="flex items-center gap-3 flex-wrap justify-center">
+                    <span id="footer-sync-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30">● جاري الاتصال بـ Firebase...</span>
+                    <p data-i18n="footer_rights">© جميع الحقوق محفوظة لـ ASHOUR SCHOOL</p>
+                </div>
             </div>
         </footer>
     </div>
 
-    <!-- Admin Login Modal -->
+    <!-- Admin Login Modal (Secure: Email/Password Only) -->
     <div id="admin-login-modal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-ashour-400/40 space-y-4">
             <div class="flex items-center justify-between">
@@ -932,7 +999,6 @@
                 <input id="adm-login-password" type="password" required dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="••••••••" />
                 <p id="adm-login-error" class="text-xs text-rose-400 hidden"></p>
                 <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">تسجيل الدخول</button>
-                <button type="button" onclick="enterAdminDemoPreview()" class="w-full py-2 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/10">فتح لوحة التحكم للمعاينة المباشرة</button>
             </form>
         </div>
     </div>
@@ -1038,6 +1104,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
 
         // Firebase Configuration
         const firebaseConfig = {
@@ -1050,11 +1117,11 @@
             measurementId: "G-0B8BGXCTRD"
         };
 
-        let db = null, auth = null, isFirebaseReady = false, currentAdminUser = null;
-        let cloudPortfolioDocs = [], legacyConfigPortfolio = [], hasCloudPortfolioLoaded = false;
-        let cloudReviewsDocs = [], legacyConfigReviews = [], hasCloudReviewsLoaded = false;
-        let cloudPartnersDocs = [], legacyConfigPartners = [], hasCloudPartnersLoaded = false;
-        let cloudTrainingDocs = [], legacyConfigTraining = [], hasCloudTrainingLoaded = false;
+        let db = null, auth = null, storage = null, isFirebaseReady = false, currentAdminUser = null;
+        let cloudPortfolioDocs = [], legacyConfigPortfolio = [];
+        let cloudReviewsDocs = [], legacyConfigReviews = [];
+        let cloudPartnersDocs = [], legacyConfigPartners = [];
+        let cloudTrainingDocs = [], legacyConfigTraining = [];
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
@@ -1210,12 +1277,13 @@
             return "https://placehold.co/900x600/140b24/67e8f9?text=ASHOUR+VIDEO";
         }
 
+        // Compress image & upload to Firebase Storage (with Base64 fallback)
         function compressImageFile(file, maxDim = 1200, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = (e) => {
                     const img = new Image();
-                    img.onload = () => {
+                    img.onload = async () => {
                         let w = img.width, h = img.height;
                         if (w > maxDim || h > maxDim) {
                             if (w > h) { h = Math.round((h * maxDim) / w); w = maxDim; }
@@ -1225,7 +1293,20 @@
                         canvas.width = w;
                         canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL("image/jpeg", quality));
+
+                        if (isFirebaseReady && storage) {
+                            canvas.toBlob(async (blob) => {
+                                try {
+                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`);
+                                    await uploadBytes(fileRef, blob, { contentType: "image/jpeg" });
+                                    resolve(await getDownloadURL(fileRef));
+                                } catch (err) {
+                                    resolve(canvas.toDataURL("image/jpeg", quality));
+                                }
+                            }, "image/jpeg", quality);
+                        } else {
+                            resolve(canvas.toDataURL("image/jpeg", quality));
+                        }
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
@@ -1247,7 +1328,17 @@
             return out;
         }
 
-        function readAudioAsDataUrl(file) {
+        async function readAudioAsDataUrl(file) {
+            if (isFirebaseReady && storage) {
+                try {
+                    const ext = (file.name.split(".").pop() || "mp3").toLowerCase();
+                    const fileRef = ref(storage, `audio/voice_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
+                    await uploadBytes(fileRef, file, { contentType: file.type || "audio/mpeg" });
+                    return await getDownloadURL(fileRef);
+                } catch (err) {
+                    console.warn("Storage audio upload fallback:", err);
+                }
+            }
             return new Promise((resolve, reject) => {
                 if (file.size > 750 * 1024) {
                     reject(new Error("Audio file too large (max 750KB)"));
@@ -1349,7 +1440,6 @@
                         await setDoc(doc(db, collectionName, item.id), item, { merge: true });
                         if (!silent) showToast(state.lang === "ar" ? "تم الحفظ على Firebase بنجاح ✓" : "Saved to Firebase ✓");
                     } else if (isPublicCreate && collectionName === "ashour_reviews") {
-                        // Public visitor submission uses clean create without merge
                         await setDoc(doc(db, collectionName, item.id), item);
                         if (!silent) showToast(state.lang === "ar" ? "تم الإرسال بنجاح ✓" : "Submitted ✓");
                     } else if (!silent) {
@@ -1373,7 +1463,7 @@
                     await deleteDoc(doc(db, collectionName, id));
                     showToast(state.lang === "ar" ? "تم الحذف من Firebase ✓" : "Deleted from Firebase ✓");
                 } else {
-                    showToast(state.lang === "ar" ? "تم الحذف في المعاينة فقط (سجّل دخول الأدمن للحذف من Firebase)" : "Deleted in preview only (Admin login required)");
+                    showToast(state.lang === "ar" ? "تم الحذف محلياً (سجّل دخول الأدمن للحذف من Firebase)" : "Deleted locally (Admin login required)");
                 }
             } catch (err) {
                 console.warn(`${collectionName} delete skipped:`, err?.message || err);
@@ -1382,14 +1472,18 @@
         }
 
         function setSyncBadge(connected) {
-            const badge = document.getElementById("sync-status-badge");
-            if (!badge) return;
-            if (connected) {
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30";
-                badge.textContent = "● متصل بـ Firebase";
-            } else {
-                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
-                badge.textContent = "● وضع محلي";
+            const adminBadge = document.getElementById("sync-status-badge");
+            const footerBadge = document.getElementById("footer-sync-badge");
+            const cls = connected
+                ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"
+                : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
+            if (adminBadge) {
+                adminBadge.className = cls;
+                adminBadge.textContent = connected ? "● متصل بـ Firebase" : "● وضع محلي";
+            }
+            if (footerBadge) {
+                footerBadge.className = cls;
+                footerBadge.textContent = connected ? "● متصل بـ Firebase (بيانات حية)" : "● وضع محلي";
             }
         }
 
@@ -1410,6 +1504,7 @@
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
+                storage = getStorage(app);
                 isFirebaseReady = true;
                 setSyncBadge(true);
 
@@ -1428,7 +1523,7 @@
                     if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
                     if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
 
-                    const merged = {
+                    state.data = {
                         ...DEFAULT_DATA,
                         ...remote,
                         aboutNameAr: remote.aboutNameAr || remote.about?.nameAr || DEFAULT_DATA.aboutNameAr,
@@ -1441,7 +1536,6 @@
                         partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
                         trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces)
                     };
-                    state.data = merged;
                     safeCacheSave(state.data);
                     renderAllSections();
                     populateAdminInputs();
@@ -1449,7 +1543,6 @@
                 }, (err) => console.warn("Config listener:", err));
 
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
-                    hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
                     state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
                     safeCacheSave(state.data);
@@ -1458,7 +1551,6 @@
                 }, (err) => console.warn("Portfolio listener:", err));
 
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
-                    hasCloudReviewsLoaded = true;
                     cloudReviewsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews);
                     safeCacheSave(state.data);
@@ -1468,7 +1560,6 @@
                 }, (err) => console.warn("Reviews listener:", err));
 
                 onSnapshot(collection(db, "ashour_partners"), (snap) => {
-                    hasCloudPartnersLoaded = true;
                     cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners);
                     safeCacheSave(state.data);
@@ -1477,7 +1568,6 @@
                 }, (err) => console.warn("Partners listener:", err));
 
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
-                    hasCloudTrainingLoaded = true;
                     cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
                     state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces);
                     safeCacheSave(state.data);
@@ -1901,7 +1991,10 @@
             setV("adm-phone", state.data.phone);
             setV("adm-facebook", state.data.facebook);
             setV("adm-about-name-ar", state.data.aboutNameAr);
+            setV("adm-about-name-en", state.data.aboutNameEn);
             setV("adm-about-bio-ar", state.data.aboutBioAr);
+            setV("adm-about-bio-en", state.data.aboutBioEn);
+            setV("adm-about-avatar-url", state.data.aboutAvatar);
         }
 
         function populateAdminLists() {
@@ -1980,6 +2073,7 @@
                     </div>
                 `).join("");
             }
+
             const partnersSorted = getSortedPartners();
             const pList = document.getElementById("adm-partners-list");
             if (pList) {
@@ -2017,6 +2111,70 @@
                             <button type="button" onclick="openMediaReorderModal('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(t.photos || []).length + (t.videos || []).length})</button>
                             <button type="button" onclick="deleteTrainingPlaceFromAdmin('${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
+                    </div>
+                `).join("");
+            }
+
+            // Admin Gear List
+            const gearArr = state.data.gear || [];
+            const gearListEl = document.getElementById("adm-gear-list");
+            if (gearListEl) {
+                gearListEl.innerHTML = gearArr.map((g, idx) => `
+                    <div class="glass-panel rounded-xl p-3 border border-white/10 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[10px] font-extrabold text-ashour-300">${escHtml(g.catAr || "")}</span>
+                                <div class="text-xs font-black text-white truncate">${escHtml(g.nameAr || "")}</div>
+                                <p class="text-[11px] text-slate-400 line-clamp-2">${escHtml(g.specAr || "")}</p>
+                            </div>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="moveGearOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="moveGearOrder(${idx}, 1)" ${idx === gearArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteGearFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                    </div>
+                `).join("");
+            }
+
+            // Admin Policy List
+            const polArr = state.data.policy || [];
+            const polListEl = document.getElementById("adm-policy-list");
+            if (polListEl) {
+                polListEl.innerHTML = polArr.map((p, idx) => `
+                    <div class="glass-panel rounded-xl p-3 border border-white/10 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-cyan-300 truncate">${idx + 1}. ${escHtml(p.titleAr || "")}</div>
+                                <p class="text-[11px] text-slate-300 line-clamp-2 mt-0.5">${escHtml(p.descAr || "")}</p>
+                            </div>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="movePolicyOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="movePolicyOrder(${idx}, 1)" ${idx === polArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deletePolicyFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                    </div>
+                `).join("");
+            }
+
+            // Admin FAQ List
+            const faqArr = state.data.faq || [];
+            const faqListEl = document.getElementById("adm-faq-list");
+            if (faqListEl) {
+                faqListEl.innerHTML = faqArr.map((f, idx) => `
+                    <div class="glass-panel rounded-xl p-3.5 border border-white/10 space-y-2">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-white">${escHtml(f.qAr || "")}</div>
+                                <p class="text-[11px] text-slate-300 mt-1">${escHtml(f.aAr || "")}</p>
+                            </div>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="moveFaqOrder(${idx}, -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="moveFaqOrder(${idx}, 1)" ${idx === faqArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteFaqFromAdmin(${idx})" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                     </div>
                 `).join("");
             }
@@ -2212,11 +2370,6 @@
                 if (currentAdminUser) openAdminDashboard();
                 else document.getElementById("admin-login-modal")?.classList.remove("hidden");
             }
-        };
-        window.enterAdminDemoPreview = () => {
-            currentAdminUser = { email: "preview@ashourschool.com (وضع معاينة محلي)" };
-            openAdminDashboard();
-            showToast("وضع المعاينة التجريبي: التعديلات محلية فقط — للحفظ على Firebase سجّل الدخول بالإيميل والباسورد");
         };
         window.openPendingReviewsFromAlert = () => { openAdminDashboard(); window.switchAdminTab("reviews"); };
         window.closeAdminLoginModal = () => document.getElementById("admin-login-modal")?.classList.add("hidden");
@@ -2546,6 +2699,10 @@
                 briefAr: document.getElementById("adm-tr-brief-ar").value.trim(),
                 photos, videos: []
             });
+            ["adm-tr-place-ar", "adm-tr-date-ar", "adm-tr-brief-ar", "adm-tr-photos", "adm-tr-photos-folder"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
             renderTrainingShowcase();
             populateAdminLists();
         };
@@ -2567,11 +2724,130 @@
             populateAdminLists();
         };
 
-        window.saveAboutFromAdmin = async () => {
-            state.data.aboutNameAr = document.getElementById("adm-about-name-ar").value.trim();
-            state.data.aboutBioAr = document.getElementById("adm-about-bio-ar").value.trim();
+        // Gear CRUD
+        window.addGearFromAdmin = async () => {
+            const nameAr = document.getElementById("adm-gear-name-ar").value.trim();
+            if (!nameAr) return showToast("أدخل اسم المعدة");
+            const catAr = document.getElementById("adm-gear-cat-ar").value.trim() || "معدات";
+            const catEn = document.getElementById("adm-gear-cat-en").value.trim() || catAr;
+            const nameEn = document.getElementById("adm-gear-name-en").value.trim() || nameAr;
+            const specAr = document.getElementById("adm-gear-spec-ar").value.trim();
+            const specEn = document.getElementById("adm-gear-spec-en").value.trim() || specAr;
+            state.data.gear = [...(state.data.gear || []), { id: "g-" + Date.now(), catAr, catEn, nameAr, nameEn, specAr, specEn }];
+            ["adm-gear-cat-ar", "adm-gear-cat-en", "adm-gear-name-ar", "adm-gear-name-en", "adm-gear-spec-ar", "adm-gear-spec-en"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            await persistSiteConfig();
+            renderGear();
+            populateAdminLists();
+        };
+        window.deleteGearFromAdmin = async (idx) => {
+            const arr = [...(state.data.gear || [])];
+            arr.splice(idx, 1);
+            state.data.gear = arr;
+            await persistSiteConfig();
+            renderGear();
+            populateAdminLists();
+        };
+        window.moveGearOrder = async (idx, dir) => {
+            const arr = [...(state.data.gear || [])];
+            const tIdx = idx + dir;
+            if (tIdx < 0 || tIdx >= arr.length) return;
+            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
+            state.data.gear = arr;
+            await persistSiteConfig(true);
+            showToast("تم تحديث ترتيب المعدات ✓");
+            renderGear();
+            populateAdminLists();
+        };
+
+        // Policy CRUD
+        window.addPolicyFromAdmin = async () => {
+            const titleAr = document.getElementById("adm-pol-title-ar").value.trim();
+            if (!titleAr) return showToast("أدخل عنوان بند السياسة");
+            const titleEn = document.getElementById("adm-pol-title-en").value.trim() || titleAr;
+            const descAr = document.getElementById("adm-pol-desc-ar").value.trim();
+            const descEn = document.getElementById("adm-pol-desc-en").value.trim() || descAr;
+            state.data.policy = [...(state.data.policy || []), { id: "pol-" + Date.now(), titleAr, titleEn, descAr, descEn }];
+            ["adm-pol-title-ar", "adm-pol-title-en", "adm-pol-desc-ar", "adm-pol-desc-en"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
             await persistSiteConfig();
             renderPolicyAboutFaq();
+            populateAdminLists();
+        };
+        window.deletePolicyFromAdmin = async (idx) => {
+            const arr = [...(state.data.policy || [])];
+            arr.splice(idx, 1);
+            state.data.policy = arr;
+            await persistSiteConfig();
+            renderPolicyAboutFaq();
+            populateAdminLists();
+        };
+        window.movePolicyOrder = async (idx, dir) => {
+            const arr = [...(state.data.policy || [])];
+            const tIdx = idx + dir;
+            if (tIdx < 0 || tIdx >= arr.length) return;
+            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
+            state.data.policy = arr;
+            await persistSiteConfig(true);
+            showToast("تم تحديث ترتيب بنود السياسة ✓");
+            renderPolicyAboutFaq();
+            populateAdminLists();
+        };
+
+        // About Update (AR/EN + Avatar)
+        window.saveAboutFromAdmin = async () => {
+            state.data.aboutNameAr = document.getElementById("adm-about-name-ar").value.trim();
+            state.data.aboutNameEn = document.getElementById("adm-about-name-en").value.trim() || state.data.aboutNameAr;
+            state.data.aboutBioAr = document.getElementById("adm-about-bio-ar").value.trim();
+            state.data.aboutBioEn = document.getElementById("adm-about-bio-en").value.trim() || state.data.aboutBioAr;
+            let avatar = (document.getElementById("adm-about-avatar-url")?.value || "").trim();
+            const avatarFile = document.getElementById("adm-about-avatar-file")?.files[0];
+            if (avatarFile) avatar = await compressImageFile(avatarFile, 900, 0.85);
+            if (avatar) state.data.aboutAvatar = avatar;
+            const fileEl = document.getElementById("adm-about-avatar-file");
+            if (fileEl) fileEl.value = "";
+            await persistSiteConfig();
+            renderPolicyAboutFaq();
+        };
+
+        // FAQ CRUD
+        window.addFaqFromAdmin = async () => {
+            const qAr = document.getElementById("adm-faq-q-ar").value.trim();
+            const aAr = document.getElementById("adm-faq-a-ar").value.trim();
+            if (!qAr || !aAr) return showToast("أدخل السؤال والإجابة");
+            const qEn = document.getElementById("adm-faq-q-en").value.trim() || qAr;
+            const aEn = document.getElementById("adm-faq-a-en").value.trim() || aAr;
+            state.data.faq = [...(state.data.faq || []), { id: "faq-" + Date.now(), qAr, qEn, aAr, aEn }];
+            ["adm-faq-q-ar", "adm-faq-q-en", "adm-faq-a-ar", "adm-faq-a-en"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            await persistSiteConfig();
+            renderPolicyAboutFaq();
+            populateAdminLists();
+        };
+        window.deleteFaqFromAdmin = async (idx) => {
+            const arr = [...(state.data.faq || [])];
+            arr.splice(idx, 1);
+            state.data.faq = arr;
+            await persistSiteConfig();
+            renderPolicyAboutFaq();
+            populateAdminLists();
+        };
+        window.moveFaqOrder = async (idx, dir) => {
+            const arr = [...(state.data.faq || [])];
+            const tIdx = idx + dir;
+            if (tIdx < 0 || tIdx >= arr.length) return;
+            [arr[idx], arr[tIdx]] = [arr[tIdx], arr[idx]];
+            state.data.faq = arr;
+            await persistSiteConfig(true);
+            showToast("تم تحديث ترتيب الأسئلة الشائعة ✓");
+            renderPolicyAboutFaq();
+            populateAdminLists();
         };
 
         // Reorder Photos & Videos Inside Partners and Training Places
@@ -2659,7 +2935,7 @@
             const arr = [...(entity[field] || [])];
             const targetIdx = index + dir;
             if (targetIdx < 0 || targetIdx >= arr.length) return;
-            const tmp = arr[index]; arr[index] = arr[targetIdx]; arr[targetIdx] = tmp;
+            [arr[index], arr[targetIdx]] = [arr[targetIdx], arr[index]];
             await saveCollectionDoc(colName, stateKey, { ...entity, [field]: arr }, true);
             showToast("تم تحديث الترتيب ✓");
             renderMediaReorderModalBody();
@@ -2700,6 +2976,36 @@
             if (kind === "partner") renderPartners(); else renderTrainingShowcase();
             populateAdminLists();
         };
+
+        // 3D Spotlight Card Tilt & Glow Effect
+        function initSpotlightCards() {
+            let activeCard = null;
+            document.addEventListener("mousemove", (e) => {
+                const card = e.target.closest(".spotlight-card");
+                if (activeCard && activeCard !== card) {
+                    activeCard.style.setProperty("--rx", "0deg");
+                    activeCard.style.setProperty("--ry", "0deg");
+                }
+                activeCard = card;
+                if (!card) return;
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rx = ((y / rect.height) - 0.5) * -8;
+                const ry = ((x / rect.width) - 0.5) * 8;
+                card.style.setProperty("--mx", `${x}px`);
+                card.style.setProperty("--my", `${y}px`);
+                card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
+                card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
+            });
+            document.addEventListener("mouseleave", () => {
+                if (activeCard) {
+                    activeCard.style.setProperty("--rx", "0deg");
+                    activeCard.style.setProperty("--ry", "0deg");
+                    activeCard = null;
+                }
+            });
+        }
 
         // Three.js 3D Cinema Lens Background
         function initThreeBg() {
@@ -2748,6 +3054,7 @@
                 renderAllSections();
                 initThreeBg();
                 initFirebase();
+                initSpotlightCards();
                 const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.classList.add("is-visible"); }), { threshold: 0.05 });
                 document.querySelectorAll(".reveal-item, .reveal-zoom").forEach((el) => obs.observe(el));
                 window.addEventListener("scroll", () => {
