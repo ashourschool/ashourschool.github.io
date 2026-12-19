@@ -400,6 +400,16 @@
                         <textarea id="adm-rev-img-url" rows="1" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو روابط صور فيدباك (رابط في كل سطر)"></textarea>
                     </div>
                     <textarea id="adm-rev-video-urls" rows="2" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-cyan-500/10 border border-cyan-400/25 text-xs" placeholder="روابط فيديوهات فيدباك YouTube / Shorts / MP4 (رابط في كل سطر — بدون حد)"></textarea>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/5 border border-emerald-400/25">
+                        <div>
+                            <label class="block text-xs font-extrabold text-emerald-300 mb-1">🎙 رفع فايل صوت / فويس نوت (MP3 / WAV / M4A / OGG)</label>
+                            <input id="adm-rev-audio-file" type="file" accept="audio/*" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-emerald-600 file:text-white" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-extrabold text-emerald-300 mb-1">أو رابط صوتي مباشر (اختياري)</label>
+                            <input id="adm-rev-audio-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://.../voice-feedback.mp3" />
+                        </div>
+                    </div>
                     <textarea id="adm-rev-quote-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="كلام العميل أو المتدرب (اختياري)"></textarea>
                     <button onclick="addReviewFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة الفيدباك وحفظه</button>
                 </div>
@@ -414,17 +424,22 @@
 
             <!-- TAB 4: Partners -->
             <div id="admin-panel-partners" class="admin-panel hidden space-y-6">
-                <div class="glass-panel rounded-2xl p-6 space-y-4">
-                    <h2 class="text-lg font-black text-cyan-300">إضافة شريك نجاح جديد</h2>
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/25">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h2 id="adm-partner-form-heading" class="text-lg font-black text-cyan-300">إضافة شريك نجاح جديد (صور وفيديوهات)</h2>
+                        <button type="button" id="adm-partner-cancel-edit" onclick="resetPartnerForm()" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200 hover:bg-white/20">إلغاء التعديل</button>
+                    </div>
+                    <input id="adm-partner-edit-id" type="hidden" />
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                         <input id="adm-partner-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المكان / البراند (عربي)" />
                         <input id="adm-partner-brief-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="نبذة مختصرة" />
                     </div>
                     <textarea id="adm-partner-details-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="تفاصيل الشغل مع المكان"></textarea>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
-                        <div>
-                            <label class="block text-xs font-bold mb-1">لوجو المكان</label>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-bold">لوجو المكان</label>
                             <input id="adm-partner-logo-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                            <input id="adm-partner-logo-url" type="text" dir="ltr" class="w-full px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-[11px]" placeholder="أو رابط اللوجو مباشرة (اختياري)" />
                         </div>
                         <div>
                             <label class="block text-xs font-bold mb-1">عدة صور من الشغل</label>
@@ -434,6 +449,10 @@
                             <label class="block text-xs font-bold mb-1 text-cyan-300">أو فولدر صور كامل</label>
                             <input id="adm-partner-photos-folder" type="file" accept="image/*" webkitdirectory directory multiple class="block w-full text-xs text-slate-300" />
                         </div>
+                    </div>
+                    <div class="space-y-2 p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/25">
+                        <label class="block text-xs font-extrabold text-cyan-300">🎬 روابط فيديوهات الشغل مع المكان — YouTube / Shorts / MP4 (رابط في كل سطر)</label>
+                        <textarea id="adm-partner-videos" rows="3" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="https://www.youtube.com/watch?v=...&#10;https://youtube.com/shorts/...&#10;https://.../video.mp4"></textarea>
                     </div>
                     <button type="button" onclick="savePartnerFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">حفظ شريك النجاح</button>
                 </div>
@@ -491,8 +510,8 @@
         <!-- Sticky Glass Header -->
         <header class="sticky top-0 z-30 glass-panel border-b border-ashour-400/20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between gap-3">
-                <button type="button" onclick="handleLogoSecretClick()" class="flex items-center focus:outline-none group shrink-0 py-1.5" aria-label="ASHOUR SCHOOL">
-                    <div id="main-navbar-logo" class="transition-transform duration-300 group-hover:scale-105"></div>
+                <button type="button" onclick="handleLogoSecretClick()" class="flex items-center focus:outline-none shrink-0 py-1" aria-label="ASHOUR SCHOOL">
+                    <div id="main-navbar-logo"></div>
                 </button>
 
                 <!-- Desktop Navigation in Exact Order -->
@@ -653,7 +672,7 @@
                     </div>
                 </div>
 
-                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+                <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
 
                 <!-- Public Feedback Form -->
                 <div class="spotlight-card glass-panel rounded-3xl p-5 sm:p-7 border border-ashour-400/30 space-y-4">
@@ -676,8 +695,14 @@
                                 <option value="4.0">★★★★☆ (4.0)</option>
                             </select>
                         </div>
-                        <textarea id="pub-rev-quote" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اكتب رأيك وتجربتك معنا (أو ارفق صورة / فيديو فيدباك بالأسفل)..."></textarea>
-                        <input id="pub-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="رابط فيديو فيدباك YouTube / Shorts / MP4 (اختياري)" />
+                        <textarea id="pub-rev-quote" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اكتب رأيك وتجربتك معنا (أو ارفق صورة / فيديو / صوت بالأسفل)..."></textarea>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <input id="pub-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="رابط فيديو فيدباك YouTube / Shorts / MP4 (اختياري)" />
+                            <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25">
+                                <label class="text-[11px] font-extrabold text-emerald-300 shrink-0">🎙 فايل صوت:</label>
+                                <input id="pub-rev-audio-file" type="file" accept="audio/*" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-extrabold file:bg-emerald-600 file:text-white" />
+                            </div>
+                        </div>
                         <div class="flex flex-wrap items-center justify-between gap-4 p-3.5 rounded-2xl bg-ashour-500/10 border border-ashour-400/25">
                             <div class="flex-1 min-w-[220px] grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
@@ -914,7 +939,7 @@
 
     <!-- Lightbox Modal -->
     <div id="media-modal" class="hidden fixed inset-0 z-[70] bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeMediaModal()">
-        <div class="glass-panel rounded-3xl max-w-4xl w-full p-4 sm:p-6 border border-ashour-400/40 space-y-4">
+        <div class="glass-panel rounded-3xl max-w-5xl w-full p-4 sm:p-6 border border-ashour-400/40 space-y-4">
             <div class="flex items-center justify-between gap-3">
                 <div>
                     <h3 id="media-modal-title" class="text-base sm:text-lg font-black text-white"></h3>
@@ -922,7 +947,7 @@
                 </div>
                 <button onclick="closeMediaModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div id="media-modal-body" class="rounded-2xl overflow-hidden bg-black flex items-center justify-center min-h-[260px] max-h-[70vh]"></div>
+            <div id="media-modal-body" class="rounded-2xl overflow-hidden bg-black flex items-center justify-center min-h-[280px] max-h-[82vh]"></div>
             <div class="flex items-center justify-between pt-1">
                 <button onclick="navigateMediaModal(-1)" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-cyan-400 flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4"></i><span>السابق</span></button>
                 <span id="media-modal-counter" class="text-xs font-mono text-slate-400"></span>
@@ -933,7 +958,7 @@
 
     <!-- Admin Edit Review Modal -->
     <div id="admin-edit-rev-modal" class="hidden fixed inset-0 z-[76] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeEditReviewModal()">
-        <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-ashour-400/40 space-y-4">
+        <div class="glass-panel rounded-3xl max-w-xl w-full p-5 sm:p-6 border border-ashour-400/40 space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 class="text-base font-black text-ashour-300">تعديل الفيدباك</h3>
                 <button type="button" onclick="closeEditReviewModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -947,18 +972,44 @@
                 <select id="edit-rev-rating" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-sm">
                     <option value="5.0">★★★★★ (5.0)</option>
                     <option value="4.9">★★★★½ (4.9)</option>
+                    <option value="4.8">★★★★½ (4.8)</option>
+                    <option value="4.0">★★★★☆ (4.0)</option>
                     <option value="">بدون تقييم</option>
                 </select>
                 <input id="edit-rev-name-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الاسم (اختياري)" />
-                <input id="edit-rev-role-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الصفة (اختياري)" />
+                <input id="edit-rev-role-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الصفة / الجهة (اختياري)" />
             </div>
             <textarea id="edit-rev-quote-ar" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="النص (اختياري)"></textarea>
-            <input id="edit-rev-img-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط الصورة" />
-            <input id="edit-rev-img-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
-            <input id="edit-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط الفيديو" />
-            <div class="flex justify-end gap-2">
-                <button type="button" onclick="closeEditReviewModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel">إلغاء</button>
+            <div class="space-y-2.5 p-3.5 rounded-2xl bg-white/5 border border-white/10">
+                <input id="edit-rev-img-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط صورة الفيدباك (اختياري)" />
+                <input id="edit-rev-img-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                <input id="edit-rev-video-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط فيديو الفيدباك (اختياري)" />
+                <input id="edit-rev-audio-url" type="text" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رابط ملف الصوت (اختياري)" />
+                <div>
+                    <label class="block text-[11px] font-bold text-emerald-300 mb-1">أو رفع فايل صوت جديد للاستبدال</label>
+                    <input id="edit-rev-audio-file" type="file" accept="audio/*" class="block w-full text-xs text-slate-300" />
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="closeEditReviewModal()" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel text-slate-300">إلغاء</button>
                 <button type="button" onclick="saveEditedReview()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ التعديلات</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Media Reorder Modal (for Partners & Training Photos/Videos) -->
+    <div id="admin-media-reorder-modal" class="hidden fixed inset-0 z-[77] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeMediaReorderModal()">
+        <div class="glass-panel rounded-3xl max-w-3xl w-full p-5 sm:p-6 border border-cyan-400/40 space-y-5 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 id="reorder-modal-title" class="text-base sm:text-lg font-black text-cyan-300">ترتيب الصور والفيديوهات</h3>
+                    <p class="text-xs text-slate-400">استخدم أزرار ▲ / ▼ لتغيير ترتيب أي صورة أو فيديو</p>
+                </div>
+                <button type="button" onclick="closeMediaReorderModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div id="reorder-modal-body" class="space-y-6"></div>
+            <div class="flex justify-end pt-2 border-t border-white/10">
+                <button type="button" onclick="closeMediaReorderModal()" class="px-5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إغلاق</button>
             </div>
         </div>
     </div>
@@ -1196,6 +1247,19 @@
             return out;
         }
 
+        function readAudioAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                if (file.size > 750 * 1024) {
+                    reject(new Error("Audio file too large (max 750KB)"));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
         // Brand Logo SVG
         function getOriginalLogoSVG(sizeClass = "h-12 sm:h-14", maskId = "ashourLogoMask") {
             return `<svg viewBox="0 0 620 156" fill="none" xmlns="http://www.w3.org/2000/svg" class="${sizeClass} w-auto select-none block">
@@ -1232,7 +1296,7 @@
             const colorClass = isDark ? "text-white" : "text-[#6919b0]";
             const customUrl = state.data.customLogoUrl || "";
             [
-                { id: "main-navbar-logo", size: "h-12 sm:h-14" },
+                { id: "main-navbar-logo", size: "h-14 sm:h-16 lg:h-[72px]" },
                 { id: "footer-logo", size: "h-11 sm:h-12" },
                 { id: "standalone-logo", size: "h-11 sm:h-12" },
                 { id: "admin-logo", size: "h-11 sm:h-12" }
@@ -1320,10 +1384,25 @@
         function setSyncBadge(connected) {
             const badge = document.getElementById("sync-status-badge");
             if (!badge) return;
-            badge.className = connected
-                ? "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30"
-                : "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
-            badge.textContent = connected ? "● متصل بـ Firebase" : "● وضع محلي";
+            if (connected) {
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/30";
+                badge.textContent = "● متصل بـ Firebase";
+            } else {
+                badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/15 text-amber-300 border border-amber-400/30";
+                badge.textContent = "● وضع محلي";
+            }
+        }
+
+        function mergeCloudAndLegacy(cloudArr, legacyArr, fallbackArr) {
+            const map = new Map();
+            (legacyArr || []).forEach((item) => {
+                if (item && item.id) map.set(item.id, item);
+            });
+            (cloudArr || []).forEach((item) => {
+                if (item && item.id) map.set(item.id, item);
+            });
+            const combined = Array.from(map.values()).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+            return combined.length ? combined : (fallbackArr || []);
         }
 
         function initFirebase() {
@@ -1357,10 +1436,10 @@
                         aboutBioAr: remote.aboutBioAr || remote.about?.bioAr || DEFAULT_DATA.aboutBioAr,
                         aboutBioEn: remote.aboutBioEn || remote.about?.bioEn || DEFAULT_DATA.aboutBioEn,
                         aboutAvatar: remote.aboutAvatar || remote.about?.avatar || DEFAULT_DATA.aboutAvatar,
-                        portfolio: hasCloudPortfolioLoaded ? (cloudPortfolioDocs.length ? cloudPortfolioDocs : legacyConfigPortfolio) : state.data.portfolio,
-                        reviews: hasCloudReviewsLoaded ? (cloudReviewsDocs.length ? cloudReviewsDocs : legacyConfigReviews) : state.data.reviews,
-                        partners: hasCloudPartnersLoaded ? (cloudPartnersDocs.length ? cloudPartnersDocs : legacyConfigPartners) : state.data.partners,
-                        trainingPlaces: hasCloudTrainingLoaded ? (cloudTrainingDocs.length ? cloudTrainingDocs : legacyConfigTraining) : state.data.trainingPlaces
+                        portfolio: mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio),
+                        reviews: mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews),
+                        partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
+                        trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces)
                     };
                     state.data = merged;
                     safeCacheSave(state.data);
@@ -1372,8 +1451,7 @@
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
                     hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
-                    if (cloudPortfolioDocs.length) state.data.portfolio = cloudPortfolioDocs;
-                    else if (legacyConfigPortfolio.length) state.data.portfolio = legacyConfigPortfolio;
+                    state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
                     safeCacheSave(state.data);
                     renderPortfolio();
                     populateAdminLists();
@@ -1382,8 +1460,7 @@
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
                     hasCloudReviewsLoaded = true;
                     cloudReviewsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    if (cloudReviewsDocs.length) state.data.reviews = cloudReviewsDocs;
-                    else if (legacyConfigReviews.length) state.data.reviews = legacyConfigReviews;
+                    state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews);
                     safeCacheSave(state.data);
                     renderReviews();
                     populateAdminLists();
@@ -1392,9 +1469,8 @@
 
                 onSnapshot(collection(db, "ashour_partners"), (snap) => {
                     hasCloudPartnersLoaded = true;
-                    cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    if (cloudPartnersDocs.length) state.data.partners = cloudPartnersDocs;
-                    else if (legacyConfigPartners.length) state.data.partners = legacyConfigPartners;
+                    cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+                    state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners);
                     safeCacheSave(state.data);
                     renderPartners();
                     populateAdminLists();
@@ -1402,9 +1478,8 @@
 
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
                     hasCloudTrainingLoaded = true;
-                    cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    if (cloudTrainingDocs.length) state.data.trainingPlaces = cloudTrainingDocs;
-                    else if (legacyConfigTraining.length) state.data.trainingPlaces = legacyConfigTraining;
+                    cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+                    state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces);
                     safeCacheSave(state.data);
                     renderTrainingShowcase();
                     populateAdminLists();
@@ -1458,8 +1533,12 @@
         }
 
         // Portfolio Rendering
+        function getSortedPortfolio() {
+            return [...(state.data.portfolio || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+        }
+
         function getFilteredItems() {
-            return (state.data.portfolio || []).filter((item) => {
+            return getSortedPortfolio().filter((item) => {
                 if (item.type !== state.pfType) return false;
                 if (state.pfSubcat !== "all" && item.subcat !== state.pfSubcat) return false;
                 return true;
@@ -1640,6 +1719,7 @@
                 const quote = (isAr ? (r.quoteAr || r.quoteEn) : (r.quoteEn || r.quoteAr)) || "";
                 const fbImg = r.feedbackImage || r.workPhoto || "";
                 const videoUrl = r.videoUrl || "";
+                const audioSrc = r.audioUrl || r.voiceUrl || "";
                 const hasAuthor = Boolean(name.trim() || role.trim() || r.avatar);
                 const vidThumb = videoUrl ? getVideoThumb(videoUrl, "") : "";
 
@@ -1650,8 +1730,9 @@
                             ${r.rating ? `<span class="text-xs font-black text-amber-400">★ ${escHtml(r.rating)}</span>` : ""}
                         </div>
                         ${quote ? `<p onclick="openReviewLightbox('${escHtml(r.id)}')" class="cursor-pointer text-xs sm:text-sm text-slate-200 leading-relaxed">"${escHtml(quote)}"</p>` : ""}
-                        ${fbImg ? `<div onclick="openReviewLightbox('${escHtml(r.id)}')" class="cursor-pointer rounded-2xl overflow-hidden border border-white/15 bg-black/30 p-1 group"><img src="${escHtml(fbImg)}" alt="Feedback" loading="lazy" class="w-full h-auto max-h-[420px] object-contain rounded-xl mx-auto group-hover:scale-[1.02] transition-transform duration-300" /></div>` : ""}
+                        ${fbImg ? `<div onclick="openReviewLightbox('${escHtml(r.id)}')" class="cursor-pointer relative rounded-2xl overflow-hidden border border-white/15 bg-black/25 group"><img src="${escHtml(fbImg)}" alt="Feedback" loading="lazy" class="w-full h-auto max-h-[680px] object-contain mx-auto group-hover:scale-[1.015] transition-transform duration-300" /><span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 text-[11px] font-bold text-cyan-300 opacity-0 group-hover:opacity-100 transition-opacity">🔍 تكبير</span></div>` : ""}
                         ${videoUrl ? `<div onclick="openReviewLightbox('${escHtml(r.id)}')" class="cursor-pointer relative aspect-video rounded-2xl overflow-hidden border border-cyan-400/35 bg-black/50 group"><img src="${escHtml(vidThumb)}" alt="Video" class="w-full h-full object-cover" /><div class="absolute inset-0 bg-black/35 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div></div>` : ""}
+                        ${audioSrc ? `<div class="p-2.5 rounded-2xl bg-emerald-500/10 border border-emerald-400/30 space-y-1.5"><div class="text-[11px] font-extrabold text-emerald-300 flex items-center gap-1.5"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>${isAr ? "فيدباك صوتي" : "Voice Feedback"}</span></div><audio controls class="w-full h-10 rounded-xl"><source src="${escHtml(audioSrc)}" /></audio></div>` : ""}
                     </div>
                     ${hasAuthor ? `<div class="flex items-center gap-3 pt-3 border-t border-white/10">
                         <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center font-black text-white shrink-0">${escHtml((name || "A").slice(0, 1))}</div>
@@ -1666,20 +1747,36 @@
         }
 
         // Partners, Gear, Training, Policy, About, FAQ
+        function getSortedPartners() {
+            return [...(state.data.partners || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+        }
+
+        function getSortedTrainingPlaces() {
+            return [...(state.data.trainingPlaces || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+        }
+
         function renderPartners() {
             const grid = document.getElementById("partners-grid");
             if (!grid) return;
             const isAr = state.lang === "ar";
-            const partners = state.data.partners || [];
-            grid.innerHTML = partners.map((p) => `
+            const partners = getSortedPartners();
+            grid.innerHTML = partners.map((p) => {
+                const photosCount = (p.photos || []).length;
+                const videosCount = (p.videos || []).length;
+                return `
                 <div onclick="openPartnerModal('${escHtml(p.id)}')" class="spotlight-card cursor-pointer glass-panel rounded-3xl p-6 border border-cyan-400/25 flex flex-col items-center text-center gap-4 group">
                     <div class="w-24 h-24 rounded-2xl bg-white/10 border border-ashour-400/35 p-3 flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
                         <img src="${escHtml(p.logo || 'https://placehold.co/300x300/20053b/67e8f9?text=PARTNER')}" alt="" class="w-full h-full object-contain" />
                     </div>
                     <h3 class="text-base sm:text-lg font-black text-white">${escHtml(isAr ? (p.nameAr || p.nameEn) : (p.nameEn || p.nameAr))}</h3>
                     <p class="text-xs sm:text-sm text-slate-300 line-clamp-2">${escHtml(isAr ? (p.briefAr || "") : (p.briefEn || p.briefAr || ""))}</p>
+                    <div class="mt-auto pt-3 w-full border-t border-white/10 flex items-center justify-between text-[11px] font-extrabold text-cyan-300">
+                        <span class="flex items-center gap-2">${photosCount ? `<span>📷 ${photosCount}</span>` : ""}${videosCount ? `<span>🎬 ${videosCount}</span>` : ""}</span>
+                        <span>${isAr ? "عرض التفاصيل ←" : "View Details →"}</span>
+                    </div>
                 </div>
-            `).join("");
+            `;
+            }).join("");
         }
 
         function renderGear() {
@@ -1700,7 +1797,7 @@
             const box = document.getElementById("training-place-showcase");
             if (!tabs || !box) return;
             const isAr = state.lang === "ar";
-            const places = state.data.trainingPlaces || [];
+            const places = getSortedTrainingPlaces();
             if (!places.length) { tabs.innerHTML = ""; box.innerHTML = ""; return; }
             if (!state.selectedTrainingId || !places.some((p) => p.id === state.selectedTrainingId)) state.selectedTrainingId = places[0].id;
 
@@ -1779,12 +1876,12 @@
             if (item.type === "video") {
                 const yt = getYouTubeId(item.url);
                 body.innerHTML = yt
-                    ? `<iframe class="w-full aspect-video max-h-[70vh]" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
-                    : `<video controls autoplay class="w-full max-h-[70vh]"><source src="${escHtml(item.url)}" /></video>`;
+                    ? `<iframe class="w-full aspect-video max-h-[80vh]" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                    : `<video controls autoplay class="w-full max-h-[80vh]"><source src="${escHtml(item.url)}" /></video>`;
             } else if (item.type === "quote") {
                 body.innerHTML = `<div class="p-6 sm:p-10 text-center space-y-4 max-w-2xl"><p class="text-base sm:text-xl text-white font-bold leading-loose">"${escHtml(item.quote || "")}"</p>${item.rating ? `<div class="text-amber-400 font-black">★ ${escHtml(item.rating)}</div>` : ""}</div>`;
             } else {
-                body.innerHTML = `<img src="${escHtml(item.url)}" alt="" class="max-w-full max-h-[72vh] object-contain" />`;
+                body.innerHTML = `<img src="${escHtml(item.url)}" alt="" class="max-w-full max-h-[82vh] object-contain" />`;
             }
             document.getElementById("media-modal").classList.remove("hidden");
             if (window.lucide) lucide.createIcons();
@@ -1808,14 +1905,24 @@
         }
 
         function populateAdminLists() {
+            const pfSorted = getSortedPortfolio();
             const pfCount = document.getElementById("adm-pf-count");
             const pfList = document.getElementById("adm-portfolio-list");
-            if (pfCount) pfCount.textContent = String((state.data.portfolio || []).length);
+            if (pfCount) pfCount.textContent = String(pfSorted.length);
             if (pfList) {
-                pfList.innerHTML = (state.data.portfolio || []).map((item) => `
+                pfList.innerHTML = pfSorted.map((item, idx) => `
                     <div class="glass-panel rounded-2xl p-3 border border-white/10 space-y-2">
                         <img src="${escHtml(item.type === 'video' ? getVideoThumb(item.url, item.thumb) : item.url)}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
-                        <div class="text-xs font-black text-white truncate">${escHtml(item.titleAr || item.folderAr)}</div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-xs font-black text-white truncate">${escHtml(item.titleAr || item.folderAr)}</div>
+                                <div class="text-[11px] text-cyan-300 truncate">📁 ${escHtml(item.folderAr || "")} • ${item.type === "video" ? "🎬 فيديو" : "📷 صورة"}</div>
+                            </div>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', 1)" ${idx === pfSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
                         <button type="button" onclick="deletePortfolioItem('${escHtml(item.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                     </div>
                 `).join("");
@@ -1837,6 +1944,7 @@
                         <div class="text-xs font-black text-amber-300">بانتظار الموافقة — ${escHtml(r.nameAr || "بدون اسم")}</div>
                         ${r.quoteAr ? `<p class="text-xs text-slate-300">${escHtml(r.quoteAr)}</p>` : ""}
                         ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-40 object-contain rounded-xl bg-black/40" />` : ""}
+                        ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
                         <div class="flex gap-2">
                             <button type="button" onclick="approveReviewFromAdmin('${escHtml(r.id)}')" class="flex-1 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white">✓ موافقة ونشر</button>
                             <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-600/25 text-cyan-200">تعديل</button>
@@ -1851,40 +1959,64 @@
             const revList = document.getElementById("adm-reviews-list");
             if (revList) {
                 revList.innerHTML = approvedRevs.map((r, idx) => `
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10 space-y-3">
+                    <div class="glass-panel rounded-2xl p-4 border border-white/10 space-y-2.5">
                         <div class="flex items-start justify-between gap-2">
-                            <div class="text-sm font-black text-white truncate">${escHtml(r.nameAr || (r.videoUrl ? "فيدباك فيديو" : "فيدباك صورة"))}</div>
+                            <div class="min-w-0">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${(r.category || 'clients') === 'training' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-ashour-500/25 text-ashour-200'}">${(r.category || 'clients') === 'training' ? 'فيدباك التدريب' : 'فيدباك العملاء'}</span>
+                                <div class="text-sm font-black text-white truncate mt-1">${escHtml(r.nameAr || r.nameEn || ((r.audioUrl || r.voiceUrl) ? "فيدباك صوتي" : r.videoUrl ? "فيدباك فيديو" : "فيدباك صورة"))}</div>
+                                ${r.quoteAr ? `<p class="text-xs text-slate-300 line-clamp-2">${escHtml(r.quoteAr)}</p>` : ""}
+                            </div>
                             <div class="flex gap-1 shrink-0">
                                 <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
                                 <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', 1)" ${idx === approvedRevs.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
                             </div>
                         </div>
                         ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
-                        ${r.quoteAr ? `<p class="text-xs text-slate-300 line-clamp-2">${escHtml(r.quoteAr)}</p>` : ""}
-                        <div class="flex gap-2">
-                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs bg-cyan-600/25 text-cyan-200">تعديل</button>
-                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                        ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
+                        <div class="flex gap-2 pt-1">
+                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-600/25 text-cyan-200">تعديل</button>
+                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
+                    </div>
+                `).join("");
+            }
+            const partnersSorted = getSortedPartners();
+            const pList = document.getElementById("adm-partners-list");
+            if (pList) {
+                pList.innerHTML = partnersSorted.map((p, idx) => `
+                    <div class="glass-panel rounded-2xl p-3.5 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-white truncate">${escHtml(p.nameAr || p.nameEn)}</span>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', 1)" ${idx === partnersSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="editPartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/50">تعديل</button>
+                            <button type="button" onclick="openMediaReorderModal('partner', '${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(p.photos || []).length + (p.videos || []).length})</button>
+                            <button type="button" onclick="deletePartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
                 `).join("");
             }
 
-            const pList = document.getElementById("adm-partners-list");
-            if (pList) {
-                pList.innerHTML = (state.data.partners || []).map((p) => `
-                    <div class="glass-panel rounded-2xl p-3 flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-white truncate">${escHtml(p.nameAr || p.nameEn)}</span>
-                        <button type="button" onclick="deletePartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
-                    </div>
-                `).join("");
-            }
-
+            const trSorted = getSortedTrainingPlaces();
             const trList = document.getElementById("adm-training-places-list");
             if (trList) {
-                trList.innerHTML = (state.data.trainingPlaces || []).map((t) => `
-                    <div class="glass-panel rounded-xl p-3 flex items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-white truncate">${escHtml(t.placeAr || t.placeEn)}</span>
-                        <button type="button" onclick="deleteTrainingPlaceFromAdmin('${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                trList.innerHTML = trSorted.map((t, idx) => `
+                    <div class="glass-panel rounded-xl p-3.5 border border-white/10 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-white truncate">${escHtml(t.placeAr || t.placeEn)}</span>
+                            <div class="flex gap-1 shrink-0">
+                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', 1)" ${idx === trSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <button type="button" onclick="openMediaReorderModal('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(t.photos || []).length + (t.videos || []).length})</button>
+                            <button type="button" onclick="deleteTrainingPlaceFromAdmin('${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
                     </div>
                 `).join("");
             }
@@ -1996,10 +2128,19 @@
             const rating = document.getElementById("pub-rev-rating").value || "5.0";
             const quote = document.getElementById("pub-rev-quote").value.trim();
             const videoUrl = (document.getElementById("pub-rev-video-url")?.value || "").trim();
+            const audioFile = document.getElementById("pub-rev-audio-file")?.files[0];
             const imgFiles = collectImageFilesFromInputs(["pub-rev-img-file", "pub-rev-img-folder"]);
-            if (!quote && imgFiles.length === 0 && !videoUrl) {
-                showToast("يرجى كتابة رأيك أو إرفاق صورة أو فيديو");
+            if (!quote && imgFiles.length === 0 && !videoUrl && !audioFile) {
+                showToast("يرجى كتابة رأيك أو إرفاق صورة أو فيديو أو ملف صوتي");
                 return;
+            }
+            let audioUrl = "";
+            if (audioFile) {
+                try { audioUrl = await readAudioAsDataUrl(audioFile); }
+                catch (err) {
+                    showToast("حجم ملف الصوت كبير (الحد الأقصى 750KB للرفع المباشر)");
+                    return;
+                }
             }
             const t = Date.now();
             if (imgFiles.length > 0) {
@@ -2008,14 +2149,14 @@
                     await saveCollectionDoc("ashour_reviews", "reviews", {
                         id: "rev-" + t + "-" + i, order: t + i, createdAt: t + i, status: "pending", category,
                         nameAr: name, nameEn: name, roleAr: role, roleEn: role, rating: (name || quote) ? rating : "",
-                        quoteAr: i === 0 ? quote : "", quoteEn: i === 0 ? quote : "", feedbackImage, videoUrl: i === 0 ? videoUrl : ""
+                        quoteAr: i === 0 ? quote : "", quoteEn: i === 0 ? quote : "", feedbackImage, videoUrl: i === 0 ? videoUrl : "", audioUrl: i === 0 ? audioUrl : ""
                     }, true, true);
                 }
             } else {
                 await saveCollectionDoc("ashour_reviews", "reviews", {
                     id: "rev-" + t, order: t, createdAt: t, status: "pending", category,
-                    nameAr: name, nameEn: name, roleAr: role, roleEn: role, rating,
-                    quoteAr: quote, quoteEn: quote, feedbackImage: "", videoUrl
+                    nameAr: name, nameEn: name, roleAr: role, roleEn: role, rating: (name || quote) ? rating : "",
+                    quoteAr: quote, quoteEn: quote, feedbackImage: "", videoUrl, audioUrl
                 }, true, true);
             }
             e.target.reset();
@@ -2032,17 +2173,17 @@
             document.getElementById("partner-modal-name").textContent = isAr ? (p.nameAr || p.nameEn) : (p.nameEn || p.nameAr);
             document.getElementById("partner-modal-brief").textContent = isAr ? (p.briefAr || "") : (p.briefEn || p.briefAr || "");
             const photos = p.photos || [];
-            const videos = p.videos || [];
+            const videos = (p.videos || []).map((v) => (typeof v === "string" ? v : v?.url)).filter(Boolean);
             state._partnerPhotos = photos.map((src) => ({ src, title: p.nameAr || "" }));
             document.getElementById("partner-modal-body").innerHTML = `
                 ${p.detailsAr ? `<p class="text-sm text-slate-200 leading-loose whitespace-pre-line">${escHtml(isAr ? p.detailsAr : (p.detailsEn || p.detailsAr))}</p>` : ""}
-                ${photos.length ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${photos.map((src, idx) => `<img src="${escHtml(src)}" onclick="openPartnerPhotoLightbox(${idx})" class="cursor-pointer w-full aspect-video object-cover rounded-2xl border border-white/15 hover:scale-[1.02] transition-transform" />`).join("")}</div>` : ""}
-                ${videos.length ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-4">${videos.map((vUrl) => {
+                ${photos.length ? `<div class="space-y-2.5"><h4 class="text-xs font-black text-cyan-300">${isAr ? "📷 صور من الشغل مع المكان" : "📷 Project Photos"}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-4">${photos.map((src, idx) => `<img src="${escHtml(src)}" onclick="openPartnerPhotoLightbox(${idx})" class="cursor-pointer w-full aspect-video object-cover rounded-2xl border border-white/15 hover:scale-[1.02] transition-transform" />`).join("")}</div></div>` : ""}
+                ${videos.length ? `<div class="space-y-2.5"><h4 class="text-xs font-black text-ashour-300">${isAr ? "🎬 فيديوهات الشغل مع المكان" : "🎬 Project Videos"}</h4><div class="grid grid-cols-1 md:grid-cols-2 gap-4">${videos.map((vUrl) => {
                     const yt = getYouTubeId(vUrl);
                     return yt
                         ? `<iframe class="w-full aspect-video rounded-2xl border border-white/15" src="https://www.youtube.com/embed/${yt}" allowfullscreen></iframe>`
                         : `<video controls class="w-full aspect-video rounded-2xl border border-white/15 bg-black"><source src="${escHtml(vUrl)}" /></video>`;
-                }).join("")}</div>` : ""}
+                }).join("")}</div></div>` : ""}
             `;
             document.getElementById("partner-detail-modal")?.classList.remove("hidden");
             if (window.lucide) lucide.createIcons();
@@ -2155,6 +2296,22 @@
             renderPortfolio();
             populateAdminLists();
         };
+        window.movePortfolioOrder = async (id, dir) => {
+            const list = getSortedPortfolio();
+            const idx = list.findIndex((x) => x.id === id);
+            const tIdx = idx + dir;
+            if (idx < 0 || tIdx < 0 || tIdx >= list.length) return;
+            const base = Date.now();
+            list.forEach((it, i) => { if (it.order === undefined || it.order === null) it.order = base - i * 1000; });
+            const a = list[idx], b = list[tIdx];
+            if (a.order === b.order) { a.order = base - idx * 1000; b.order = base - tIdx * 1000; }
+            const tmp = a.order; a.order = b.order; b.order = tmp;
+            await saveCollectionDoc("ashour_portfolio_items", "portfolio", a, true);
+            await saveCollectionDoc("ashour_portfolio_items", "portfolio", b, true);
+            showToast("تم تحديث ترتيب المعرض ✓");
+            renderPortfolio();
+            populateAdminLists();
+        };
         window.deletePortfolioItem = async (id) => { await removeCollectionDoc("ashour_portfolio_items", "portfolio", id); renderPortfolio(); populateAdminLists(); };
 
         window.addReviewFromAdmin = async () => {
@@ -2166,7 +2323,18 @@
             const imgFiles = collectImageFilesFromInputs(["adm-rev-img-file", "adm-rev-img-folder"]);
             const imgUrls = (document.getElementById("adm-rev-img-url").value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
             const videoUrls = (document.getElementById("adm-rev-video-urls").value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-            if (!nameAr && !quoteAr && !imgFiles.length && !imgUrls.length && !videoUrls.length) return showToast("ارفع صورة أو فيديو أو اكتب نص الفيدباك");
+            const audioFile = document.getElementById("adm-rev-audio-file")?.files[0];
+            let audioUrl = (document.getElementById("adm-rev-audio-url")?.value || "").trim();
+
+            if (!nameAr && !quoteAr && !imgFiles.length && !imgUrls.length && !videoUrls.length && !audioFile && !audioUrl) {
+                return showToast("ارفع صورة أو فيديو أو ملف صوت أو اكتب نص الفيدباك");
+            }
+            if (audioFile) {
+                try { audioUrl = await readAudioAsDataUrl(audioFile); }
+                catch (err) {
+                    return showToast("حجم ملف الصوت كبير (الحد الأقصى 750KB) — يمكنك استخدام رابط صوتي مباشر");
+                }
+            }
 
             const batch = [];
             for (const f of imgFiles) batch.push({ feedbackImage: await compressImageFile(f, 1400, 0.85), videoUrl: "" });
@@ -2180,9 +2348,13 @@
                     id: "rev-" + t + "-" + i, order: t + i, createdAt: t + i, status: "approved", category,
                     nameAr, nameEn: nameAr, roleAr, roleEn: roleAr, rating: (nameAr || quoteAr) ? rating : "",
                     quoteAr: i === 0 ? quoteAr : "", quoteEn: i === 0 ? quoteAr : "",
-                    feedbackImage: batch[i].feedbackImage, videoUrl: batch[i].videoUrl
+                    feedbackImage: batch[i].feedbackImage, videoUrl: batch[i].videoUrl, audioUrl: i === 0 ? audioUrl : ""
                 }, true);
             }
+            ["adm-rev-name-ar", "adm-rev-role-ar", "adm-rev-quote-ar", "adm-rev-img-url", "adm-rev-video-urls", "adm-rev-audio-url", "adm-rev-img-file", "adm-rev-img-folder", "adm-rev-audio-file"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
             showToast(`تمت إضافة ${batch.length} فيدباك ✓`);
             renderReviews();
             populateAdminLists();
@@ -2223,54 +2395,144 @@
             document.getElementById("edit-rev-name-ar").value = r.nameAr || "";
             document.getElementById("edit-rev-role-ar").value = r.roleAr || "";
             document.getElementById("edit-rev-quote-ar").value = r.quoteAr || "";
-            document.getElementById("edit-rev-img-url").value = r.feedbackImage || "";
+            document.getElementById("edit-rev-img-url").value = r.feedbackImage || r.workPhoto || "";
             document.getElementById("edit-rev-img-file").value = "";
             document.getElementById("edit-rev-video-url").value = r.videoUrl || "";
-            document.getElementById("admin-edit-rev-modal").classList.remove("hidden");
+            document.getElementById("edit-rev-audio-url").value = r.audioUrl || r.voiceUrl || "";
+            const audioFileEl = document.getElementById("edit-rev-audio-file");
+            if (audioFileEl) audioFileEl.value = "";
+            document.getElementById("admin-edit-rev-modal")?.classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
         };
+
         window.closeEditReviewModal = () => document.getElementById("admin-edit-rev-modal")?.classList.add("hidden");
+
         window.saveEditedReview = async () => {
             const id = document.getElementById("edit-rev-id").value;
             const existing = (state.data.reviews || []).find((x) => x.id === id);
             if (!existing) return;
+
             let feedbackImage = document.getElementById("edit-rev-img-url").value.trim();
-            const f = document.getElementById("edit-rev-img-file").files[0];
-            if (f) feedbackImage = await compressImageFile(f, 1400, 0.85);
-            await saveCollectionDoc("ashour_reviews", "reviews", {
+            const imgFile = document.getElementById("edit-rev-img-file").files[0];
+            if (imgFile) feedbackImage = await compressImageFile(imgFile, 1400, 0.85);
+
+            let audioUrl = (document.getElementById("edit-rev-audio-url")?.value || "").trim();
+            const audioFile = document.getElementById("edit-rev-audio-file")?.files[0];
+            if (audioFile) {
+                try { audioUrl = await readAudioAsDataUrl(audioFile); }
+                catch (err) { return showToast("حجم ملف الصوت كبير (الحد الأقصى 750KB)"); }
+            }
+
+            const nameAr = document.getElementById("edit-rev-name-ar").value.trim();
+            const roleAr = document.getElementById("edit-rev-role-ar").value.trim();
+            const quoteAr = document.getElementById("edit-rev-quote-ar").value.trim();
+            const updated = {
                 ...existing,
-                category: document.getElementById("edit-rev-category").value,
+                category: document.getElementById("edit-rev-category").value || "clients",
                 rating: document.getElementById("edit-rev-rating").value,
-                nameAr: document.getElementById("edit-rev-name-ar").value.trim(),
-                roleAr: document.getElementById("edit-rev-role-ar").value.trim(),
-                quoteAr: document.getElementById("edit-rev-quote-ar").value.trim(),
+                nameAr, nameEn: nameAr,
+                roleAr, roleEn: roleAr,
+                quoteAr, quoteEn: quoteAr,
                 feedbackImage,
-                videoUrl: document.getElementById("edit-rev-video-url").value.trim()
-            });
+                videoUrl: document.getElementById("edit-rev-video-url").value.trim(),
+                audioUrl
+            };
+
+            await saveCollectionDoc("ashour_reviews", "reviews", updated);
             window.closeEditReviewModal();
             renderReviews();
             populateAdminLists();
         };
-        window.deleteReviewFromAdmin = async (id) => { await removeCollectionDoc("ashour_reviews", "reviews", id); renderReviews(); populateAdminLists(); };
+
+        window.deleteReviewFromAdmin = async (id) => {
+            await removeCollectionDoc("ashour_reviews", "reviews", id);
+            renderReviews();
+            populateAdminLists();
+        };
+
+        window.resetPartnerForm = () => {
+            ["adm-partner-edit-id", "adm-partner-name-ar", "adm-partner-brief-ar", "adm-partner-details-ar", "adm-partner-logo-url", "adm-partner-videos", "adm-partner-logo-file", "adm-partner-photos", "adm-partner-photos-folder"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            const heading = document.getElementById("adm-partner-form-heading");
+            if (heading) heading.textContent = "إضافة شريك نجاح جديد (صور وفيديوهات)";
+            document.getElementById("adm-partner-cancel-edit")?.classList.add("hidden");
+        };
+
+        window.editPartnerFromAdmin = (id) => {
+            const p = (state.data.partners || []).find((x) => x.id === id);
+            if (!p) return;
+            document.getElementById("adm-partner-edit-id").value = p.id;
+            document.getElementById("adm-partner-name-ar").value = p.nameAr || "";
+            document.getElementById("adm-partner-brief-ar").value = p.briefAr || "";
+            document.getElementById("adm-partner-details-ar").value = p.detailsAr || "";
+            document.getElementById("adm-partner-logo-url").value = p.logo || "";
+            document.getElementById("adm-partner-videos").value = (p.videos || []).map((v) => (typeof v === "string" ? v : v?.url)).filter(Boolean).join("\n");
+            const heading = document.getElementById("adm-partner-form-heading");
+            if (heading) heading.textContent = `تعديل شريك النجاح: ${p.nameAr || ""}`;
+            document.getElementById("adm-partner-cancel-edit")?.classList.remove("hidden");
+            document.getElementById("admin-panel-partners")?.scrollIntoView({ behavior: "smooth" });
+        };
 
         window.savePartnerFromAdmin = async () => {
+            const editId = document.getElementById("adm-partner-edit-id")?.value || "";
             const nameAr = document.getElementById("adm-partner-name-ar").value.trim();
             if (!nameAr) return showToast("أدخل اسم شريك النجاح");
-            let logo = "https://placehold.co/300x300/20053b/67e8f9?text=PARTNER";
+            const briefAr = document.getElementById("adm-partner-brief-ar").value.trim();
+            const detailsAr = document.getElementById("adm-partner-details-ar").value.trim();
+            let logo = (document.getElementById("adm-partner-logo-url")?.value || "").trim();
             const lf = document.getElementById("adm-partner-logo-file").files[0];
             if (lf) logo = await compressImageFile(lf, 400, 0.85);
             const pFiles = collectImageFilesFromInputs(["adm-partner-photos", "adm-partner-photos-folder"]);
-            const photos = [];
-            for (const f of pFiles) photos.push(await compressImageFile(f, 1000, 0.8));
-            await saveCollectionDoc("ashour_partners", "partners", {
-                id: "partner-" + Date.now(), nameAr, nameEn: nameAr, logo,
-                briefAr: document.getElementById("adm-partner-brief-ar").value.trim(),
-                detailsAr: document.getElementById("adm-partner-details-ar").value.trim(),
-                photos, videos: []
-            });
+            const newPhotos = [];
+            for (const f of pFiles) newPhotos.push(await compressImageFile(f, 1000, 0.8));
+            const videos = (document.getElementById("adm-partner-videos")?.value || "").split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
+
+            const existing = editId ? (state.data.partners || []).find((x) => x.id === editId) : null;
+            const partnerObj = existing
+                ? {
+                    ...existing,
+                    nameAr, nameEn: existing.nameEn || nameAr,
+                    logo: logo || existing.logo,
+                    briefAr, briefEn: existing.briefEn || briefAr,
+                    detailsAr, detailsEn: existing.detailsEn || detailsAr,
+                    photos: [...(existing.photos || []), ...newPhotos],
+                    videos
+                }
+                : {
+                    id: "partner-" + Date.now(),
+                    order: Date.now(),
+                    nameAr, nameEn: nameAr,
+                    logo: logo || "https://placehold.co/300x300/20053b/67e8f9?text=PARTNER",
+                    briefAr, briefEn: briefAr,
+                    detailsAr, detailsEn: detailsAr,
+                    photos: newPhotos,
+                    videos
+                };
+
+            await saveCollectionDoc("ashour_partners", "partners", partnerObj);
+            window.resetPartnerForm();
             renderPartners();
             populateAdminLists();
         };
         window.deletePartnerFromAdmin = async (id) => { await removeCollectionDoc("ashour_partners", "partners", id); renderPartners(); populateAdminLists(); };
+        window.movePartnerOrder = async (id, dir) => {
+            const list = getSortedPartners();
+            const idx = list.findIndex((x) => x.id === id);
+            const tIdx = idx + dir;
+            if (idx < 0 || tIdx < 0 || tIdx >= list.length) return;
+            const base = Date.now();
+            list.forEach((it, i) => { if (it.order === undefined || it.order === null) it.order = base - i * 1000; });
+            const a = list[idx], b = list[tIdx];
+            if (a.order === b.order) { a.order = base - idx * 1000; b.order = base - tIdx * 1000; }
+            const tmp = a.order; a.order = b.order; b.order = tmp;
+            await saveCollectionDoc("ashour_partners", "partners", a, true);
+            await saveCollectionDoc("ashour_partners", "partners", b, true);
+            showToast("تم تحديث ترتيب شركاء النجاح ✓");
+            renderPartners();
+            populateAdminLists();
+        };
 
         window.addTrainingPlaceFromAdmin = async () => {
             const placeAr = document.getElementById("adm-tr-place-ar").value.trim();
@@ -2288,6 +2550,22 @@
             populateAdminLists();
         };
         window.deleteTrainingPlaceFromAdmin = async (id) => { await removeCollectionDoc("ashour_training_places", "trainingPlaces", id); renderTrainingShowcase(); populateAdminLists(); };
+        window.moveTrainingOrder = async (id, dir) => {
+            const list = getSortedTrainingPlaces();
+            const idx = list.findIndex((x) => x.id === id);
+            const tIdx = idx + dir;
+            if (idx < 0 || tIdx < 0 || tIdx >= list.length) return;
+            const base = Date.now();
+            list.forEach((it, i) => { if (it.order === undefined || it.order === null) it.order = base - i * 1000; });
+            const a = list[idx], b = list[tIdx];
+            if (a.order === b.order) { a.order = base - idx * 1000; b.order = base - tIdx * 1000; }
+            const tmp = a.order; a.order = b.order; b.order = tmp;
+            await saveCollectionDoc("ashour_training_places", "trainingPlaces", a, true);
+            await saveCollectionDoc("ashour_training_places", "trainingPlaces", b, true);
+            showToast("تم تحديث ترتيب أماكن التدريب ✓");
+            renderTrainingShowcase();
+            populateAdminLists();
+        };
 
         window.saveAboutFromAdmin = async () => {
             state.data.aboutNameAr = document.getElementById("adm-about-name-ar").value.trim();
@@ -2296,7 +2574,134 @@
             renderPolicyAboutFaq();
         };
 
-        // 3D Cinema Lens Background
+        // Reorder Photos & Videos Inside Partners and Training Places
+        let activeReorderTarget = null;
+
+        function renderMediaReorderModalBody() {
+            if (!activeReorderTarget) return;
+            const { kind, id } = activeReorderTarget;
+            const stateKey = kind === "partner" ? "partners" : "trainingPlaces";
+            const entity = (state.data[stateKey] || []).find((x) => x.id === id);
+            if (!entity) return;
+
+            document.getElementById("reorder-modal-title").textContent = `ترتيب الصور والفيديوهات — ${entity.nameAr || entity.placeAr || ""}`;
+            const photos = entity.photos || [];
+            const videos = entity.videos || [];
+
+            const body = document.getElementById("reorder-modal-body");
+            body.innerHTML = `
+                <div class="space-y-3">
+                    <h4 class="text-xs font-black text-ashour-300">📷 الصور (${photos.length})</h4>
+                    ${photos.length === 0 ? `<p class="text-xs text-slate-400">لا توجد صور مضافة.</p>` : `
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            ${photos.map((src, i) => `
+                                <div class="glass-panel rounded-2xl p-2.5 border border-white/10 space-y-2">
+                                    <img src="${escHtml(src)}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-[11px] font-mono text-slate-400">#${i + 1}</span>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" onclick="moveInnerMediaItem('photos', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                            <button type="button" onclick="moveInnerMediaItem('photos', ${i}, 1)" ${i === photos.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                                            <button type="button" onclick="deleteInnerMediaItem('photos', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            `).join("")}
+                        </div>
+                    `}
+                </div>
+                <div class="space-y-3 pt-3 border-t border-white/10">
+                    <h4 class="text-xs font-black text-cyan-300">🎬 الفيديوهات (${videos.length})</h4>
+                    <div class="flex gap-2">
+                        <input id="reorder-add-video-url" type="text" dir="ltr" class="flex-1 px-3 py-2 rounded-xl bg-black/30 border border-cyan-400/30 text-xs" placeholder="أضف رابط فيديو جديد (YouTube / Shorts / MP4)" />
+                        <button type="button" onclick="addInnerVideoFromReorderModal()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-cyan-600 hover:bg-cyan-500 text-white shrink-0">+ إضافة فيديو</button>
+                    </div>
+                    ${videos.length === 0 ? `<p class="text-xs text-slate-400">لا توجد فيديوهات مضافة.</p>` : `
+                        <div class="space-y-2">
+                            ${videos.map((v, i) => {
+                                const vUrl = typeof v === "string" ? v : (v?.url || "");
+                                return `
+                                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-3">
+                                        <span class="text-xs text-cyan-200 truncate" dir="ltr">#${i + 1} — ${escHtml(vUrl)}</span>
+                                        <div class="flex items-center gap-1 shrink-0">
+                                            <button type="button" onclick="moveInnerMediaItem('videos', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
+                                            <button type="button" onclick="moveInnerMediaItem('videos', ${i}, 1)" ${i === videos.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                                            <button type="button" onclick="deleteInnerMediaItem('videos', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    `}
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.openMediaReorderModal = (kind, id) => {
+            activeReorderTarget = { kind, id };
+            renderMediaReorderModalBody();
+            document.getElementById("admin-media-reorder-modal")?.classList.remove("hidden");
+        };
+
+        window.closeMediaReorderModal = () => {
+            activeReorderTarget = null;
+            document.getElementById("admin-media-reorder-modal")?.classList.add("hidden");
+        };
+
+        window.moveInnerMediaItem = async (field, index, dir) => {
+            if (!activeReorderTarget) return;
+            const { kind, id } = activeReorderTarget;
+            const colName = kind === "partner" ? "ashour_partners" : "ashour_training_places";
+            const stateKey = kind === "partner" ? "partners" : "trainingPlaces";
+            const entity = (state.data[stateKey] || []).find((x) => x.id === id);
+            if (!entity) return;
+            const arr = [...(entity[field] || [])];
+            const targetIdx = index + dir;
+            if (targetIdx < 0 || targetIdx >= arr.length) return;
+            const tmp = arr[index]; arr[index] = arr[targetIdx]; arr[targetIdx] = tmp;
+            await saveCollectionDoc(colName, stateKey, { ...entity, [field]: arr }, true);
+            showToast("تم تحديث الترتيب ✓");
+            renderMediaReorderModalBody();
+            if (kind === "partner") renderPartners(); else renderTrainingShowcase();
+            populateAdminLists();
+        };
+
+        window.deleteInnerMediaItem = async (field, index) => {
+            if (!activeReorderTarget) return;
+            const { kind, id } = activeReorderTarget;
+            const colName = kind === "partner" ? "ashour_partners" : "ashour_training_places";
+            const stateKey = kind === "partner" ? "partners" : "trainingPlaces";
+            const entity = (state.data[stateKey] || []).find((x) => x.id === id);
+            if (!entity) return;
+            const arr = [...(entity[field] || [])];
+            arr.splice(index, 1);
+            await saveCollectionDoc(colName, stateKey, { ...entity, [field]: arr }, true);
+            showToast("تم الحذف ✓");
+            renderMediaReorderModalBody();
+            if (kind === "partner") renderPartners(); else renderTrainingShowcase();
+            populateAdminLists();
+        };
+
+        window.addInnerVideoFromReorderModal = async () => {
+            if (!activeReorderTarget) return;
+            const input = document.getElementById("reorder-add-video-url");
+            const url = (input?.value || "").trim();
+            if (!url) return showToast("أدخل رابط الفيديو أولاً");
+            const { kind, id } = activeReorderTarget;
+            const colName = kind === "partner" ? "ashour_partners" : "ashour_training_places";
+            const stateKey = kind === "partner" ? "partners" : "trainingPlaces";
+            const entity = (state.data[stateKey] || []).find((x) => x.id === id);
+            if (!entity) return;
+            const videos = [...(entity.videos || []), url];
+            await saveCollectionDoc(colName, stateKey, { ...entity, videos }, true);
+            showToast("تمت إضافة الفيديو ✓");
+            renderMediaReorderModalBody();
+            if (kind === "partner") renderPartners(); else renderTrainingShowcase();
+            populateAdminLists();
+        };
+
+        // Three.js 3D Cinema Lens Background
         function initThreeBg() {
             if (!window.THREE) return;
             try {
