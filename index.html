@@ -562,20 +562,7 @@
             --border-dark: rgba(255, 255, 255, 0.09);
         }
 
-        /* Calmer, Studio-Grade Visual Rhythm */
-        .motion-orbit-3d { display: none !important; }
-        .motion-float { animation: floatCinema 7.5s ease-in-out infinite; }
-        @keyframes floatCinema { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
-        .motion-lens-pulse { animation: none; box-shadow: 0 12px 35px -6px rgba(105, 25, 176, 0.6); }
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(150, 56, 255, 0.28), rgba(255, 255, 255, 0.14), rgba(150, 56, 255, 0.28), transparent);
-        }
-        .section-divider::after { display: none; }
-        .section-zone {
-            background: linear-gradient(180deg, rgba(15, 11, 26, 0.62), rgba(9, 6, 17, 0.44));
-            border-color: rgba(255, 255, 255, 0.08);
-        }
+        /* Vibrant Cinema Motion & Colors Active */
 
         /* Cinema Aperture Intro (0.65s Shutter Reveal) */
         #cinema-aperture-intro {
@@ -1023,105 +1010,45 @@
 
     
         /* =====================================================
-           V17 MINIMAL LUXURY DESIGN OVERHAUL + EPISODES HUB
+           V17.2 VIBRANT CINEMA ANIMATIONS + EDITORIAL NUMBERS + EPISODES HUB
            ===================================================== */
-        :root {
-            --bg-dark: #05040a;
-            --surface-dark: rgba(13, 10, 22, 0.72);
-            --border-dark: rgba(255, 255, 255, 0.075);
+        /* Crisp Transparent Editorial Section Numbers (01 - 10) */
+        .editorial-num {
+            display: block !important;
+            position: absolute;
+            top: 0.75rem;
+            inset-inline-end: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: clamp(3rem, 7vw, 5.25rem);
+            line-height: 1;
+            background: linear-gradient(135deg, rgba(150, 56, 255, 0.32), rgba(34, 211, 238, 0.24));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0.9;
+            pointer-events: none;
+            user-select: none;
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+        }
+        .reveal-item:not(.is-visible) .editorial-num,
+        .reveal-zoom:not(.is-visible) .editorial-num {
+            opacity: 0;
+            transform: translateY(-16px) scale(0.9);
+        }
+        html:not(.dark) .editorial-num {
+            background: linear-gradient(135deg, rgba(105, 25, 176, 0.2), rgba(6, 182, 212, 0.18));
+            -webkit-background-clip: text;
+            background-clip: text;
         }
 
-        body {
-            background-color: var(--bg-dark);
-            letter-spacing: 0;
-        }
-
-        /* Calmer Ambient Canvas & Remove Visual Clutter */
-        #cinema-3d-canvas { opacity: 0.34 !important; }
-        html:not(.dark) #cinema-3d-canvas { opacity: 0.14 !important; }
-        .cinema-grain { opacity: 0.015 !important; }
-        .editorial-num { display: none !important; }
-        .motion-float { animation: none !important; }
-        #hero-main-title {
-            animation: none !important;
-            background-image: none !important;
-            -webkit-background-clip: initial !important;
-            background-clip: initial !important;
-            color: #ffffff !important;
-        }
-        html:not(.dark) #hero-main-title {
-            background-image: none !important;
-            color: #140b24 !important;
-        }
-
-        /* Open, Airy Editorial Section Bands (No Heavy Box-in-Box Clutter) */
-        #main-site-wrapper .section-zone {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            border-radius: 0 !important;
-            padding-inline: 0 !important;
-            padding-block: 1rem !important;
-        }
-        #main-site-wrapper section {
-            padding-block: 3.5rem !important;
-        }
-        @media (min-width: 768px) {
-            #main-site-wrapper section {
-                padding-block: 5rem !important;
-            }
-        }
-        #main-site-wrapper section#stats-bar,
-        #main-site-wrapper section#partner-marquee-strip {
-            padding-block: 1.25rem !important;
-        }
-        .section-divider {
-            max-width: 80rem;
-            height: 1px !important;
-            margin: 0 auto !important;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.09), transparent) !important;
-        }
-        html:not(.dark) .section-divider {
-            background: linear-gradient(90deg, transparent, rgba(105, 25, 176, 0.14), transparent) !important;
-        }
-
-        /* Refined Luxury Surfaces & Calm Hover Motion */
-        .glass-panel {
-            background: rgba(14, 11, 24, 0.68);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.75);
-        }
-        html:not(.dark) .glass-panel {
-            background: rgba(255, 255, 255, 0.88);
-            border: 1px solid rgba(105, 25, 176, 0.11);
-            box-shadow: 0 10px 28px -16px rgba(20, 11, 36, 0.1);
-        }
-        .spotlight-card {
-            transform-style: flat !important;
-            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease !important;
-        }
-        .spotlight-card::after { display: none !important; }
-        .spotlight-card:hover {
-            transform: translateY(-3px) !important;
-            border-color: rgba(150, 56, 255, 0.38) !important;
-            box-shadow: 0 18px 40px -20px rgba(105, 25, 176, 0.35) !important;
-        }
-        .folder-3d-card:hover {
-            transform: translateY(-5px) !important;
-            border-color: rgba(150, 56, 255, 0.45) !important;
-            box-shadow: 0 22px 44px -20px rgba(105, 25, 176, 0.42) !important;
-        }
-
-        /* Architectural Stats Strip */
-        #stats-grid {
-            background: rgba(14, 11, 24, 0.55);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1.5rem;
-            padding: 0.75rem;
-        }
-        html:not(.dark) #stats-grid {
-            background: rgba(255, 255, 255, 0.85);
-            border-color: rgba(105, 25, 176, 0.12);
+        /* Vibrant Cinema Ambient Depth */
+        #cinema-3d-canvas { opacity: 0.82 !important; }
+        html:not(.dark) #cinema-3d-canvas { opacity: 0.34 !important; }
+        .cinema-vignette {
+            background: radial-gradient(circle at 50% 22%, rgba(123, 31, 232, 0.2), transparent 55%),
+                        radial-gradient(circle at 15% 82%, rgba(6, 182, 212, 0.14), transparent 48%),
+                        radial-gradient(circle at 85% 55%, rgba(150, 56, 255, 0.12), transparent 45%);
         }
 
         /* Header Tools Popover */
@@ -1132,9 +1059,9 @@
 
         /* Episodes Hub Active Card */
         .ep-card-active {
-            border-color: rgba(34, 211, 238, 0.65) !important;
-            background: linear-gradient(180deg, rgba(105, 25, 176, 0.18), rgba(14, 11, 24, 0.85)) !important;
-            box-shadow: 0 14px 34px -14px rgba(6, 182, 212, 0.32) !important;
+            border-color: rgba(34, 211, 238, 0.72) !important;
+            background: linear-gradient(180deg, rgba(105, 25, 176, 0.24), rgba(14, 11, 24, 0.85)) !important;
+            box-shadow: 0 16px 38px -14px rgba(6, 182, 212, 0.38) !important;
         }
         html:not(.dark) .ep-card-active {
             border-color: rgba(105, 25, 176, 0.55) !important;
@@ -1143,12 +1070,11 @@
 
         /* Contact Hub Segmented Switcher */
         .contact-hub-tab-active {
-            background: linear-gradient(135deg, #6919b0, #7b1fe8) !important;
+            background: linear-gradient(135deg, #6919b0, #06b6d4) !important;
             color: #ffffff !important;
-            box-shadow: 0 8px 20px -8px rgba(105, 25, 176, 0.65);
+            box-shadow: 0 10px 24px -8px rgba(6, 182, 212, 0.55);
         }
 
-    
         /* =====================================================
            V17.1 HEADER ORDER, FULL-WIDTH STICKY & LOGO FIX
            ===================================================== */
@@ -2688,8 +2614,8 @@
 
     <!-- MAIN PUBLIC WEBSITE -->
     <div id="main-site-wrapper" class="relative z-10">
-        <!-- Top Announcement Marquee (Minimal Subtle Strip) -->
-        <div class="bg-[#0b0816]/95 text-slate-300 text-[11px] font-bold py-1.5 overflow-hidden border-b border-white/[0.06]">
+        <!-- Top Announcement Marquee -->
+        <div class="bg-gradient-to-r from-ashour-800 via-ashour-600 to-ashour-800 text-white text-xs sm:text-sm font-extrabold py-2 overflow-hidden border-b border-white/10">
             <div class="animate-marquee gap-12">
                 <span class="marquee-text">✦ ASHOUR SCHOOL • تصوير سينمائي وإنتاج احترافي • إيفنتات ومدارس وشركات وعقارات وريلز ✦</span>
                 <span class="marquee-text">✦ ASHOUR SCHOOL • تصوير سينمائي وإنتاج احترافي • إيفنتات ومدارس وشركات وعقارات وريلز ✦</span>
@@ -2749,7 +2675,7 @@
                         </div>
                     </div>
 
-                    <a href="#contact" onclick="switchContactHubTab('booking')" class="whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-black bg-ashour-600 hover:bg-ashour-500 text-white shadow-lg shadow-ashour-900/40 transition-all" data-i18n="nav_book">
+                    <a href="#contact" onclick="switchContactHubTab('booking')" class="whitespace-nowrap px-3.5 sm:px-4 py-2 rounded-full text-xs sm:text-[13px] font-black bg-gradient-to-r from-ashour-600 via-ashour-500 to-cyan-600 hover:opacity-95 text-white shadow-lg shadow-ashour-700/40 transition-all" data-i18n="nav_book">
                         احجز معنا
                     </a>
                     <button type="button" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full bg-white/[0.05] border border-white/10" aria-label="Menu">
@@ -2776,65 +2702,84 @@
             </div>
         </header>
 
-        <!-- HERO SECTION (Minimal Luxury Cinema Editorial) -->
-        <section class="py-14 sm:py-24 px-4 sm:px-6">
+        <!-- HERO SECTION (Vibrant Cinema 3D & Color) -->
+        <section class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto reveal-item is-visible">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
-                    <div class="lg:col-span-6 space-y-7">
-                        <a href="#contact" onclick="switchContactHubTab('booking')" id="hero-availability-pill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs font-bold text-slate-200 transition-all">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                            <span id="hero-availability-text">متاح لحجوزات هذا الشهر</span>
-                        </a>
-
-                        <h1 id="hero-main-title" class="hero-headline text-3xl sm:text-5xl xl:text-[3.2rem] font-black text-white tracking-tight">
-                            تصوير احترافي وإنتاج فيديو متكامل.. من الفكرة حتى الشاشة
-                        </h1>
-
-                        <p id="hero-main-subtitle" class="text-sm sm:text-base lg:text-[17px] text-slate-400 leading-[1.9] max-w-xl">
-                            في ASHOUR SCHOOL، نجمع بين الرؤية الإبداعية، الإضاءة المدروسة، والتنفيذ الدقيق لنقدم تصويراً احترافياً ومحتوى بصرياً يترك أثراً — من تغطية الفعاليات والمدارس والجامعات والشركات إلى العقارات والريلز، إلى جانب التدريب العملي الاحترافي.
-                        </p>
-
-                        <div class="flex flex-wrap items-center gap-3.5 pt-2">
-                            <a href="#portfolio" class="magnetic-btn px-7 py-3.5 rounded-full text-sm font-black bg-white text-[#0b0714] hover:bg-slate-200 shadow-xl transition-all flex items-center gap-2">
-                                <span data-i18n="hero_btn_portfolio">استكشف معرض الأعمال</span>
-                                <i data-lucide="arrow-up-left" class="w-4 h-4"></i>
-                            </a>
-                            <button type="button" onclick="openShowreelModal()" class="px-6 py-3.5 rounded-full text-sm font-extrabold bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white transition-all flex items-center gap-2">
-                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                                <span data-i18n="hero_btn_showreel">مشاهدة الشوريل</span>
-                            </button>
-                            <a id="hero-profile-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="trackAnalyticsEvent('profile_pdf_download', { location: 'hero' })" class="hidden px-5 py-3.5 rounded-full text-xs sm:text-sm font-bold text-slate-300 hover:text-white underline underline-offset-4 transition-all items-center gap-1.5">
-                                <i data-lucide="file-down" class="w-4 h-4"></i>
-                                <span data-i18n="btn_download_profile">البروفايل (PDF)</span>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border border-cyan-400/35 text-xs font-extrabold text-cyan-300">
+                                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                                <span data-i18n="hero_badge">إنتاج بصري وتصوير سينمائي متكامل</span>
+                            </div>
+                            <a href="#contact" onclick="switchContactHubTab('booking')" id="hero-availability-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-[11px] font-black text-emerald-300 hover:bg-emerald-500/25 transition-all">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span id="hero-availability-text">متاح لحجوزات هذا الشهر</span>
                             </a>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-6 pt-4 border-t border-white/[0.07] text-xs font-bold text-slate-400">
+                        <h1 id="hero-main-title" class="hero-headline text-2xl sm:text-4xl xl:text-[2.85rem] font-extrabold bg-gradient-to-l from-white via-ashour-200 to-cyan-300 bg-clip-text text-transparent py-1">
+                            تصوير احترافي وإنتاج فيديو متكامل.. من الفكرة حتى الشاشة
+                        </h1>
+
+                        <p id="hero-main-subtitle" class="text-sm sm:text-base lg:text-lg text-slate-300 leading-loose max-w-2xl">
+                            في ASHOUR SCHOOL، نجمع بين الرؤية الإبداعية، الإضاءة المدروسة، والتنفيذ الدقيق لنقدم تصويراً احترافياً ومحتوى بصرياً يترك أثراً — من تغطية الفعاليات والمدارس والجامعات والشركات إلى العقارات والريلز، إلى جانب التدريب العملي الاحترافي.
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-3 pt-1">
+                            <a href="#portfolio" class="magnetic-btn px-6 py-3.5 rounded-2xl text-sm font-black bg-gradient-to-r from-ashour-600 via-ashour-500 to-cyan-600 text-white shadow-lg shadow-ashour-700/40 hover:scale-[1.03] transition-all flex items-center gap-2">
+                                <i data-lucide="clapperboard" class="w-4 h-4"></i>
+                                <span data-i18n="hero_btn_portfolio">استكشف معرض الأعمال 3D</span>
+                            </a>
+                            <a href="#contact" onclick="switchContactHubTab('booking')" class="px-5 py-3.5 rounded-2xl text-sm font-extrabold bg-cyan-600/25 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-600/40 transition-all flex items-center gap-2">
+                                <i data-lucide="calendar-check" class="w-4 h-4 text-cyan-300"></i>
+                                <span data-i18n="nav_book">احجز معنا</span>
+                            </a>
+                            <button type="button" onclick="openShowreelModal()" class="px-5 py-3.5 rounded-2xl text-sm font-extrabold glass-panel hover:border-cyan-400/60 transition-all flex items-center gap-2">
+                                <i data-lucide="play-circle" class="w-4 h-4 text-cyan-400"></i>
+                                <span data-i18n="hero_btn_showreel">مشاهدة الشوريل</span>
+                            </button>
+                            <a id="hero-profile-pdf-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="trackAnalyticsEvent('profile_pdf_download', { location: 'hero' })" class="hidden px-5 py-3.5 rounded-2xl text-sm font-extrabold glass-panel border border-ashour-400/45 text-ashour-200 hover:border-ashour-300 hover:bg-ashour-600/20 transition-all items-center gap-2">
+                                <i data-lucide="file-down" class="w-4 h-4 text-ashour-300"></i>
+                                <span data-i18n="btn_download_profile">تحميل البروفايل الرسمي (PDF)</span>
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-6 pt-3 text-xs sm:text-sm font-bold text-slate-400">
                             <div class="flex items-center gap-2">
-                                <span class="text-amber-400">★</span>
+                                <span class="text-amber-400">★★★★★</span>
                                 <span id="hero-dynamic-rating" class="text-white font-black">4.9/5</span>
                                 <span data-i18n="hero_rating_label">تقييم العملاء والجهات</span>
                             </div>
-                            <span class="text-white/15">•</span>
-                            <a href="#episodes" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
-                                <i data-lucide="tv" class="w-3.5 h-3.5 text-ashour-300"></i>
+                            <a href="#episodes" class="flex items-center gap-2 hover:text-cyan-300 transition-colors">
+                                <i data-lucide="tv" class="w-4 h-4 text-cyan-400"></i>
                                 <span>حلقات ونصائح عملية</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Minimal Cinema Showreel Theater Frame -->
+                    <!-- 3D Floating Camera Viewfinder Card with Orbit Ring & Pulsing Lens -->
                     <div class="lg:col-span-6 relative">
-                        <div onclick="openShowreelModal()" data-cursor="PLAY" class="cursor-pointer rounded-[2rem] overflow-hidden bg-[#0c0916] border border-white/10 p-2.5 shadow-2xl group hover:border-ashour-400/40 transition-all duration-500">
-                            <div class="keep-dark-surface relative aspect-video rounded-[1.45rem] overflow-hidden bg-gradient-to-br from-[#160b29] via-[#0a0714] to-[#08131c] flex items-center justify-center">
+                        <div class="motion-orbit-3d pointer-events-none absolute -inset-6 rounded-full border border-dashed border-cyan-400/40 hidden sm:block"></div>
+                        <div onclick="openShowreelModal()" data-cursor="PLAY" class="spotlight-card motion-float cursor-pointer rounded-3xl overflow-hidden glass-panel border border-ashour-400/45 p-3 sm:p-4 shadow-2xl">
+                            <div class="keep-dark-surface relative aspect-video rounded-2xl overflow-hidden bg-gradient-to-br from-[#1a0b2e] via-[#0d091a] to-[#081a24] flex items-center justify-center group">
                                 <div id="hero-showreel-bg" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/25 pointer-events-none"></div>
-                                <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/15 backdrop-blur-md border border-white/30 flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-ashour-600/90 transition-all duration-300">
-                                    <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 text-white fill-white ml-0.5"></i>
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/45 pointer-events-none"></div>
+                                <div class="absolute inset-3 z-10 border border-white/20 rounded-xl pointer-events-none flex flex-col justify-between p-3 text-[11px] font-mono">
+                                    <div class="flex items-center justify-between">
+                                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-600/85 text-white font-bold">
+                                            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                                            <span id="live-timecode-display">REC 00:00:24:18</span>
+                                        </span>
+                                        <span class="px-2 py-0.5 rounded bg-black/50 text-cyan-300">4K 60FPS • LOG</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-white/75">
+                                        <span>ISO 800 • F1.4 • 24MM</span>
+                                        <span>ASHOUR CINEMA RIG</span>
+                                    </div>
                                 </div>
-                                <div class="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between text-[11px] font-mono text-white/75 pointer-events-none">
-                                    <span class="px-2.5 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/10">SHOWREEL • 4K</span>
-                                    <span id="live-timecode-display" class="px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-md text-white/60">00:00:24:18</span>
+                                <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 motion-lens-pulse flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                                    <i data-lucide="play" class="w-7 h-7 sm:w-8 sm:h-8 text-white fill-white ml-0.5"></i>
                                 </div>
                             </div>
                         </div>
@@ -3097,8 +3042,9 @@
         <div class="section-divider"></div>
 
         <!-- EPISODES & CREATOR HUB -->
-        <section id="episodes" class="py-12 sm:py-20 px-4 sm:px-6">
-            <div class="max-w-7xl mx-auto section-zone reveal-item space-y-8">
+        <section id="episodes" class="py-10 sm:py-16 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item space-y-8">
+                <span class="editorial-num">05</span>
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div class="space-y-2">
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-extrabold text-ashour-200">
@@ -3130,7 +3076,7 @@
         <!-- TRAINING -->
         <section id="training" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom space-y-8">
-                <span class="editorial-num">05</span>
+                <span class="editorial-num">06</span>
                 <div class="text-center max-w-2xl mx-auto">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-extrabold text-cyan-300 mb-2">
                         <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
@@ -3187,7 +3133,7 @@
         <!-- POLICY -->
         <section id="policy" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item space-y-8">
-                <span class="editorial-num">06</span>
+                <span class="editorial-num">07</span>
                 <div class="text-center max-w-2xl mx-auto">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-extrabold text-ashour-300 mb-2">
                         <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
@@ -3204,7 +3150,7 @@
         <!-- ABOUT -->
         <section id="about" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
-                <span class="editorial-num">07</span>
+                <span class="editorial-num">08</span>
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                     <div class="md:col-span-5 flex justify-center">
                         <div class="spotlight-card glass-panel p-3 rounded-3xl border border-ashour-400/40 max-w-xs w-full">
@@ -3241,7 +3187,7 @@
         <!-- FAQ -->
         <section id="faq" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-zoom">
-                <span class="editorial-num">08</span>
+                <span class="editorial-num">09</span>
                 <div class="text-center max-w-2xl mx-auto mb-8">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-extrabold text-cyan-300 mb-2">
                         <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
@@ -3258,7 +3204,7 @@
         <!-- CONTACT & BOOKING -->
         <section id="contact" class="py-10 sm:py-16 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto section-zone p-5 sm:p-8 reveal-item space-y-8">
-                <span class="editorial-num">09</span>
+                <span class="editorial-num">10</span>
                 <div class="text-center max-w-2xl mx-auto">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-xs font-extrabold text-cyan-300 mb-2">
                         <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
@@ -5079,13 +5025,13 @@
             const stats = (state.data.stats && state.data.stats.length) ? state.data.stats : DEFAULT_DATA.stats;
             const icons = ["clapperboard", "building-2", "graduation-cap", "star"];
             grid.innerHTML = stats.map((st, idx) => `
-                <div class="rounded-2xl p-3.5 sm:p-4 flex items-center gap-3.5 hover:bg-white/[0.03] transition-colors">
-                    <div class="w-10 h-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-ashour-300 shrink-0">
-                        <i data-lucide="${escHtml(st.icon || icons[idx % icons.length])}" class="w-4 h-4"></i>
+                <div class="spotlight-card glass-panel rounded-3xl p-4 sm:p-5 border border-ashour-400/30 flex items-center gap-3.5">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-ashour-600/35 to-cyan-500/25 border border-cyan-400/35 flex items-center justify-center text-cyan-300 shrink-0">
+                        <i data-lucide="${escHtml(st.icon || icons[idx % icons.length])}" class="w-5 h-5"></i>
                     </div>
                     <div class="min-w-0">
-                        <div class="text-xl sm:text-2xl font-black text-white" dir="ltr">${escHtml(st.val)}</div>
-                        <div class="text-[11px] font-bold text-slate-400 truncate">${escHtml(isAr ? (st.labelAr || st.labelEn) : (st.labelEn || st.labelAr))}</div>
+                        <div class="text-xl sm:text-2xl font-black bg-gradient-to-l from-white to-cyan-300 bg-clip-text text-transparent" dir="ltr">${escHtml(st.val)}</div>
+                        <div class="text-[11px] sm:text-xs font-bold text-slate-300 truncate">${escHtml(isAr ? (st.labelAr || st.labelEn) : (st.labelEn || st.labelAr))}</div>
                     </div>
                 </div>
             `).join("");
