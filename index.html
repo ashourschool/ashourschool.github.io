@@ -364,15 +364,26 @@
             background-size: 200% 100%;
         }
 
-        /* Clean Print CSS for Digital Contract & Official Quote PDF */
+        /* Egypt Map Interactive Pin Pulse */
+        @keyframes mapPinPulse {
+            0% { r: 6; opacity: 0.85; }
+            100% { r: 19; opacity: 0; }
+        }
+        .egypt-pin-pulse { animation: mapPinPulse 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-origin: center; }
+        .egypt-pin-group { cursor: pointer; transition: transform 0.2s ease; }
+
+        /* Clean Print CSS for Digital Contract, Official Quote & Call Sheet PDF */
         @media print {
             body * { visibility: hidden !important; }
-            body:not(.printing-quote) #digital-contract-modal,
-            body:not(.printing-quote) #digital-contract-modal *,
+            body:not(.printing-quote):not(.printing-callsheet) #digital-contract-modal,
+            body:not(.printing-quote):not(.printing-callsheet) #digital-contract-modal *,
             body.printing-quote #official-quote-modal,
-            body.printing-quote #official-quote-modal * { visibility: visible !important; }
-            body:not(.printing-quote) #digital-contract-modal,
-            body.printing-quote #official-quote-modal {
+            body.printing-quote #official-quote-modal *,
+            body.printing-callsheet #callsheet-view-modal,
+            body.printing-callsheet #callsheet-view-modal * { visibility: visible !important; }
+            body:not(.printing-quote):not(.printing-callsheet) #digital-contract-modal,
+            body.printing-quote #official-quote-modal,
+            body.printing-callsheet #callsheet-view-modal {
                 position: absolute !important;
                 inset: 0 !important;
                 background: #ffffff !important;
@@ -381,7 +392,8 @@
                 overflow: visible !important;
             }
             #digital-contract-modal .glass-panel,
-            #official-quote-modal .glass-panel {
+            #official-quote-modal .glass-panel,
+            #callsheet-view-modal .glass-panel {
                 background: #ffffff !important;
                 border: 1px solid #d1d5db !important;
                 box-shadow: none !important;
@@ -400,15 +412,28 @@
             #official-quote-modal .text-slate-400,
             #official-quote-modal .text-cyan-300,
             #official-quote-modal .text-emerald-300,
-            #official-quote-modal .text-ashour-300 { color: #111827 !important; }
-            #official-quote-modal #quote-pdf-logo { color: #6919b0 !important; }
+            #official-quote-modal .text-ashour-300,
+            #callsheet-view-modal .text-white,
+            #callsheet-view-modal .text-slate-200,
+            #callsheet-view-modal .text-slate-300,
+            #callsheet-view-modal .text-slate-400,
+            #callsheet-view-modal .text-cyan-300,
+            #callsheet-view-modal .text-emerald-300,
+            #callsheet-view-modal .text-ashour-200,
+            #callsheet-view-modal .text-ashour-300 { color: #111827 !important; }
+            #official-quote-modal #quote-pdf-logo,
+            #callsheet-view-modal #callsheet-view-logo { color: #6919b0 !important; }
             #digital-contract-modal .bg-white\/5,
             #digital-contract-modal .bg-black\/30,
             #digital-contract-modal .bg-emerald-500\/15,
             #official-quote-modal .bg-white\/5,
             #official-quote-modal .bg-black\/30,
             #official-quote-modal .bg-ashour-500\/15,
-            #official-quote-modal .bg-emerald-500\/15 {
+            #official-quote-modal .bg-emerald-500\/15,
+            #callsheet-view-modal .bg-white\/5,
+            #callsheet-view-modal .bg-black\/30,
+            #callsheet-view-modal .bg-cyan-500\/15,
+            #callsheet-view-modal .bg-ashour-500\/15 {
                 background: #f9fafb !important;
                 border-color: #e5e7eb !important;
             }
@@ -421,7 +446,9 @@
             }
             #digital-contract-modal button,
             #official-quote-modal .no-print,
-            #official-quote-modal button { display: none !important; }
+            #official-quote-modal button,
+            #callsheet-view-modal .no-print,
+            #callsheet-view-modal button { display: none !important; }
         }
 
         /* Smooth Anchor Offset for Sticky Header */
@@ -701,6 +728,8 @@
                 <button onclick="switchAdminTab('sections')" data-admintab="sections" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0">التدريب، المعدات والسياسة</button>
                                                 <button onclick="switchAdminTab('contracts')" data-admintab="contracts" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0 inline-flex items-center gap-2"><span>📝 العقود والتوقيع</span><span id="admin-tab-contracts-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-500 text-white">0</span></button>
                 <button onclick="switchAdminTab('bookings')" data-admintab="bookings" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0 inline-flex items-center gap-2"><span>📩 طلبات الحجز</span><span id="admin-tab-bookings-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white">0</span></button>
+                <button onclick="switchAdminTab('pitches')" data-admintab="pitches" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0">🎯 عروض مخصصة (Pitch)</button>
+                <button onclick="switchAdminTab('callsheets')" data-admintab="callsheets" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0">🎬 كول شيت (Call Sheet)</button>
                 <button onclick="switchAdminTab('aboutfaq')" data-admintab="aboutfaq" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold glass-panel text-slate-300 shrink-0">نبذة عن والأسئلة الشائعة</button>
             </div>
 
@@ -843,7 +872,18 @@
                         <input id="adm-pf-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان اللقطة / الفيديو (عربي)" />
                         <input id="adm-pf-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Title (EN)" />
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                        <select id="adm-pf-gov" class="px-3 py-2 rounded-xl bg-[#130d24] border border-cyan-400/35 text-xs font-bold text-cyan-200"><option value="">🗺️ المحافظة / المنطقة (اختياري للخريطة)</option>
+                            <option value="giza">الجيزة (Giza)</option>
+                            <option value="cairo">القاهرة (Cairo)</option>
+                            <option value="newcairo">القاهرة الجديدة والعاصمة</option>
+                            <option value="alex">الإسكندرية (Alexandria)</option>
+                            <option value="northcoast">الساحل الشمالي</option>
+                            <option value="ismailia">الإسماعيلية ومدن القناة</option>
+                            <option value="fayoum">الفيوم (Fayoum)</option>
+                            <option value="delta">الدلتا والمنصورة</option>
+                            <option value="redsea">البحر الأحمر وشرم الشيخ</option>
+                            <option value="aswan">أسوان والصعيد</option></select>
                         <input id="adm-pf-tech-cam" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="🎥 الكاميرا (مثال: Canon R6 II)" />
                         <input id="adm-pf-tech-lens" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="🔭 العدسة (مثال: 50mm RF / 16-35mm)" />
                         <input id="adm-pf-tech-light" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="💡 الإضاءة (مثال: 2x LED + Tubes)" />
@@ -1035,10 +1075,79 @@
                     <button type="button" onclick="savePartnerFromAdmin()" class="px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">حفظ شريك النجاح</button>
                 </div>
                 <div id="adm-partners-list" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                <!-- Egypt Shoot Map Locations Manager -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-ashour-400/30">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-ashour-300">🗺️ إدارة خريطة محافظات التصوير (Egypt Shoot Map)</h3>
+                        <p class="text-xs text-slate-400 mt-0.5">فعّل المحافظات اللي صوّرت فيها واكتب نبذة سريعة، وكمان أي عمل تربطه بمحافظة من المعرض بيظهر تحتها تلقائياً</p>
+                    </div>
+                    <div id="adm-egypt-map-manager" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    <button type="button" onclick="saveEgyptMapPinsFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ إعدادات خريطة مصر ✓</button>
+                </div>
             </div>
 
             <!-- TAB 5: Training, Gear & Policy -->
             <div id="admin-panel-sections" class="admin-panel hidden space-y-6">
+                <!-- Upcoming Workshop Settings & Live Seat Counter -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-emerald-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-emerald-300">🎓 الورشة القادمة وعدّاد المقاعد الحي (Workshop Registration)</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">تحكم في بيانات الورشة القادمة وعدد المقاعد المتاحة — المتدربين يسجلوا من قسم التدريب وتظهر بياناتهم بالأسفل</p>
+                        </div>
+                        <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs font-black text-emerald-200 cursor-pointer">
+                            <input id="adm-ws-enabled" type="checkbox" class="w-4 h-4 accent-emerald-400" />
+                            <span>تفعيل كارت الحجز في الموقع</span>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="adm-ws-title-ar" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="عنوان الورشة (عربي — مثال: ورشة التصوير والمونتاج العملي)" />
+                        <input id="adm-ws-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Workshop Title (EN)" />
+                        <input id="adm-ws-date" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="الموعد والمدة (مثال: الجمعة والسبت 2-3 يناير • 5 جلسات)" />
+                        <input id="adm-ws-location" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="المكان (مثال: الجيزة / القاهرة - تطبيق عملي)" />
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1">إجمالي المقاعد</label>
+                            <input id="adm-ws-total" type="number" min="1" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm font-black text-white" placeholder="15" />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1">المقاعد المحجوزة حالياً</label>
+                            <div class="flex gap-1.5">
+                                <input id="adm-ws-booked" type="number" min="0" dir="ltr" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm font-black text-cyan-300" placeholder="11" />
+                                <button type="button" onclick="syncWorkshopBookedCountFromList()" title="مزامنة تلقائية من جدول الحضور بالأسفل" class="px-2.5 py-2 rounded-xl bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-200 text-xs font-extrabold shrink-0">🔄 مزامنة</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1">السعر / الرسوم (اختياري)</label>
+                            <input id="adm-ws-price" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-sm font-bold text-emerald-300" placeholder="مثال: 1,500 ج.م أو مجاناً" />
+                        </div>
+                    </div>
+                    <textarea id="adm-ws-brief" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="محاور وتفاصيل سريعة عن الورشة (مثال: إعدادات الكاميرا، الإضاءة، تصوير الريلز، ومونتاج عملي)"></textarea>
+                    <button type="button" onclick="saveWorkshopSettingsFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white">حفظ بيانات الورشة والعدّاد ✓</button>
+
+                    <!-- Workshop Attendance Table -->
+                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-sm sm:text-base font-black text-cyan-300">📋 جدول المسجلين والحضور (<span id="adm-ws-regs-count">0</span>)</h3>
+                            <button type="button" onclick="exportWorkshopAttendanceCsv()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200">📊 تصدير جدول الحضور Excel</button>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-white/10">
+                            <table class="w-full text-xs text-right">
+                                <thead class="bg-white/5 text-slate-300 font-black">
+                                    <tr>
+                                        <th class="py-2.5 px-3">المتدرب</th>
+                                        <th class="py-2.5 px-3">الموبايل / واتساب</th>
+                                        <th class="py-2.5 px-3">المستوى</th>
+                                        <th class="py-2.5 px-3">الحالة</th>
+                                        <th class="py-2.5 px-3">إجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adm-ws-regs-tbody" class="divide-y divide-white/10 bg-black/20"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <h2 class="text-lg font-black text-cyan-300">إضافة مكان تدريب</h2>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1168,6 +1277,98 @@
                         <span class="text-xs text-slate-400">يمكنك نسخ رابط التوقيع أو إرساله واتساب أو معاينة التوقيع</span>
                     </div>
                     <div id="adm-contracts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- TAB 9: Custom Pitch Links -->
+            <div id="admin-panel-pitches" class="admin-panel hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-5 border border-cyan-400/30">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-cyan-300">🎯 إنشاء رابط عرض مُفصّل باسم العميل (Custom Pitch Link)</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">اختر 5 أو 6 أعمال محددة تناسب العميل واكتب اسم الجهة، هيطلعلك رابط خاص برسالة ترحيب باسمهم يعرض الأعمال المختارة بس</p>
+                        </div>
+                        <button type="button" id="adm-pitch-cancel-edit" onclick="resetPitchForm()" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200">إلغاء التعديل</button>
+                    </div>
+                    <input id="adm-pitch-edit-id" type="hidden" />
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                        <input id="adm-pitch-client" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم العميل / الشركة / المدرسة *" />
+                        <input id="adm-pitch-phone" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="رقم واتساب العميل (اختياري)" />
+                        <input id="adm-pitch-subtitle" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="رسالة مخصصة (افتراضي: جهّزنا لكم مختارات تناسب مشروعكم)" />
+                    </div>
+                    <div class="space-y-3 p-4 rounded-2xl bg-black/25 border border-white/10">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-black text-ashour-200">اختر الأعمال اللي هتظهر للعميل (<span id="adm-pitch-sel-count" class="text-cyan-300">0</span> مختار)</span>
+                            <div class="flex items-center gap-2">
+                                <input id="adm-pitch-pf-search" type="text" oninput="renderAdminPitchPicker()" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs w-44 sm:w-56" placeholder="🔍 فلترة أعمال المعرض..." />
+                                <button type="button" onclick="clearPitchSelection()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 text-slate-300">مسح الاختيار</button>
+                            </div>
+                        </div>
+                        <div id="adm-pitch-picker-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-h-72 overflow-y-auto pr-1"></div>
+                    </div>
+                    <button type="button" onclick="saveCustomPitchFromAdmin()" class="px-6 py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">إنشاء العرض ونسخ الرابط الخاص ✓</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-black text-white">العروض المخصصة المحفوظة (<span id="adm-pitches-count">0</span>)</h3>
+                    <div id="adm-pitches-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- TAB 10: Call Sheet & Shot List Builder -->
+            <div id="admin-panel-callsheets" class="admin-panel hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-5 border border-ashour-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-black text-ashour-300">🎬 منشئ كول شيت يوم التصوير (Call Sheet & Shot List)</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">رتّب جدول الساعات، اللوكيشن على خرائط جوجل، قائمة اللقطات المطلوبة، والمعدات — وطلّع رابط شيك أو PDF تبعته للعميل أو الفريق</p>
+                        </div>
+                        <button type="button" id="adm-cs-cancel-edit" onclick="resetCallSheetForm()" class="hidden px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200">إلغاء التعديل</button>
+                    </div>
+                    <input id="adm-cs-edit-id" type="hidden" />
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                        <input id="adm-cs-project" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المشروع / يوم التصوير *" />
+                        <input id="adm-cs-client" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="العميل / مسؤول التواصل *" />
+                        <input id="adm-cs-phone" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="رقم واتساب مسؤول التواصل (اختياري)" />
+                        <input id="adm-cs-date" type="date" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" />
+                        <input id="adm-cs-calltime" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="وقت التجمع Call Time (مثال: 08:30 صباحاً)" />
+                        <input id="adm-cs-wraptime" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="وقت الانتهاء Wrap Time (مثال: 05:00 مساءً)" />
+                        <input id="adm-cs-location" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم اللوكيشن / العنوان" />
+                        <input id="adm-cs-maps" type="text" dir="ltr" class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white/5 border border-cyan-400/30 text-sm" placeholder="📍 رابط اللوكيشن على خرائط جوجل (https://maps.app.goo.gl/...)" />
+                    </div>
+
+                    <!-- Dynamic Schedule Rows -->
+                    <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-cyan-300">🕒 جدول الساعات (Timeline)</span>
+                            <button type="button" onclick="addCsScheduleRow()" class="px-3 py-1 rounded-lg text-[11px] font-black bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-200">+ إضافة توقيت</button>
+                        </div>
+                        <div id="adm-cs-schedule-rows" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Dynamic Shot List Rows -->
+                    <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-ashour-200">🎥 قائمة اللقطات المطلوبة (Shot List)</span>
+                            <button type="button" onclick="addCsShotRow()" class="px-3 py-1 rounded-lg text-[11px] font-black bg-ashour-600/40 hover:bg-ashour-600/60 text-ashour-100">+ إضافة لقطة</button>
+                        </div>
+                        <div id="adm-cs-shot-rows" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Gear Checklist -->
+                    <div class="p-4 rounded-2xl bg-black/25 border border-white/10 space-y-2.5">
+                        <span class="text-xs font-black text-emerald-300 block">🎒 المعدات المطلوبة ليوم التصوير (اختر من معداتك أو أضف مخصص)</span>
+                        <div id="adm-cs-gear-chips" class="flex flex-wrap gap-2"></div>
+                        <input id="adm-cs-extra-gear" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="معدات إضافية (افصل بينها بفاصلة — مثال: بطاريات إضافية، ريفلكتور، كارتين SD)" />
+                    </div>
+
+                    <textarea id="adm-cs-notes" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="ملاحظات عامة للفريق أو العميل (ملابس، تصاريح دخول، ركنة، إلخ)..."></textarea>
+                    <button type="button" onclick="saveCallSheetFromAdmin()" class="px-6 py-2.5 rounded-xl text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">حفظ الكول شيت وتوليد الرابط ✓</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-black text-white">الكول شيت المحفوظة (<span id="adm-cs-count">0</span>)</h3>
+                    <div id="adm-cs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
             </div>
 
@@ -1511,6 +1712,49 @@
                 <div id="partners-grid" class="mobile-snap-row focus-dim-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div class="skeleton-box h-52"></div><div class="skeleton-box h-52"></div><div class="skeleton-box h-52"></div>
                 </div>
+
+                <!-- Interactive Egypt Shoot Map -->
+                <div id="egypt-shoot-map-block" class="pt-8 mt-4 border-t border-white/10 space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-extrabold text-cyan-300 mb-2">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="map_badge">تغطية شاملة داخل وخارج القاهرة</span>
+                            </div>
+                            <h3 class="text-xl sm:text-3xl font-black text-white" data-i18n="map_title">خريطة التصوير في مصر</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="map_subtitle">اضغط على أي نقطة متوهجة لمشاهدة الأعمال والتغطيات في تلك المحافظة</p>
+                        </div>
+                        <div id="egypt-map-pills" class="flex flex-wrap items-center gap-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                        <!-- Stylized Glowing Egypt SVG Map -->
+                        <div class="lg:col-span-6 glass-panel rounded-3xl p-4 sm:p-6 border border-cyan-400/25 flex items-center justify-center relative overflow-hidden min-h-[340px]">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_55%_40%,rgba(6,182,212,0.14),transparent_65%)] pointer-events-none"></div>
+                            <svg id="egypt-svg-map" viewBox="0 0 420 420" class="w-full max-w-[380px] h-auto select-none relative z-10" role="img" aria-label="Egypt Shoot Map">
+                                <defs>
+                                    <linearGradient id="egyptLandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#2b1254" stop-opacity="0.92" />
+                                        <stop offset="100%" stop-color="#0f172a" stop-opacity="0.92" />
+                                    </linearGradient>
+                                    <filter id="pinGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                        <feGaussianBlur stdDeviation="3.5" result="blur" />
+                                        <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+                                    </filter>
+                                </defs>
+                                <!-- Main Egypt Silhouette + Sinai -->
+                                <path d="M52,82 L108,76 L154,68 L194,55 L234,58 L266,70 L276,84 L298,84 L322,74 L350,82 L360,115 L344,158 L322,188 L302,158 L286,120 L278,136 L296,174 L324,220 L358,285 L376,342 L352,364 L326,356 L195,356 L72,356 L66,225 L52,145 Z" fill="url(#egyptLandGrad)" stroke="rgba(150,56,255,0.55)" stroke-width="2.2" stroke-linejoin="round" />
+                                <!-- Nile River Glowing Line -->
+                                <path d="M214,62 C216,84 222,102 224,116 C224,142 215,172 225,204 C236,236 276,262 272,298 C268,325 266,342 266,355" fill="none" stroke="rgba(34,211,238,0.45)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 3" />
+                                <!-- Interactive Pins Mounted by JS -->
+                                <g id="egypt-svg-pins"></g>
+                            </svg>
+                        </div>
+
+                        <!-- Selected Governorate Details & Works -->
+                        <div id="egypt-map-detail-card" class="lg:col-span-6 glass-panel rounded-3xl p-5 sm:p-6 border border-ashour-400/30 flex flex-col justify-between gap-4"></div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -1546,6 +1790,8 @@
                     </div>
                     <h2 class="text-2xl sm:text-4xl font-black" data-i18n="tr_title">التدريب مع عاشور</h2>
                 </div>
+                <!-- Live Upcoming Workshop Registration Card -->
+                <div id="upcoming-workshop-mount"></div>
                 <div id="training-places-tabs" class="flex items-center justify-center gap-2 flex-wrap"></div>
                 <div id="training-place-showcase" class="glass-panel rounded-3xl p-5 sm:p-7 border border-cyan-400/25"></div>
             </div>
@@ -2066,6 +2312,17 @@
                 <input id="edit-pf-title-en" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="Title (EN)" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-2xl bg-cyan-500/5 border border-cyan-400/20">
+                <select id="edit-pf-gov" class="sm:col-span-2 px-3 py-2 rounded-xl bg-[#130d24] border border-cyan-400/35 text-xs font-bold text-cyan-200"><option value="">🗺️ المحافظة / المنطقة (اختياري للخريطة)</option>
+                            <option value="giza">الجيزة (Giza)</option>
+                            <option value="cairo">القاهرة (Cairo)</option>
+                            <option value="newcairo">القاهرة الجديدة والعاصمة</option>
+                            <option value="alex">الإسكندرية (Alexandria)</option>
+                            <option value="northcoast">الساحل الشمالي</option>
+                            <option value="ismailia">الإسماعيلية ومدن القناة</option>
+                            <option value="fayoum">الفيوم (Fayoum)</option>
+                            <option value="delta">الدلتا والمنصورة</option>
+                            <option value="redsea">البحر الأحمر وشرم الشيخ</option>
+                            <option value="aswan">أسوان والصعيد</option></select>
                 <input id="edit-pf-tech-cam" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="🎥 الكاميرا (اختياري)" />
                 <input id="edit-pf-tech-lens" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="🔭 العدسة (اختياري)" />
                 <input id="edit-pf-tech-light" type="text" class="px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="💡 الإضاءة (اختياري)" />
@@ -2273,6 +2530,70 @@
         <div id="mini-floating-body" class="aspect-video bg-black"></div>
     </div>
 
+    <!-- Custom Client Pitch Full-Screen View (?pitch=ID) -->
+    <div id="custom-pitch-view" class="hidden fixed inset-0 z-[95] overflow-y-auto bg-[#07050e]/98 text-slate-100 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+            <div class="glass-panel rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 border border-cyan-400/35">
+                <div class="flex items-center gap-3">
+                    <div id="pitch-view-logo"></div>
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">VIP CLIENT PITCH</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="openDigitalCardModal()" class="px-3 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-cyan-400 flex items-center gap-1.5"><i data-lucide="qr-code" class="w-3.5 h-3.5 text-cyan-300"></i><span>QR كارت</span></button>
+                    <button type="button" onclick="closeCustomPitchView()" class="px-4 py-2 rounded-xl text-xs font-black bg-white/10 hover:bg-white/20 text-white">تصفح الموقع بالكامل ←</button>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl p-6 sm:p-9 border border-ashour-400/40 relative overflow-hidden text-center space-y-3">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-ashour-500 via-cyan-400 to-emerald-400"></div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-xs font-black text-cyan-300">✦ عرض أعمال مُعد خصيصاً لكم</div>
+                <h1 id="pitch-view-greeting" class="text-2xl sm:text-4xl font-black text-white"></h1>
+                <p id="pitch-view-subtitle" class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto"></p>
+            </div>
+
+            <div id="pitch-view-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+            <div class="glass-panel rounded-3xl p-6 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black text-white">جاهزين نبدأ مشروعكم بنفس المستوى السينمائي؟</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">تواصل معنا مباشرة لتحديد الموعد ومناقشة تفاصيل التصوير</p>
+                </div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <a id="pitch-view-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg">💬 تواصل مباشر واتساب</a>
+                    <button type="button" onclick="closeCustomPitchView(); setTimeout(()=>document.getElementById('booking')?.scrollIntoView({behavior:'smooth'}), 150);" class="px-5 py-3 rounded-2xl text-sm font-extrabold glass-panel border border-ashour-400/40 text-ashour-200">احجز موعد الآن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Sheet & Shot List Public/Crew View & Print Modal (?callsheet=ID) -->
+    <div id="callsheet-view-modal" class="hidden fixed inset-0 z-[97] bg-[#07050e]/96 backdrop-blur-lg overflow-y-auto p-4 sm:p-6" onclick="if(event.target===this) closeCallSheetView()">
+        <div class="max-w-3xl mx-auto glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-400/45 shadow-2xl space-y-6 my-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-ashour-600 via-cyan-400 to-emerald-400"></div>
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/10 pb-5">
+                <div class="space-y-1">
+                    <div id="callsheet-view-logo"></div>
+                    <p class="text-xs text-slate-300 font-bold">خطة وتفاصيل يوم التصوير | PRODUCTION CALL SHEET</p>
+                </div>
+                <div class="text-left space-y-1">
+                    <span id="cs-view-id" class="inline-block px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-xs font-mono font-black text-cyan-300" dir="ltr">CS-0001</span>
+                    <div id="cs-view-date" class="text-xs font-bold text-slate-300"></div>
+                </div>
+            </div>
+
+            <div id="cs-view-body" class="space-y-5"></div>
+
+            <div class="no-print flex flex-wrap items-center justify-between gap-2 pt-4 border-t border-white/10">
+                <button type="button" onclick="closeCallSheetView()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold glass-panel text-slate-300">إغلاق</button>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="shareActiveCallSheetWhatsApp()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white">💬 إرسال واتساب</button>
+                    <button type="button" onclick="copyActiveCallSheetLink()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/40 text-cyan-200">🔗 نسخ الرابط</button>
+                    <button type="button" onclick="printCallSheet()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">🖨️ طباعة / حفظ PDF</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Official Quote / Invoice PDF Export Modal -->
     <div id="official-quote-modal" class="hidden fixed inset-0 z-[96] bg-[#07050e]/95 backdrop-blur-lg overflow-y-auto p-4 sm:p-6" onclick="if(event.target===this) closeOfficialQuoteModal()">
         <div class="max-w-3xl mx-auto glass-panel rounded-3xl p-5 sm:p-8 border border-ashour-400/45 shadow-2xl space-y-6 my-4 relative overflow-hidden">
@@ -2444,6 +2765,31 @@
             instagram: "", tiktok: "", youtube: "", behance: "",
             showreelPosterUrl: "",
             busyDates: [],
+            customPitches: [],
+            callSheets: [],
+            egyptMapPins: {
+                giza: { active: true, noteAr: "تصوير إيفنتات، مدارس دولية، عقارات وريلز في الجيزة والشيخ زايد وأكتوبر والهرم.", noteEn: "Events, international schools, real estate & reels across Giza, Zayed & October." },
+                cairo: { active: true, noteAr: "تغطية مؤتمرات، شركات، حفلات تخرج ووزارات في قلب القاهرة.", noteEn: "Conferences, corporate films, graduations & ministries across Cairo." },
+                newcairo: { active: true, noteAr: "معارض دولية بمركز مصر للمعارض وتصوير عقارات التجمع والعاصمة الإدارية.", noteEn: "Trade expos at EIEC & real estate shoots in New Cairo & New Capital." },
+                ismailia: { active: true, noteAr: "تغطية بطولات ومهرجانات مدارس بريطانية وفعاليات رياضية في الإسماعيلية.", noteEn: "British schools tournaments & sports event coverage in Ismailia." },
+                fayoum: { active: true, noteAr: "تصوير رحلات مدرسية وتوثيق سينمائي في قرية تونس ووادي الريان بالفيوم.", noteEn: "Cinematic trips & documentary coverage in Tunis Village & Wadi El-Rayan." },
+                aswan: { active: true, noteAr: "تغطية رحلات وفعاليات خاصة وتصوير خارجي في أسوان وجنوب مصر.", noteEn: "Retreat & outdoor cinematic productions in Aswan & Upper Egypt." },
+                alex: { active: false, noteAr: "تغطية فعاليات ومشروعات ساحلية في الإسكندرية.", noteEn: "Coastal events & productions in Alexandria." },
+                northcoast: { active: false, noteAr: "تصوير عقارات ومشروعات صيفية في الساحل الشمالي.", noteEn: "Real estate & summer campaigns in North Coast." },
+                delta: { active: false, noteAr: "تغطيات ميدانية للمصانع والشركات في محافظات الدلتا.", noteEn: "Industrial & corporate shoots across Delta." },
+                redsea: { active: false, noteAr: "تصوير فنادق وفعاليات سياحية في البحر الأحمر وشرم الشيخ.", noteEn: "Hospitality & tourism coverage in Red Sea & Sharm." }
+            },
+            upcomingWorkshop: {
+                enabled: true,
+                titleAr: "ورشة التصوير السينمائي والمونتاج العملي",
+                titleEn: "Hands-on Cinema & Video Editing Workshop",
+                dateAr: "الدفعة الجديدة — التسجيل متاح الآن (5 جلسات عملية)",
+                locationAr: "تطبيق عملي مباشر على المعدات — القاهرة والجيزة",
+                priceAr: "تواصل لمعرفة السعر والخصم للطلاب",
+                totalSeats: 15,
+                bookedSeats: 11,
+                briefAr: "تدريب عملي 100% من الصفر حتى إخراج أول فيديو احترافي: إعدادات الكاميرا، الإضاءة، زوايا التصوير، وأساسيات المونتاج."
+            },
             aboutNameAr: "ASHOUR SCHOOL — استوديو التصوير والإنتاج السينمائي",
             aboutNameEn: "ASHOUR SCHOOL — Cinema & Photography Studio",
             aboutBioAr: "في ASHOUR SCHOOL نؤمن أن كل لقطة تحكي قصة؛ نجمع بين الخبرة الميدانية وأحدث معدات التصوير والإضاءة لإخراج أعمال تليق بعملائنا في الإيفنتات والمدارس والشركات والعقارات والريلز، إلى جانب تقديم تدريبات عملية متكاملة.",
@@ -2499,7 +2845,7 @@
                 pf_badge: "معرض أعمال تفاعلي 3D", pf_title: "معرض الأعمال", pf_subtitle: "تصفح الصور والفيديوهات داخل فولدرات العملاء والأماكن", pf_standalone_btn: "عرض بملء الشاشة",
                 rev_badge: "ثقة العملاء والمتدربين", rev_title: "آراء العملاء والتدريب", rev_subtitle: "اطلع على تجارب عملائنا ومتدربينا أو شاركنا رأيك بالكتابة أو بصورة أو فيديو", rev_filter_all: "الكل", rev_filter_clients: "فيدباك العملاء", rev_filter_training: "فيدباك التدريب",
                 partners_badge: "أماكن وجهات تشرفنا بالعمل معها", partners_title: "شركاء النجاح", partners_subtitle: "اضغط على أي لوجو لمشاهدة تفاصيل الشراكة والصور والفيديوهات",
-                gear_badge: "أحدث تقنيات التصوير", gear_title: "المعدات المتوفرة", tr_badge: "تدريب عملي في موقعك", tr_title: "التدريب مع عاشور", pol_badge: "وضوح والتزام تام", pol_title: "سياسة التعامل", about_badge: "عن الاستوديو والمؤسس", faq_badge: "إجابات واضحة", faq_title: "الأسئلة الشائعة", contact_badge: "تواصل مباشر وسريع", contact_title: "تواصل معنا واحجز مشروعك", footer_rights: "© جميع الحقوق محفوظة لـ ASHOUR SCHOOL", btn_download_profile: "تحميل البروفايل الرسمي (PDF)", qc_badge: "حاسبة تكلفة تفاعلية", qc_title: "احسب التكلفة التقديرية لمشروعك", qc_subtitle: "اختر تفاصيل مشروعك واحصل على تقدير فوري وابعته لنا بضغطة واحدة", qc_est_label: "التكلفة التقديرية المبدئية", qc_type_lbl: "نوع المشروع", qc_deliv_lbl: "المخرج المطلوب", qc_hours_lbl: "عدد ساعات التصوير / التغطية", qc_addons_lbl: "إضافات احترافية (اختياري)", qc_send_wa: "إرسال التفاصيل واتساب", footer_bio: "استوديو إنتاج سينمائي وتصوير احترافي متكامل — نغطي الإيفنتات، المدارس، الشركات، العقارات، والريلز، مع ورش تدريب عملي في موقعك.", footer_links_title: "روابط سريعة", footer_contact_title: "تواصل مباشر", footer_qr_btn: "كارت العمل QR", qj_work: "الأعمال", qj_train: "التدريب", qj_rev: "الآراء", qj_book: "احجز", lb_slideshow: "عرض تلقائي", rev_form_title: "شاركنا رأيك أو ارفع صورة فيدباك", rev_form_sub: "يتم مراجعة الفيدباك والموافقة عليه قبل النشر", rev_ph_name: "اسمك الكريم (اختياري لو بترفع صورة)", rev_ph_role: "الجهة / المتدرب (اختياري)", rev_ph_quote: "اكتب رأيك وتجربتك معنا (أو ارفق صورة / فيديو / صوت بالأسفل)...", rev_ph_video: "رابط فيديو فيدباك YouTube / Shorts / MP4 (اختياري)", rev_lbl_audio: "🎙 فايل صوت:", rev_lbl_imgs: "إرفاق صورة أو عدة صور كفيدباك", rev_lbl_folder: "أو رفع فولدر صور كامل", rev_btn_submit: "إرسال الفيدباك للمراجعة", ct_phone_lbl: "رقم التليفون", ct_call_btn: "اتصال الآن", ct_wa_lbl: "واتساب مباشر", ct_wa_btn: "ابعت رسالة", ct_fb_lbl: "صفحة الفيسبوك", ct_fb_btn: "تواصل فيسبوك", ct_copy_btn: "نسخ", qc_disclaimer: "* الأسعار تقريبية وقد تختلف حسب الموقع وعدد أيام التصوير", qc_apply_btn: "تعبئة فورم الحجز بهذه التفاصيل ↓", step1_t: "01 • الفكرة والمعاينة", step1_d: "نفهم هدف مشروعك ونحدد الزوايا والمعدات المناسبة.", step2_t: "02 • يوم التصوير", step2_d: "تنفيذ منظم بإضاءة مدروسة وكاميرات سينمائية 4K.", step3_t: "03 • المونتاج والتلوين", step3_d: "إخراج سينمائي وتلوين احترافي وموسيقى متناسقة.", step4_t: "04 • التسليم السريع", step4_d: "تسليم بأعلى جودة مع جولتين تعديل لضمان رضاك.", bk_title: "احجز معنا", bk_ph_name: "الاسم الكامل / اسم الجهة", bk_ph_phone: "رقم الموبايل / الواتساب", bk_ph_loc: "مكان التصوير أو المدينة", bk_ph_notes: "تفاصيل إضافية عن المشروع...", bk_submit_btn: "تأكيد الحجز عبر واتساب", footer_wa_btn: "واتساب", footer_fb_btn: "فيسبوك"
+                gear_badge: "أحدث تقنيات التصوير", gear_title: "المعدات المتوفرة", tr_badge: "تدريب عملي في موقعك", tr_title: "التدريب مع عاشور", pol_badge: "وضوح والتزام تام", pol_title: "سياسة التعامل", about_badge: "عن الاستوديو والمؤسس", faq_badge: "إجابات واضحة", faq_title: "الأسئلة الشائعة", contact_badge: "تواصل مباشر وسريع", contact_title: "تواصل معنا واحجز مشروعك", footer_rights: "© جميع الحقوق محفوظة لـ ASHOUR SCHOOL", btn_download_profile: "تحميل البروفايل الرسمي (PDF)", qc_badge: "حاسبة تكلفة تفاعلية", qc_title: "احسب التكلفة التقديرية لمشروعك", qc_subtitle: "اختر تفاصيل مشروعك واحصل على تقدير فوري وابعته لنا بضغطة واحدة", qc_est_label: "التكلفة التقديرية المبدئية", qc_type_lbl: "نوع المشروع", qc_deliv_lbl: "المخرج المطلوب", qc_hours_lbl: "عدد ساعات التصوير / التغطية", qc_addons_lbl: "إضافات احترافية (اختياري)", qc_send_wa: "إرسال التفاصيل واتساب", footer_bio: "استوديو إنتاج سينمائي وتصوير احترافي متكامل — نغطي الإيفنتات، المدارس، الشركات، العقارات، والريلز، مع ورش تدريب عملي في موقعك.", footer_links_title: "روابط سريعة", footer_contact_title: "تواصل مباشر", footer_qr_btn: "كارت العمل QR", qj_work: "الأعمال", qj_train: "التدريب", qj_rev: "الآراء", qj_book: "احجز", lb_slideshow: "عرض تلقائي", rev_form_title: "شاركنا رأيك أو ارفع صورة فيدباك", rev_form_sub: "يتم مراجعة الفيدباك والموافقة عليه قبل النشر", rev_ph_name: "اسمك الكريم (اختياري لو بترفع صورة)", rev_ph_role: "الجهة / المتدرب (اختياري)", rev_ph_quote: "اكتب رأيك وتجربتك معنا (أو ارفق صورة / فيديو / صوت بالأسفل)...", rev_ph_video: "رابط فيديو فيدباك YouTube / Shorts / MP4 (اختياري)", rev_lbl_audio: "🎙 فايل صوت:", rev_lbl_imgs: "إرفاق صورة أو عدة صور كفيدباك", rev_lbl_folder: "أو رفع فولدر صور كامل", rev_btn_submit: "إرسال الفيدباك للمراجعة", ct_phone_lbl: "رقم التليفون", ct_call_btn: "اتصال الآن", ct_wa_lbl: "واتساب مباشر", ct_wa_btn: "ابعت رسالة", ct_fb_lbl: "صفحة الفيسبوك", ct_fb_btn: "تواصل فيسبوك", ct_copy_btn: "نسخ", qc_disclaimer: "* الأسعار تقريبية وقد تختلف حسب الموقع وعدد أيام التصوير", qc_apply_btn: "تعبئة فورم الحجز بهذه التفاصيل ↓", step1_t: "01 • الفكرة والمعاينة", step1_d: "نفهم هدف مشروعك ونحدد الزوايا والمعدات المناسبة.", step2_t: "02 • يوم التصوير", step2_d: "تنفيذ منظم بإضاءة مدروسة وكاميرات سينمائية 4K.", step3_t: "03 • المونتاج والتلوين", step3_d: "إخراج سينمائي وتلوين احترافي وموسيقى متناسقة.", step4_t: "04 • التسليم السريع", step4_d: "تسليم بأعلى جودة مع جولتين تعديل لضمان رضاك.", bk_title: "احجز معنا", bk_ph_name: "الاسم الكامل / اسم الجهة", bk_ph_phone: "رقم الموبايل / الواتساب", bk_ph_loc: "مكان التصوير أو المدينة", bk_ph_notes: "تفاصيل إضافية عن المشروع...", bk_submit_btn: "تأكيد الحجز عبر واتساب", footer_wa_btn: "واتساب", footer_fb_btn: "فيسبوك", map_badge: "تغطية شاملة داخل وخارج القاهرة", map_title: "خريطة التصوير في مصر", map_subtitle: "اضغط على أي نقطة متوهجة لمشاهدة الأعمال والتغطيات في تلك المحافظة"
             },
             en: {
                 standalone_badge: "Standalone 3D Portfolio", copy_link: "Copy Link", back_to_site: "Main Website",
@@ -2508,7 +2854,7 @@
                 pf_badge: "Interactive 3D Portfolio", pf_title: "Our Portfolio", pf_subtitle: "Browse photos & videos organized by client folders", pf_standalone_btn: "Full-Screen",
                 rev_badge: "Trusted by Clients & Trainees", rev_title: "Client & Training Feedback", rev_subtitle: "Explore testimonials or share yours with text, image, or video", rev_filter_all: "All", rev_filter_clients: "Clients", rev_filter_training: "Training",
                 partners_badge: "Venues & Brands", partners_title: "Success Partners", partners_subtitle: "Click any partner logo to explore details, photos, and videos",
-                gear_badge: "Cinema Gear", gear_title: "Available Gear", tr_badge: "On-Site Training", tr_title: "Training with Ashour", pol_badge: "Clarity & Commitment", pol_title: "Work Policy", about_badge: "About Studio", faq_badge: "Clear Answers", faq_title: "FAQ", contact_badge: "Direct Contact", contact_title: "Contact & Book", footer_rights: "© All Rights Reserved — ASHOUR SCHOOL", btn_download_profile: "Download Company Profile (PDF)", qc_badge: "Interactive Quote Calculator", qc_title: "Estimate Your Project Cost", qc_subtitle: "Select your project details for an instant estimate and send via WhatsApp", qc_est_label: "Estimated Cost Range", qc_type_lbl: "Project Type", qc_deliv_lbl: "Deliverable", qc_hours_lbl: "Coverage Hours", qc_addons_lbl: "Pro Add-ons (Optional)", qc_send_wa: "Send Quote via WhatsApp", footer_bio: "Full-scale cinema & photography studio covering events, schools, corporate, real estate, and reels — plus on-site hands-on training.", footer_links_title: "Quick Links", footer_contact_title: "Direct Contact", footer_qr_btn: "QR Business Card", qj_work: "Work", qj_train: "Training", qj_rev: "Reviews", qj_book: "Book", lb_slideshow: "Slideshow", rev_form_title: "Share Your Review or Upload Feedback", rev_form_sub: "All submissions are reviewed before publishing", rev_ph_name: "Your Name (optional if uploading image)", rev_ph_role: "Company / Role (optional)", rev_ph_quote: "Write your experience with us (or attach photo / video / voice below)...", rev_ph_video: "Video Feedback URL — YouTube / Shorts / MP4 (optional)", rev_lbl_audio: "🎙 Voice Note:", rev_lbl_imgs: "Attach feedback image(s)", rev_lbl_folder: "Or upload full image folder", rev_btn_submit: "Submit Feedback for Review", ct_phone_lbl: "Phone Number", ct_call_btn: "Call Now", ct_wa_lbl: "Direct WhatsApp", ct_wa_btn: "Send Message", ct_fb_lbl: "Facebook Page", ct_fb_btn: "Visit Facebook", ct_copy_btn: "Copy", qc_disclaimer: "* Prices are estimates and may vary by location & shoot days", qc_apply_btn: "Fill Booking Form with Details ↓", step1_t: "01 • Concept & Prep", step1_d: "We understand your vision and plan angles & cinema gear.", step2_t: "02 • Shoot Day", step2_d: "Disciplined execution with intentional lighting & 4K rigs.", step3_t: "03 • Edit & Grade", step3_d: "Cinematic editing, color grading, and sound design.", step4_t: "04 • Fast Delivery", step4_d: "High-res delivery with 2 revision rounds guaranteed.", bk_title: "Book With Us", bk_ph_name: "Full Name / Organization", bk_ph_phone: "Phone / WhatsApp Number", bk_ph_loc: "Shoot Location or City", bk_ph_notes: "Additional project details...", bk_submit_btn: "Confirm Booking via WhatsApp", footer_wa_btn: "WhatsApp", footer_fb_btn: "Facebook"
+                gear_badge: "Cinema Gear", gear_title: "Available Gear", tr_badge: "On-Site Training", tr_title: "Training with Ashour", pol_badge: "Clarity & Commitment", pol_title: "Work Policy", about_badge: "About Studio", faq_badge: "Clear Answers", faq_title: "FAQ", contact_badge: "Direct Contact", contact_title: "Contact & Book", footer_rights: "© All Rights Reserved — ASHOUR SCHOOL", btn_download_profile: "Download Company Profile (PDF)", qc_badge: "Interactive Quote Calculator", qc_title: "Estimate Your Project Cost", qc_subtitle: "Select your project details for an instant estimate and send via WhatsApp", qc_est_label: "Estimated Cost Range", qc_type_lbl: "Project Type", qc_deliv_lbl: "Deliverable", qc_hours_lbl: "Coverage Hours", qc_addons_lbl: "Pro Add-ons (Optional)", qc_send_wa: "Send Quote via WhatsApp", footer_bio: "Full-scale cinema & photography studio covering events, schools, corporate, real estate, and reels — plus on-site hands-on training.", footer_links_title: "Quick Links", footer_contact_title: "Direct Contact", footer_qr_btn: "QR Business Card", qj_work: "Work", qj_train: "Training", qj_rev: "Reviews", qj_book: "Book", lb_slideshow: "Slideshow", rev_form_title: "Share Your Review or Upload Feedback", rev_form_sub: "All submissions are reviewed before publishing", rev_ph_name: "Your Name (optional if uploading image)", rev_ph_role: "Company / Role (optional)", rev_ph_quote: "Write your experience with us (or attach photo / video / voice below)...", rev_ph_video: "Video Feedback URL — YouTube / Shorts / MP4 (optional)", rev_lbl_audio: "🎙 Voice Note:", rev_lbl_imgs: "Attach feedback image(s)", rev_lbl_folder: "Or upload full image folder", rev_btn_submit: "Submit Feedback for Review", ct_phone_lbl: "Phone Number", ct_call_btn: "Call Now", ct_wa_lbl: "Direct WhatsApp", ct_wa_btn: "Send Message", ct_fb_lbl: "Facebook Page", ct_fb_btn: "Visit Facebook", ct_copy_btn: "Copy", qc_disclaimer: "* Prices are estimates and may vary by location & shoot days", qc_apply_btn: "Fill Booking Form with Details ↓", step1_t: "01 • Concept & Prep", step1_d: "We understand your vision and plan angles & cinema gear.", step2_t: "02 • Shoot Day", step2_d: "Disciplined execution with intentional lighting & 4K rigs.", step3_t: "03 • Edit & Grade", step3_d: "Cinematic editing, color grading, and sound design.", step4_t: "04 • Fast Delivery", step4_d: "High-res delivery with 2 revision rounds guaranteed.", bk_title: "Book With Us", bk_ph_name: "Full Name / Organization", bk_ph_phone: "Phone / WhatsApp Number", bk_ph_loc: "Shoot Location or City", bk_ph_notes: "Additional project details...", bk_submit_btn: "Confirm Booking via WhatsApp", footer_wa_btn: "WhatsApp", footer_fb_btn: "Facebook", map_badge: "Nationwide Production Coverage", map_title: "Egypt Shoot Map", map_subtitle: "Click any glowing pin to explore our shoots and highlights in that governorate"
             }
         };
 
@@ -2739,7 +3085,9 @@
                 { id: "admin-logo", size: "h-11 sm:h-12" },
                 { id: "vcard-logo", size: "h-12 sm:h-14" },
                 { id: "contract-logo", size: "h-10 sm:h-12" },
-                { id: "quote-pdf-logo", size: "h-10 sm:h-12" }
+                { id: "quote-pdf-logo", size: "h-10 sm:h-12" },
+                { id: "pitch-view-logo", size: "h-10 sm:h-12" },
+                { id: "callsheet-view-logo", size: "h-10 sm:h-12" }
             ].forEach((t, idx) => {
                 const el = document.getElementById(t.id);
                 if (!el) return;
@@ -3580,7 +3928,9 @@
             renderPortfolio();
             renderReviews();
             renderPartners();
+            renderEgyptShootMap();
             renderGear();
+            renderUpcomingWorkshopCard();
             renderTrainingShowcase();
             renderPolicyAboutFaq();
             if (window.lucide) lucide.createIcons();
@@ -3688,6 +4038,7 @@
             setV("adm-quote-drone", qc.drone);
             setV("adm-quote-express", qc.express);
             setV("adm-quote-addon", qc.addon);
+            populateWorkshopAdminInputs();
         }
 
         function populateAdminLists() {
@@ -4197,6 +4548,12 @@
                 const fromForm = allBks.length - fromCalc;
                 bkSrcEl.innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">🧮 من حاسبة التكلفة: ${fromCalc}</span><span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">📝 من فورم الحجز: ${fromForm}</span>`;
             }
+            renderAdminEgyptMapManager();
+            renderAdminWorkshopRegs();
+            renderAdminPitchesList();
+            renderAdminPitchPicker();
+            renderAdminCallSheetsList();
+            initCallSheetEditorRowsIfEmpty();
             updateCmsCacheHealth();
         }
 
@@ -4286,6 +4643,14 @@
                 const ctId = params.get("contract");
                 if (ctId) {
                     setTimeout(() => window.openDigitalContractById(ctId), 300);
+                }
+                const pitchId = params.get("pitch");
+                if (pitchId) {
+                    setTimeout(() => window.openCustomPitchById(pitchId), 260);
+                }
+                const csId = params.get("callsheet");
+                if (csId) {
+                    setTimeout(() => window.openCallSheetById(csId), 260);
                 }
                 let hasDeepLink = false;
                 if (t === "photo" || t === "video") { state.pfType = t; hasDeepLink = true; }
@@ -4788,7 +5153,8 @@
             const techLens = (document.getElementById("adm-pf-tech-lens")?.value || "").trim();
             const techLighting = (document.getElementById("adm-pf-tech-light")?.value || "").trim();
             const techNote = (document.getElementById("adm-pf-tech-note")?.value || "").trim();
-            const baseFields = { type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr, techCamera, techLens, techLighting, techNote, ...coverFields };
+            const governorate = (document.getElementById("adm-pf-gov")?.value || "").trim();
+            const baseFields = { type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr, governorate, techCamera, techLens, techLighting, techNote, ...coverFields };
             const toAdd = [];
             if (type === "photo") {
                 const files = collectImageFilesFromInputs(["adm-pf-files", "adm-pf-folder-files"]);
@@ -4884,6 +5250,7 @@
             document.getElementById("edit-pf-subfolder-desc").value = it.subfolderDescAr || "";
             document.getElementById("edit-pf-title-ar").value = it.titleAr || "";
             document.getElementById("edit-pf-title-en").value = it.titleEn || "";
+            const govEl = document.getElementById("edit-pf-gov"); if (govEl) govEl.value = it.governorate || "";
             document.getElementById("edit-pf-tech-cam").value = it.techCamera || "";
             document.getElementById("edit-pf-tech-lens").value = it.techLens || "";
             document.getElementById("edit-pf-tech-light").value = it.techLighting || "";
@@ -4925,6 +5292,7 @@
                 ...existing,
                 type, subcat, folderAr, folderEn, subfolderAr, subfolderEn, subfolderDescAr,
                 titleAr, titleEn, url, coverImage, thumb: type === "video" ? coverImage : "",
+                governorate: (document.getElementById("edit-pf-gov")?.value || "").trim(),
                 techCamera: (document.getElementById("edit-pf-tech-cam")?.value || "").trim(),
                 techLens: (document.getElementById("edit-pf-tech-lens")?.value || "").trim(),
                 techLighting: (document.getElementById("edit-pf-tech-light")?.value || "").trim(),
@@ -6027,6 +6395,16 @@
                 window.closeDigitalContractModal();
                 return;
             }
+            const csModal = document.getElementById("callsheet-view-modal");
+            if (e.key === "Escape" && csModal && !csModal.classList.contains("hidden")) {
+                window.closeCallSheetView();
+                return;
+            }
+            const qtModal = document.getElementById("official-quote-modal");
+            if (e.key === "Escape" && qtModal && !qtModal.classList.contains("hidden")) {
+                window.closeOfficialQuoteModal();
+                return;
+            }
             if (e.altKey && (e.key === "p" || e.key === "P" || e.code === "KeyP")) {
                 e.preventDefault();
                 window.togglePitchMode();
@@ -6895,6 +7273,839 @@ ${url.toString()}`;
             a.href = canvas.toDataURL("image/png");
             a.click();
             showToast("تم حفظ صورة عرض السعر بنجاح ✓");
+        };
+
+
+        // =========================================================
+        // 1. INTERACTIVE EGYPT SHOOT MAP ENGINE
+        // =========================================================
+        const EGYPT_MAP_NODES = [
+            { id: "alex", ar: "الإسكندرية", en: "Alexandria", x: 174, y: 74 },
+            { id: "northcoast", ar: "الساحل الشمالي", en: "North Coast", x: 122, y: 80 },
+            { id: "delta", ar: "الدلتا والمنصورة", en: "Delta", x: 222, y: 82 },
+            { id: "ismailia", ar: "الإسماعيلية ومدن القناة", en: "Ismailia & Canal", x: 266, y: 102 },
+            { id: "cairo", ar: "القاهرة", en: "Cairo", x: 226, y: 112 },
+            { id: "newcairo", ar: "القاهرة الجديدة والعاصمة", en: "New Cairo & Capital", x: 248, y: 118 },
+            { id: "giza", ar: "الجيزة", en: "Giza", x: 206, y: 124 },
+            { id: "fayoum", ar: "الفيوم", en: "Fayoum", x: 196, y: 146 },
+            { id: "redsea", ar: "البحر الأحمر وشرم الشيخ", en: "Red Sea & Sharm", x: 318, y: 208 },
+            { id: "aswan", ar: "أسوان والصعيد", en: "Aswan & Upper Egypt", x: 268, y: 332 }
+        ];
+        let activeEgyptGov = "giza";
+
+        function getEgyptPinsConfig() {
+            return { ...(DEFAULT_DATA.egyptMapPins || {}), ...(state.data.egyptMapPins || {}) };
+        }
+
+        function getWorksForGovernorate(govId) {
+            return getSortedPortfolio().filter((it) => (it.governorate || "") === govId);
+        }
+
+        function renderEgyptShootMap() {
+            const svgPins = document.getElementById("egypt-svg-pins");
+            const pillsEl = document.getElementById("egypt-map-pills");
+            const cardEl = document.getElementById("egypt-map-detail-card");
+            if (!svgPins || !cardEl) return;
+            const isAr = state.lang === "ar";
+            const pinsCfg = getEgyptPinsConfig();
+
+            const activeNodes = EGYPT_MAP_NODES.filter((n) => {
+                const cfg = pinsCfg[n.id];
+                const cnt = getWorksForGovernorate(n.id).length;
+                return (cfg && cfg.active) || cnt > 0;
+            });
+
+            if (activeNodes.length && !activeNodes.some((n) => n.id === activeEgyptGov)) {
+                activeEgyptGov = activeNodes[0].id;
+            }
+
+            if (pillsEl) {
+                pillsEl.innerHTML = activeNodes.map((n) => `
+                    <button type="button" onclick="selectEgyptGovernorate('${n.id}')" class="px-3 py-1 rounded-xl text-[11px] font-extrabold transition-all ${n.id === activeEgyptGov ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow' : 'glass-panel text-slate-300 hover:border-cyan-400'}">${escHtml(isAr ? n.ar : n.en)}</button>
+                `).join("");
+            }
+
+            svgPins.innerHTML = EGYPT_MAP_NODES.map((n) => {
+                const cfg = pinsCfg[n.id];
+                const worksCount = getWorksForGovernorate(n.id).length;
+                const isActive = Boolean((cfg && cfg.active) || worksCount > 0);
+                const isSel = n.id === activeEgyptGov;
+                if (!isActive) {
+                    return `<circle cx="${n.x}" cy="${n.y}" r="3" fill="rgba(148,163,184,0.3)" />`;
+                }
+                const fill = isSel ? "#22d3ee" : "#a855f7";
+                return `<g class="egypt-pin-group" onclick="selectEgyptGovernorate('${n.id}')">
+                    <circle cx="${n.x}" cy="${n.y}" r="6" fill="none" stroke="${fill}" stroke-width="2" class="egypt-pin-pulse" />
+                    <circle cx="${n.x}" cy="${n.y}" r="${isSel ? 7.5 : 5.5}" fill="${fill}" stroke="#ffffff" stroke-width="1.8" filter="url(#pinGlow)" />
+                    <text x="${n.x}" y="${n.y - 11}" text-anchor="middle" fill="${isSel ? '#67e8f9' : '#e2e8f0'}" font-size="${isSel ? 11 : 9.5}" font-weight="800" font-family="Cairo, sans-serif">${escHtml(isAr ? n.ar.split(' ')[0] : n.en.split(' ')[0])}</text>
+                </g>`;
+            }).join("");
+
+            const selNode = EGYPT_MAP_NODES.find((n) => n.id === activeEgyptGov) || activeNodes[0] || EGYPT_MAP_NODES[0];
+            const selCfg = pinsCfg[selNode.id] || {};
+            const works = getWorksForGovernorate(selNode.id);
+            const note = isAr ? (selCfg.noteAr || "تغطيات وتصوير احترافي ميداني في هذه المحافظة.") : (selCfg.noteEn || selCfg.noteAr || "On-location photography & cinema coverage.");
+
+            cardEl.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-3.5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ashour-500/20 text-ashour-200 text-[11px] font-black mb-1.5">📍 ${isAr ? "منطقة تغطية معتمدة" : "Active Shoot Region"}</span>
+                            <h4 class="text-lg sm:text-2xl font-black text-white">${escHtml(isAr ? selNode.ar : selNode.en)}</h4>
+                        </div>
+                        <span class="px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-400/35 text-xs font-black text-cyan-300 shrink-0">${works.length ? `${works.length} ${isAr ? "أعمال مربوطة" : "works"}` : (isAr ? "متاح للتغطية" : "Available")}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escHtml(note)}</p>
+                    ${works.length ? `
+                        <div class="space-y-2">
+                            <div class="text-[11px] font-black text-cyan-300">${isAr ? "أعمال مصورة في " + selNode.ar : "Featured Shoots in " + selNode.en}</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                ${works.slice(0, 6).map((it) => `
+                                    <button type="button" onclick="openMediaFromPortfolio('${escHtml(it.id)}')" class="group relative aspect-video rounded-xl overflow-hidden border border-white/15 hover:border-cyan-400 transition-all text-right">
+                                        <img src="${escHtml(getItemCover(it))}" alt="${escHtml(buildAutoAltText(it))}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-1.5 text-[10px] font-bold text-white truncate">${escHtml(isAr ? (it.titleAr || it.folderAr) : (it.titleEn || it.folderEn))}</div>
+                                    </button>
+                                `).join("")}
+                            </div>
+                        </div>
+                    ` : `
+                        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 flex items-center justify-between gap-3">
+                            <span>${isAr ? "فريقنا جاهز لتنفيذ مشروعك القادم في " + selNode.ar + " بكامل المعدات." : "Our crew is ready to shoot your next project in " + selNode.en + "."}</span>
+                            <a href="#portfolio" class="px-3 py-1.5 rounded-xl bg-ashour-600 text-white font-black text-[11px] shrink-0">${isAr ? "شاهد المعرض" : "Portfolio"}</a>
+                        </div>
+                    `}
+                </div>
+                <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] text-slate-400">${isAr ? `نغطي ${activeNodes.length} مناطق ومحافظات في مصر` : `Covering ${activeNodes.length} regions across Egypt`}</span>
+                    <button type="button" onclick="requestShootInGovernorate('${escHtml(selNode.ar)}')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white hover:opacity-95">${isAr ? "احجز تصوير في " + selNode.ar.split(' ')[0] : "Book in " + selNode.en}</button>
+                </div>
+            `;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        window.selectEgyptGovernorate = (govId) => {
+            activeEgyptGov = govId;
+            renderEgyptShootMap();
+        };
+
+        window.requestShootInGovernorate = (govName) => {
+            const locEl = document.getElementById("bk-location");
+            if (locEl) locEl.value = govName;
+            document.getElementById("booking")?.scrollIntoView({ behavior: "smooth" });
+            showToast(state.lang === "ar" ? `تم تحديد الموقع (${govName}) في فورم الحجز ✓` : `Location set to ${govName} ✓`);
+        };
+
+        function renderAdminEgyptMapManager() {
+            const el = document.getElementById("adm-egypt-map-manager");
+            if (!el) return;
+            const pins = getEgyptPinsConfig();
+            el.innerHTML = EGYPT_MAP_NODES.map((n) => {
+                const cfg = pins[n.id] || { active: false, noteAr: "" };
+                const cnt = getWorksForGovernorate(n.id).length;
+                return `
+                    <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label class="inline-flex items-center gap-2 text-xs font-black text-white cursor-pointer">
+                                <input id="adm-map-act-${n.id}" type="checkbox" ${cfg.active ? "checked" : ""} class="w-4 h-4 accent-cyan-400" />
+                                <span>📍 ${escHtml(n.ar)}</span>
+                            </label>
+                            <span class="text-[10px] font-bold text-cyan-300">${cnt} أعمال مربوطة</span>
+                        </div>
+                        <input id="adm-map-note-${n.id}" type="text" value="${escHtml(cfg.noteAr || "")}" class="w-full px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-[11px]" placeholder="نبذة عن تغطياتك في ${escHtml(n.ar)}..." />
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.saveEgyptMapPinsFromAdmin = async () => {
+            const curr = getEgyptPinsConfig();
+            const next = {};
+            EGYPT_MAP_NODES.forEach((n) => {
+                const act = Boolean(document.getElementById(`adm-map-act-${n.id}`)?.checked);
+                const noteAr = (document.getElementById(`adm-map-note-${n.id}`)?.value || "").trim();
+                next[n.id] = { ...(curr[n.id] || {}), active: act, noteAr, noteEn: (curr[n.id]?.noteEn || noteAr) };
+            });
+            state.data.egyptMapPins = next;
+            await persistSiteConfig();
+            renderEgyptShootMap();
+        };
+
+        // =========================================================
+        // 2. CUSTOM CLIENT PITCH LINK ENGINE (?pitch=ID)
+        // =========================================================
+        let selectedPitchItemIds = [];
+        let activePitchDoc = null;
+
+        function buildPitchUrl(id) {
+            return `${window.location.origin}${window.location.pathname}?pitch=${encodeURIComponent(id)}`;
+        }
+
+        window.renderAdminPitchPicker = () => {
+            const grid = document.getElementById("adm-pitch-picker-grid");
+            const cntEl = document.getElementById("adm-pitch-sel-count");
+            if (cntEl) cntEl.textContent = String(selectedPitchItemIds.length);
+            if (!grid) return;
+            const q = (document.getElementById("adm-pitch-pf-search")?.value || "").trim().toLowerCase();
+            let items = getSortedPortfolio();
+            if (q) {
+                items = items.filter((it) =>
+                    (it.titleAr || "").toLowerCase().includes(q) ||
+                    (it.folderAr || "").toLowerCase().includes(q) ||
+                    (it.subcat || "").toLowerCase().includes(q)
+                );
+            }
+            grid.innerHTML = items.map((it) => {
+                const isChecked = selectedPitchItemIds.includes(it.id);
+                return `
+                    <div onclick="togglePitchItemPick('${escHtml(it.id)}')" class="cursor-pointer rounded-xl overflow-hidden border-2 transition-all p-1.5 ${isChecked ? 'border-cyan-400 bg-cyan-500/15' : 'border-white/10 bg-white/5 hover:border-white/30'}">
+                        <div class="relative aspect-video rounded-lg overflow-hidden bg-black">
+                            <img src="${escHtml(getItemCover(it))}" loading="lazy" class="w-full h-full object-cover" />
+                            <span class="absolute top-1 right-1 w-5 h-5 rounded-md flex items-center justify-center text-[11px] font-black ${isChecked ? 'bg-cyan-400 text-black' : 'bg-black/70 text-white/60'}">${isChecked ? '✓' : '+'}</span>
+                            <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-cyan-300 font-bold">${it.type === "video" ? "فيديو" : "صورة"}</span>
+                        </div>
+                        <div class="text-[10px] font-black text-white truncate mt-1.5">${escHtml(it.titleAr || it.folderAr)}</div>
+                        <div class="text-[9px] text-slate-400 truncate">${escHtml(it.folderAr || "")}</div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        window.togglePitchItemPick = (id) => {
+            if (selectedPitchItemIds.includes(id)) selectedPitchItemIds = selectedPitchItemIds.filter((x) => x !== id);
+            else selectedPitchItemIds.push(id);
+            window.renderAdminPitchPicker();
+        };
+
+        window.clearPitchSelection = () => {
+            selectedPitchItemIds = [];
+            window.renderAdminPitchPicker();
+        };
+
+        window.resetPitchForm = () => {
+            ["adm-pitch-edit-id", "adm-pitch-client", "adm-pitch-phone", "adm-pitch-subtitle"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            selectedPitchItemIds = [];
+            document.getElementById("adm-pitch-cancel-edit")?.classList.add("hidden");
+            window.renderAdminPitchPicker();
+        };
+
+        window.saveCustomPitchFromAdmin = async () => {
+            const clientName = (document.getElementById("adm-pitch-client")?.value || "").trim();
+            if (!clientName) return showToast("أدخل اسم العميل / الجهة أولاً");
+            if (!selectedPitchItemIds.length) return showToast("اختر عملاً واحداً على الأقل من المعرض");
+            const editId = (document.getElementById("adm-pitch-edit-id")?.value || "").trim();
+            const phone = (document.getElementById("adm-pitch-phone")?.value || "").trim();
+            const subtitle = (document.getElementById("adm-pitch-subtitle")?.value || "").trim() || `جهّزنا لكم مختارات من أعمال ASHOUR SCHOOL تناسب مشروعكم`;
+
+            const list = [...(state.data.customPitches || [])];
+            const id = editId || ("PITCH-" + Math.floor(1000 + Math.random() * 9000));
+            const obj = { id, clientName, phone, subtitle, itemIds: [...selectedPitchItemIds], createdAt: Date.now() };
+            const idx = list.findIndex((p) => p.id === id);
+            if (idx >= 0) list[idx] = { ...list[idx], ...obj };
+            else list.unshift(obj);
+            state.data.customPitches = list;
+            await persistSiteConfig(true);
+            window.resetPitchForm();
+            renderAdminPitchesList();
+            copyTextSafe(buildPitchUrl(id), `تم حفظ العرض (${id}) ونسخ الرابط الخاص للعميل ✓`);
+        };
+
+        function renderAdminPitchesList() {
+            const listEl = document.getElementById("adm-pitches-list");
+            const cntEl = document.getElementById("adm-pitches-count");
+            const pitches = state.data.customPitches || [];
+            if (cntEl) cntEl.textContent = String(pitches.length);
+            if (!listEl) return;
+            listEl.innerHTML = pitches.length === 0
+                ? `<p class="text-xs text-slate-400 col-span-full py-4 text-center">لم تنشئ أي عروض مخصصة بعد — اختر أعمالاً من الأعلى وأنشئ أول رابط VIP.</p>`
+                : pitches.map((p) => `
+                    <div class="glass-panel rounded-2xl p-4 border border-cyan-400/25 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-sm font-black text-white truncate">🎯 ${escHtml(p.clientName)}</div>
+                                <div class="text-[11px] text-cyan-300 font-mono">${escHtml(p.id)} • ${(p.itemIds || []).length} أعمال مختارة</div>
+                                <p class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">${escHtml(p.subtitle || "")}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                            <button type="button" onclick="copyTextSafe('${escHtml(buildPitchUrl(p.id))}', 'تم نسخ رابط العرض المخصص ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
+                            <button type="button" onclick="sendCustomPitchWhatsApp('${escHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">💬 واتساب</button>
+                            <button type="button" onclick="openCustomPitchById('${escHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200">👁️ معاينة</button>
+                            <button type="button" onclick="editCustomPitchFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/10 text-slate-200">✏️ تعديل</button>
+                            <button type="button" onclick="deleteCustomPitchFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
+                    </div>
+                `).join("");
+        }
+
+        window.editCustomPitchFromAdmin = (id) => {
+            const p = (state.data.customPitches || []).find((x) => x.id === id);
+            if (!p) return;
+            document.getElementById("adm-pitch-edit-id").value = p.id;
+            document.getElementById("adm-pitch-client").value = p.clientName || "";
+            document.getElementById("adm-pitch-phone").value = p.phone || "";
+            document.getElementById("adm-pitch-subtitle").value = p.subtitle || "";
+            selectedPitchItemIds = [...(p.itemIds || [])];
+            document.getElementById("adm-pitch-cancel-edit")?.classList.remove("hidden");
+            window.renderAdminPitchPicker();
+            document.getElementById("admin-panel-pitches")?.scrollIntoView({ behavior: "smooth" });
+        };
+
+        window.deleteCustomPitchFromAdmin = async (id) => {
+            if (!confirm("هل تريد حذف هذا العرض المخصص؟")) return;
+            state.data.customPitches = (state.data.customPitches || []).filter((x) => x.id !== id);
+            await persistSiteConfig();
+            renderAdminPitchesList();
+        };
+
+        window.sendCustomPitchWhatsApp = (id) => {
+            const p = (state.data.customPitches || []).find((x) => x.id === id);
+            if (!p) return;
+            const raw = (p.phone || "").replace(/[^0-9]/g, "");
+            const wa = raw ? (raw.startsWith("0") ? "2" + raw : raw) : "";
+            const url = buildPitchUrl(p.id);
+            const msg = `أهلاً بفريق ${p.clientName}،\nجهّزنا لكم عرض أعمال مخصص من ASHOUR SCHOOL يناسب مشروعكم — تقدروا تشوفوه مباشرة من الرابط ده:\n${url}`;
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        };
+
+        window.openCustomPitchById = (id) => {
+            const p = (state.data.customPitches || []).find((x) => x.id === id);
+            if (!p) return showToast("عذراً، لم يتم العثور على هذا العرض المخصص");
+            activePitchDoc = p;
+            const allPf = state.data.portfolio || [];
+            const items = (p.itemIds || []).map((pid) => allPf.find((x) => x.id === pid)).filter(Boolean);
+            const isAr = state.lang === "ar";
+
+            document.getElementById("pitch-view-greeting").textContent = `أهلاً بفريق ${p.clientName} 👋`;
+            document.getElementById("pitch-view-subtitle").textContent = p.subtitle || "جهّزنا لكم مختارات تناسب مشروعكم";
+            const waNum = (state.data.whatsapp || "201000000000").replace(/[^0-9]/g, "");
+            const waMsg = `أهلاً ASHOUR SCHOOL، شاهدنا العرض المخصص باسم (${p.clientName}) وحابين نتفق على تفاصيل مشروعنا.`;
+            document.getElementById("pitch-view-wa-btn").href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMsg)}`;
+
+            const grid = document.getElementById("pitch-view-grid");
+            grid.innerHTML = items.length === 0
+                ? `<div class="col-span-full text-center py-10 text-slate-400">لم تعد الأعمال المختارة موجودة في المعرض.</div>`
+                : items.map((item, idx) => {
+                    const thumb = getItemCover(item);
+                    const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
+                    return `
+                        <div onclick="openPitchMediaAt(${idx})" class="spotlight-card cursor-pointer glass-panel rounded-2xl overflow-hidden border border-cyan-400/30 group">
+                            <div class="relative aspect-video bg-black/50 overflow-hidden">
+                                <img src="${escHtml(thumb)}" alt="${escHtml(buildAutoAltText(item))}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                ${item.type === "video" ? `<div class="absolute inset-0 bg-black/35 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
+                                <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/75 text-[10px] font-black text-cyan-300">${item.type === "video" ? "🎬 Video" : "📷 Photo"}</span>
+                            </div>
+                            <div class="p-4 space-y-1">
+                                <div class="text-sm font-black text-white truncate">${escHtml(title)}</div>
+                                <div class="text-[11px] text-slate-400 truncate">📁 ${escHtml(item.folderAr || "")}</div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+            state._activePitchItems = items;
+            renderAllLogos();
+            document.getElementById("custom-pitch-view")?.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+            if (window.lucide) lucide.createIcons();
+            trackAnalyticsEvent("custom_pitch_open", { pitch_id: p.id });
+        };
+
+        window.openPitchMediaAt = (idx) => {
+            const items = state._activePitchItems || [];
+            if (!items.length) return;
+            state.lightboxList = items;
+            state.lightboxIdx = Math.min(Math.max(0, idx), items.length - 1);
+            renderMediaModalCurrent();
+        };
+
+        window.closeCustomPitchView = () => {
+            document.getElementById("custom-pitch-view")?.classList.add("hidden");
+            document.body.classList.remove("modal-open");
+        };
+
+        // =========================================================
+        // 3. CALL SHEET & SHOT LIST BUILDER ENGINE (?callsheet=ID)
+        // =========================================================
+        let csScheduleDraft = [];
+        let csShotsDraft = [];
+        let csSelectedGear = [];
+        let activeCallSheetDoc = null;
+
+        function buildCallSheetUrl(id) {
+            return `${window.location.origin}${window.location.pathname}?callsheet=${encodeURIComponent(id)}`;
+        }
+
+        function initCallSheetEditorRowsIfEmpty() {
+            if (!csScheduleDraft.length) {
+                csScheduleDraft = [
+                    { time: "08:30 AM", activity: "وصول الفريق ومعاينة اللوكيشن وتجهيز الإضاءة" },
+                    { time: "09:30 AM", activity: "بداية التصوير الرئيسي (A-Roll & Interviews)" },
+                    { time: "01:00 PM", activity: "لقطات B-Roll والتفاصيل واللقطات السينمائية" }
+                ];
+            }
+            if (!csShotsDraft.length) {
+                csShotsDraft = [
+                    { shot: "لقطة افتتاحية عريضة للمكان (Establishing Shot)", note: "16-35mm / Drone" },
+                    { shot: "لقطات متوسطة وتفاعلية مع الحضور / المنتج", note: "50mm f/1.8 + Gimbal" }
+                ];
+            }
+            renderCsEditorRows();
+        }
+
+        function renderCsEditorRows() {
+            const schBox = document.getElementById("adm-cs-schedule-rows");
+            const shotBox = document.getElementById("adm-cs-shot-rows");
+            const gearBox = document.getElementById("adm-cs-gear-chips");
+            if (schBox) {
+                schBox.innerHTML = csScheduleDraft.map((r, i) => `
+                    <div class="flex items-center gap-2">
+                        <input type="text" value="${escHtml(r.time)}" oninput="updateCsScheduleField(${i}, 'time', this.value)" class="w-28 sm:w-32 px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-mono text-cyan-300" placeholder="09:00 AM" />
+                        <input type="text" value="${escHtml(r.activity)}" oninput="updateCsScheduleField(${i}, 'activity', this.value)" class="flex-1 px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white" placeholder="النشاط / الفقرة" />
+                        <button type="button" onclick="removeCsScheduleRow(${i})" class="px-2 py-1.5 rounded-lg bg-rose-600/25 text-rose-300 text-xs">✕</button>
+                    </div>
+                `).join("");
+            }
+            if (shotBox) {
+                shotBox.innerHTML = csShotsDraft.map((r, i) => `
+                    <div class="flex items-center gap-2">
+                        <input type="text" value="${escHtml(r.shot)}" oninput="updateCsShotField(${i}, 'shot', this.value)" class="flex-1 px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-white" placeholder="وصف اللقطة المطلوبة" />
+                        <input type="text" value="${escHtml(r.note)}" oninput="updateCsShotField(${i}, 'note', this.value)" class="w-32 sm:w-44 px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs text-ashour-200" placeholder="العدسة / الملاحظة" />
+                        <button type="button" onclick="removeCsShotRow(${i})" class="px-2 py-1.5 rounded-lg bg-rose-600/25 text-rose-300 text-xs">✕</button>
+                    </div>
+                `).join("");
+            }
+            if (gearBox) {
+                const studioGear = (state.data.gear || []).map((g) => g.nameAr || g.nameEn).filter(Boolean);
+                const defaults = studioGear.length ? studioGear : ["Canon R6 Mark II", "DJI RS5 Gimbal", "إضاءة LED + Tubes", "ميكروفونات لاسلكية", "درون (Drone)"];
+                gearBox.innerHTML = defaults.map((gName) => {
+                    const active = csSelectedGear.includes(gName);
+                    return `<button type="button" onclick="toggleCsGearChip('${escHtml(gName)}')" class="px-3 py-1 rounded-xl text-[11px] font-extrabold border transition-all ${active ? 'bg-emerald-500/25 border-emerald-400 text-emerald-200' : 'bg-white/5 border-white/15 text-slate-300 hover:border-cyan-400'}">${active ? '✓ ' : '+ '}${escHtml(gName)}</button>`;
+                }).join("");
+            }
+        }
+
+        window.updateCsScheduleField = (i, k, v) => { if (csScheduleDraft[i]) csScheduleDraft[i][k] = v; };
+        window.updateCsShotField = (i, k, v) => { if (csShotsDraft[i]) csShotsDraft[i][k] = v; };
+        window.addCsScheduleRow = () => { csScheduleDraft.push({ time: "", activity: "" }); renderCsEditorRows(); };
+        window.removeCsScheduleRow = (i) => { csScheduleDraft.splice(i, 1); renderCsEditorRows(); };
+        window.addCsShotRow = () => { csShotsDraft.push({ shot: "", note: "" }); renderCsEditorRows(); };
+        window.removeCsShotRow = (i) => { csShotsDraft.splice(i, 1); renderCsEditorRows(); };
+        window.toggleCsGearChip = (name) => {
+            if (csSelectedGear.includes(name)) csSelectedGear = csSelectedGear.filter((x) => x !== name);
+            else csSelectedGear.push(name);
+            renderCsEditorRows();
+        };
+
+        window.resetCallSheetForm = () => {
+            ["adm-cs-edit-id", "adm-cs-project", "adm-cs-client", "adm-cs-phone", "adm-cs-date", "adm-cs-calltime", "adm-cs-wraptime", "adm-cs-location", "adm-cs-maps", "adm-cs-extra-gear", "adm-cs-notes"].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = "";
+            });
+            csScheduleDraft = [];
+            csShotsDraft = [];
+            csSelectedGear = [];
+            document.getElementById("adm-cs-cancel-edit")?.classList.add("hidden");
+            initCallSheetEditorRowsIfEmpty();
+        };
+
+        window.saveCallSheetFromAdmin = async () => {
+            const project = (document.getElementById("adm-cs-project")?.value || "").trim();
+            const client = (document.getElementById("adm-cs-client")?.value || "").trim();
+            if (!project) return showToast("أدخل اسم المشروع / يوم التصوير");
+            const editId = (document.getElementById("adm-cs-edit-id")?.value || "").trim();
+            const id = editId || ("CS-" + Math.floor(1000 + Math.random() * 9000));
+            const extraGear = (document.getElementById("adm-cs-extra-gear")?.value || "").split(/[،,]/).map((s) => s.trim()).filter(Boolean);
+            const obj = {
+                id,
+                createdAt: Date.now(),
+                project,
+                client: client || "فريق ASHOUR SCHOOL",
+                phone: (document.getElementById("adm-cs-phone")?.value || "").trim(),
+                date: (document.getElementById("adm-cs-date")?.value || "").trim() || "غير محدد",
+                callTime: (document.getElementById("adm-cs-calltime")?.value || "").trim() || "09:00 صباحاً",
+                wrapTime: (document.getElementById("adm-cs-wraptime")?.value || "").trim() || "05:00 مساءً",
+                location: (document.getElementById("adm-cs-location")?.value || "").trim() || "يُحدد مع العميل",
+                mapsUrl: (document.getElementById("adm-cs-maps")?.value || "").trim(),
+                schedule: csScheduleDraft.filter((r) => r.time.trim() || r.activity.trim()),
+                shots: csShotsDraft.filter((r) => r.shot.trim()),
+                gear: Array.from(new Set([...csSelectedGear, ...extraGear])),
+                notes: (document.getElementById("adm-cs-notes")?.value || "").trim()
+            };
+            const list = [...(state.data.callSheets || [])];
+            const idx = list.findIndex((x) => x.id === id);
+            if (idx >= 0) list[idx] = obj;
+            else list.unshift(obj);
+            state.data.callSheets = list;
+            await persistSiteConfig(true);
+            window.resetCallSheetForm();
+            renderAdminCallSheetsList();
+            copyTextSafe(buildCallSheetUrl(id), `تم حفظ الكول شيت (${id}) ونسخ الرابط ✓`);
+        };
+
+        function renderAdminCallSheetsList() {
+            const listEl = document.getElementById("adm-cs-list");
+            const cntEl = document.getElementById("adm-cs-count");
+            const list = state.data.callSheets || [];
+            if (cntEl) cntEl.textContent = String(list.length);
+            if (!listEl) return;
+            listEl.innerHTML = list.length === 0
+                ? `<p class="text-xs text-slate-400 col-span-full py-4 text-center">لا توجد كول شيت محفوظة حالياً.</p>`
+                : list.map((cs) => `
+                    <div class="glass-panel rounded-2xl p-4 border border-ashour-400/25 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-sm font-black text-white truncate">🎬 ${escHtml(cs.project)}</div>
+                                <div class="text-[11px] text-cyan-300 font-mono">${escHtml(cs.id)} • ${escHtml(cs.date)} • ${escHtml(cs.callTime)}</div>
+                                <div class="text-[11px] text-slate-400 truncate mt-0.5">📍 ${escHtml(cs.location)} (${(cs.shots || []).length} لقطات • ${(cs.gear || []).length} معدات)</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                            <button type="button" onclick="openCallSheetById('${escHtml(cs.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">👁️ عرض / PDF</button>
+                            <button type="button" onclick="copyTextSafe('${escHtml(buildCallSheetUrl(cs.id))}', 'تم نسخ رابط الكول شيت ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200">🔗 نسخ الرابط</button>
+                            <button type="button" onclick="sendCallSheetWhatsAppById('${escHtml(cs.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200">💬 واتساب</button>
+                            <button type="button" onclick="editCallSheetFromAdmin('${escHtml(cs.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/10 text-slate-200">✏️ تعديل</button>
+                            <button type="button" onclick="deleteCallSheetFromAdmin('${escHtml(cs.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
+                        </div>
+                    </div>
+                `).join("");
+        }
+
+        window.editCallSheetFromAdmin = (id) => {
+            const cs = (state.data.callSheets || []).find((x) => x.id === id);
+            if (!cs) return;
+            document.getElementById("adm-cs-edit-id").value = cs.id;
+            document.getElementById("adm-cs-project").value = cs.project || "";
+            document.getElementById("adm-cs-client").value = cs.client || "";
+            document.getElementById("adm-cs-phone").value = cs.phone || "";
+            document.getElementById("adm-cs-date").value = /^\d{4}-\d{2}-\d{2}$/.test(cs.date || "") ? cs.date : "";
+            document.getElementById("adm-cs-calltime").value = cs.callTime || "";
+            document.getElementById("adm-cs-wraptime").value = cs.wrapTime || "";
+            document.getElementById("adm-cs-location").value = cs.location || "";
+            document.getElementById("adm-cs-maps").value = cs.mapsUrl || "";
+            document.getElementById("adm-cs-notes").value = cs.notes || "";
+            csScheduleDraft = (cs.schedule || []).map((x) => ({ ...x }));
+            csShotsDraft = (cs.shots || []).map((x) => ({ ...x }));
+            csSelectedGear = [...(cs.gear || [])];
+            document.getElementById("adm-cs-cancel-edit")?.classList.remove("hidden");
+            renderCsEditorRows();
+            document.getElementById("admin-panel-callsheets")?.scrollIntoView({ behavior: "smooth" });
+        };
+
+        window.deleteCallSheetFromAdmin = async (id) => {
+            if (!confirm("هل تريد حذف هذا الكول شيت؟")) return;
+            state.data.callSheets = (state.data.callSheets || []).filter((x) => x.id !== id);
+            await persistSiteConfig();
+            renderAdminCallSheetsList();
+        };
+
+        window.openCallSheetById = (id) => {
+            const cs = (state.data.callSheets || []).find((x) => x.id === id);
+            if (!cs) return showToast("عذراً، لم يتم العثور على هذا الكول شيت");
+            activeCallSheetDoc = cs;
+            document.getElementById("cs-view-id").textContent = cs.id;
+            document.getElementById("cs-view-date").textContent = `📅 التاريخ: ${cs.date}`;
+            document.getElementById("cs-view-body").innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10"><span class="text-slate-400 block text-[10px]">المشروع / التصوير</span><strong class="text-white text-sm font-black">${escHtml(cs.project)}</strong></div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10"><span class="text-slate-400 block text-[10px]">العميل / مسؤول التواصل</span><strong class="text-white text-sm font-black">${escHtml(cs.client)} ${cs.phone ? `(${escHtml(cs.phone)})` : ""}</strong></div>
+                    <div class="p-3.5 rounded-2xl bg-cyan-500/15 border border-cyan-400/30"><span class="text-cyan-300 block text-[10px]">توقيت التصوير (Call → Wrap)</span><strong class="text-white font-black">${escHtml(cs.callTime)} ← ${escHtml(cs.wrapTime)}</strong></div>
+                    <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-2">
+                        <div class="min-w-0"><span class="text-slate-400 block text-[10px]">اللوكيشن</span><strong class="text-white font-black truncate block">${escHtml(cs.location)}</strong></div>
+                        ${cs.mapsUrl ? `<a href="${escHtml(cs.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="no-print px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-black shrink-0">📍 خرائط جوجل</a>` : ""}
+                    </div>
+                </div>
+                ${(cs.schedule || []).length ? `
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-black text-cyan-300">🕒 جدول الساعات (Timeline)</h4>
+                        <div class="rounded-2xl overflow-hidden border border-white/10 divide-y divide-white/10">
+                            ${cs.schedule.map((r) => `<div class="flex items-center gap-3 p-3 bg-black/25 text-xs"><span class="font-mono font-black text-cyan-300 w-24 shrink-0" dir="ltr">${escHtml(r.time)}</span><span class="text-white font-bold">${escHtml(r.activity)}</span></div>`).join("")}
+                        </div>
+                    </div>
+                ` : ""}
+                ${(cs.shots || []).length ? `
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-black text-ashour-300">🎥 قائمة اللقطات المطلوبة (Shot List)</h4>
+                        <div class="space-y-2">
+                            ${cs.shots.map((s, idx) => `
+                                <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer text-xs">
+                                    <span class="flex items-center gap-2.5 text-white font-bold"><input type="checkbox" class="w-4 h-4 accent-emerald-400 rounded" /><span>${idx + 1}. ${escHtml(s.shot)}</span></span>
+                                    ${s.note ? `<span class="px-2 py-0.5 rounded-lg bg-ashour-500/20 text-ashour-200 font-mono text-[10px] shrink-0">${escHtml(s.note)}</span>` : ""}
+                                </label>
+                            `).join("")}
+                        </div>
+                    </div>
+                ` : ""}
+                ${(cs.gear || []).length ? `
+                    <div class="space-y-2">
+                        <h4 class="text-xs font-black text-emerald-300">🎒 قائمة المعدات (Gear Checklist)</h4>
+                        <div class="flex flex-wrap gap-2">${cs.gear.map((g) => `<span class="px-3 py-1 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-slate-200">✓ ${escHtml(g)}</span>`).join("")}</div>
+                    </div>
+                ` : ""}
+                ${cs.notes ? `<div class="p-4 rounded-2xl bg-black/30 border border-white/10 text-xs text-slate-200 leading-relaxed whitespace-pre-line"><strong class="text-cyan-300 block mb-1">ملاحظات:</strong>${escHtml(cs.notes)}</div>` : ""}
+            `;
+            renderAllLogos();
+            document.getElementById("callsheet-view-modal")?.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeCallSheetView = () => {
+            document.getElementById("callsheet-view-modal")?.classList.add("hidden");
+            document.body.classList.remove("modal-open");
+            document.body.classList.remove("printing-callsheet");
+        };
+
+        window.printCallSheet = () => {
+            document.body.classList.add("printing-callsheet");
+            window.print();
+            setTimeout(() => document.body.classList.remove("printing-callsheet"), 400);
+        };
+
+        window.copyActiveCallSheetLink = () => {
+            if (!activeCallSheetDoc) return;
+            copyTextSafe(buildCallSheetUrl(activeCallSheetDoc.id), "تم نسخ رابط الكول شيت ✓");
+        };
+
+        window.sendCallSheetWhatsAppById = (id) => {
+            const cs = (state.data.callSheets || []).find((x) => x.id === id);
+            if (!cs) return;
+            const raw = (cs.phone || "").replace(/[^0-9]/g, "");
+            const wa = raw ? (raw.startsWith("0") ? "2" + raw : raw) : "";
+            const url = buildCallSheetUrl(cs.id);
+            const msg = `🎬 كول شيت يوم التصوير — ASHOUR SCHOOL\nالمشروع: ${cs.project}\n📅 التاريخ: ${cs.date}\n🕒 التوقيت: ${cs.callTime} ← ${cs.wrapTime}\n📍 اللوكيشن: ${cs.location}${cs.mapsUrl ? `\n🗺️ الخريطة: ${cs.mapsUrl}` : ""}\n\nالتفاصيل الكاملة وجدول اللقطات:\n${url}`;
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        };
+
+        window.shareActiveCallSheetWhatsApp = () => {
+            if (activeCallSheetDoc) window.sendCallSheetWhatsAppById(activeCallSheetDoc.id);
+        };
+
+        // =========================================================
+        // 4. LIVE WORKSHOP REGISTRATION & SEAT COUNTER ENGINE
+        // =========================================================
+        function getWorkshopConfig() {
+            return { ...(DEFAULT_DATA.upcomingWorkshop || {}), ...(state.data.upcomingWorkshop || {}) };
+        }
+
+        function renderUpcomingWorkshopCard() {
+            const mount = document.getElementById("upcoming-workshop-mount");
+            if (!mount) return;
+            const ws = getWorkshopConfig();
+            if (!ws.enabled) {
+                mount.innerHTML = "";
+                return;
+            }
+            const isAr = state.lang === "ar";
+            const total = Math.max(1, Number(ws.totalSeats) || 15);
+            const booked = Math.min(total, Math.max(0, Number(ws.bookedSeats) || 0));
+            const remaining = Math.max(0, total - booked);
+            const pct = Math.min(100, Math.round((booked / total) * 100));
+            const isFull = remaining === 0;
+            const statusColor = isFull ? "text-rose-300 bg-rose-500/15 border-rose-400/40" : remaining <= 4 ? "text-amber-300 bg-amber-500/15 border-amber-400/40" : "text-emerald-300 bg-emerald-500/15 border-emerald-400/40";
+            const barGrad = isFull ? "from-rose-500 to-rose-400" : remaining <= 4 ? "from-amber-500 to-rose-500" : "from-ashour-500 via-cyan-400 to-emerald-400";
+
+            mount.innerHTML = `
+                <div class="spotlight-card glass-panel rounded-3xl p-5 sm:p-7 border border-emerald-400/35 relative overflow-hidden space-y-5">
+                    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-cyan-400 to-ashour-500"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-6 space-y-3.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-[11px] font-black bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span><span>${isAr ? "الورشة القادمة" : "Upcoming Workshop"}</span></span>
+                                <span class="px-3 py-1 rounded-full text-[11px] font-black border ${statusColor}">
+                                    ${isFull ? (isAr ? "اكتمل العدد — التسجيل بقائمة الانتظار" : "Sold Out — Join Waitlist") : (isAr ? `🔥 متبقي ${remaining} مقاعد فقط من ${total}` : `🔥 Only ${remaining} of ${total} seats left`)}
+                                </span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">${escHtml(isAr ? (ws.titleAr || ws.titleEn) : (ws.titleEn || ws.titleAr))}</h3>
+                            ${ws.briefAr ? `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escHtml(ws.briefAr)}</p>` : ""}
+                            <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-200">
+                                ${ws.dateAr ? `<span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">📅 ${escHtml(ws.dateAr)}</span>` : ""}
+                                ${ws.locationAr ? `<span class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10">📍 ${escHtml(ws.locationAr)}</span>` : ""}
+                                ${ws.priceAr ? `<span class="px-3 py-1.5 rounded-xl bg-ashour-500/15 border border-ashour-400/30 text-ashour-200">💰 ${escHtml(ws.priceAr)}</span>` : ""}
+                            </div>
+                            <!-- Live Seat Progress Bar -->
+                            <div class="space-y-1.5 pt-1">
+                                <div class="flex items-center justify-between text-[11px] font-black">
+                                    <span class="text-slate-300">${isAr ? `نسبة اكتمال المقاعد (${booked}/${total})` : `Seats Filled (${booked}/${total})`}</span>
+                                    <span class="text-cyan-300 font-mono">${pct}%</span>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden border border-white/10">
+                                    <div class="h-full rounded-full bg-gradient-to-r ${barGrad} transition-all duration-500" style="width:${pct}%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Trainee Registration Form -->
+                        <div class="lg:col-span-6 p-4 sm:p-5 rounded-2xl bg-black/30 border border-white/10 space-y-3">
+                            <h4 class="text-sm font-black text-cyan-300">${isFull ? (isAr ? "سجّل في قائمة الانتظار للدفعة الجاية" : "Join Next Batch Waitlist") : (isAr ? "احجز مقعدك في الورشة في 30 ثانية" : "Reserve Your Seat in 30 Seconds")}</h4>
+                            <form onsubmit="submitWorkshopRegistration(event)" class="space-y-3">
+                                <input id="ws-honeypot" type="text" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <input id="ws-reg-name" type="text" required class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="${isAr ? 'الاسم الكامل *' : 'Full Name *'}" />
+                                    <input id="ws-reg-phone" type="text" required dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="${isAr ? 'رقم الواتساب *' : 'WhatsApp Number *'}" />
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <select id="ws-reg-level" class="px-3.5 py-2.5 rounded-xl bg-[#130d24] border border-white/15 text-xs sm:text-sm font-bold">
+                                        <option value="مبتدئ">${isAr ? "المستوى: مبتدئ تماماً" : "Level: Beginner"}</option>
+                                        <option value="متوسط">${isAr ? "المستوى: عندي خلفية بسيطة" : "Level: Intermediate"}</option>
+                                        <option value="متقدم">${isAr ? "المستوى: بصوّر بالفعل وعايز أطور" : "Level: Advanced"}</option>
+                                    </select>
+                                    <input id="ws-reg-note" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="${isAr ? 'معاك كاميرا؟ أو أي سؤال (اختياري)' : 'Have a camera? / Note (optional)'}" />
+                                </div>
+                                <button type="submit" class="w-full py-3 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg hover:opacity-95">
+                                    ${isFull ? (isAr ? "تسجيل في قائمة الانتظار ✓" : "Join Waitlist ✓") : (isAr ? "تأكيد حجز مقعدي في الورشة ✓" : "Confirm My Workshop Seat ✓")}
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.submitWorkshopRegistration = async (e) => {
+            e.preventDefault();
+            if (document.getElementById("ws-honeypot")?.value) return;
+            if (Date.now() - state.lastSubmitTs < 12000) return showToast("يرجى الانتظار بضع ثوانٍ قبل التسجيل مجدداً");
+            const name = (document.getElementById("ws-reg-name")?.value || "").trim();
+            const phone = (document.getElementById("ws-reg-phone")?.value || "").trim();
+            if (phone.replace(/[^0-9]/g, "").length < 10) return showToast("⚠️ يرجى إدخال رقم واتساب صحيح");
+            state.lastSubmitTs = Date.now();
+            const level = document.getElementById("ws-reg-level")?.value || "مبتدئ";
+            const note = (document.getElementById("ws-reg-note")?.value || "").trim();
+            const ws = getWorkshopConfig();
+
+            await saveCollectionDoc("ashour_bookings", "bookings", {
+                id: "wsreg-" + Date.now(),
+                createdAt: Date.now(),
+                status: "new",
+                source: "workshop_registration",
+                name,
+                phone,
+                service: `ورشة: ${ws.titleAr || "التدريب العملي"}`,
+                deliverable: `المستوى: ${level}`,
+                duration: ws.dateAr || "",
+                date: new Date().toISOString().slice(0, 10),
+                location: ws.locationAr || "",
+                notes: note,
+                traineeLevel: level,
+                workshopTitle: ws.titleAr || ""
+            }, true, true);
+
+            const total = Math.max(1, Number(ws.totalSeats) || 15);
+            state.data.upcomingWorkshop = { ...ws, bookedSeats: Math.min(total, (Number(ws.bookedSeats) || 0) + 1) };
+            safeCacheSave(state.data);
+            renderUpcomingWorkshopCard();
+            populateAdminLists();
+
+            const wa = (state.data.whatsapp || "201000000000").replace(/[^0-9]/g, "");
+            const msg = `تسجيل جديد في ورشة ASHOUR SCHOOL 🎓\nالورشة: ${ws.titleAr}\nالاسم: ${name}\nالموبايل: ${phone}\nالمستوى: ${level}${note ? `\nملاحظة: ${note}` : ""}`;
+            trackAnalyticsEvent("workshop_registration_submit", { workshop: ws.titleAr });
+            showThankYouModal("تم تسجيل مقعدك بنجاح! 🎓", "تم حفظ بياناتك في جدول حضور الورشة — جاري فتح واتساب لتأكيد الحجز.");
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+            e.target.reset();
+        };
+
+        function populateWorkshopAdminInputs() {
+            const ws = getWorkshopConfig();
+            const enEl = document.getElementById("adm-ws-enabled");
+            if (enEl) enEl.checked = ws.enabled !== false;
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+            setV("adm-ws-title-ar", ws.titleAr);
+            setV("adm-ws-title-en", ws.titleEn);
+            setV("adm-ws-date", ws.dateAr);
+            setV("adm-ws-location", ws.locationAr);
+            setV("adm-ws-total", ws.totalSeats);
+            setV("adm-ws-booked", ws.bookedSeats);
+            setV("adm-ws-price", ws.priceAr);
+            setV("adm-ws-brief", ws.briefAr);
+        }
+
+        window.saveWorkshopSettingsFromAdmin = async () => {
+            state.data.upcomingWorkshop = {
+                enabled: Boolean(document.getElementById("adm-ws-enabled")?.checked),
+                titleAr: (document.getElementById("adm-ws-title-ar")?.value || "").trim() || "ورشة التصوير والمونتاج العملي",
+                titleEn: (document.getElementById("adm-ws-title-en")?.value || "").trim() || "Hands-on Cinema Workshop",
+                dateAr: (document.getElementById("adm-ws-date")?.value || "").trim(),
+                locationAr: (document.getElementById("adm-ws-location")?.value || "").trim(),
+                totalSeats: Math.max(1, Number(document.getElementById("adm-ws-total")?.value) || 15),
+                bookedSeats: Math.max(0, Number(document.getElementById("adm-ws-booked")?.value) || 0),
+                priceAr: (document.getElementById("adm-ws-price")?.value || "").trim(),
+                briefAr: (document.getElementById("adm-ws-brief")?.value || "").trim()
+            };
+            await persistSiteConfig();
+            renderUpcomingWorkshopCard();
+        };
+
+        function getWorkshopRegistrations() {
+            return [...(state.data.bookings || [])]
+                .filter((b) => b.source === "workshop_registration")
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        }
+
+        function renderAdminWorkshopRegs() {
+            const tbody = document.getElementById("adm-ws-regs-tbody");
+            const cntEl = document.getElementById("adm-ws-regs-count");
+            const regs = getWorkshopRegistrations();
+            if (cntEl) cntEl.textContent = String(regs.length);
+            if (!tbody) return;
+            if (!regs.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-5 text-center text-slate-400">لا يوجد متدربون مسجلون في الورشة الحالية بعد.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = regs.map((r) => {
+                const st = r.status || "new";
+                const cleanP = (r.phone || "").replace(/[^0-9]/g, "");
+                const waNum = cleanP.startsWith("0") ? "2" + cleanP : cleanP;
+                return `
+                    <tr>
+                        <td class="py-2.5 px-3">
+                            <div class="font-black text-white">${escHtml(r.name || "-")}</div>
+                            ${r.notes ? `<div class="text-[10px] text-slate-400">${escHtml(r.notes)}</div>` : ""}
+                        </td>
+                        <td class="py-2.5 px-3 font-mono text-cyan-300" dir="ltr">${escHtml(r.phone || "-")}</td>
+                        <td class="py-2.5 px-3 text-slate-200">${escHtml(r.traineeLevel || r.deliverable || "-")}</td>
+                        <td class="py-2.5 px-3">
+                            <select onchange="updateBookingStatus('${escHtml(r.id)}', this.value)" class="px-2 py-1 rounded-lg bg-[#130d24] border border-white/15 text-[11px] font-bold">
+                                <option value="new" ${st === "new" ? "selected" : ""}>🆕 مسجّل</option>
+                                <option value="confirmed" ${st === "confirmed" ? "selected" : ""}>✅ مؤكد حضور</option>
+                                <option value="cancelled" ${st === "cancelled" ? "selected" : ""}>❌ معتذر</option>
+                            </select>
+                        </td>
+                        <td class="py-2.5 px-3">
+                            <div class="flex items-center gap-1.5">
+                                ${waNum ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded-lg bg-emerald-600/30 text-emerald-200 text-[11px] font-bold">واتساب</a>` : ""}
+                                <button type="button" onclick="deleteBookingFromAdmin('${escHtml(r.id)}')" class="px-2 py-1 rounded-lg bg-rose-600/25 text-rose-300 text-[11px] font-bold">حذف</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        window.syncWorkshopBookedCountFromList = async () => {
+            const activeRegs = getWorkshopRegistrations().filter((r) => (r.status || "new") !== "cancelled").length;
+            const inp = document.getElementById("adm-ws-booked");
+            if (inp) inp.value = String(activeRegs);
+            await window.saveWorkshopSettingsFromAdmin();
+            showToast(`تمت مزامنة عدّاد المقاعد (${activeRegs} متدرب مسجّل) ✓`);
+        };
+
+        window.exportWorkshopAttendanceCsv = () => {
+            const regs = getWorkshopRegistrations();
+            if (!regs.length) return showToast("لا يوجد مسجلون للتصدير حالياً");
+            const rows = regs.map((r, i) => [
+                i + 1,
+                r.name || "",
+                r.phone || "",
+                r.traineeLevel || r.deliverable || "",
+                r.workshopTitle || r.service || "",
+                r.status === "confirmed" ? "مؤكد" : r.status === "cancelled" ? "ملغي" : "مسجل",
+                r.notes || "",
+                r.createdAt ? new Date(r.createdAt).toLocaleDateString("ar-EG") : ""
+            ]);
+            downloadCsvFile(`ASHOUR-Workshop-Attendance-${new Date().toISOString().slice(0, 10)}.csv`,
+                ["#", "اسم المتدرب", "رقم الواتساب", "المستوى", "الورشة", "الحالة", "ملاحظات", "تاريخ التسجيل"], rows);
         };
 
         function bootApp() {
