@@ -1169,6 +1169,18 @@
     </script>
 </head>
 <body class="selection:bg-ashour-500 selection:text-white">
+    <!-- Instant Deep-Link Loading Overlay -->
+    <div id="deeplink-loading-overlay" class="hidden fixed inset-0 z-[195] bg-[#07050e]/98 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center gap-4">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-ashour-600 to-cyan-500 flex items-center justify-center shadow-2xl animate-pulse">
+            <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+        </div>
+        <div class="space-y-1">
+            <h2 id="deeplink-loading-title" class="text-lg sm:text-xl font-black text-white">جاري فتح الرابط المطلوب...</h2>
+            <p class="text-xs text-cyan-300 font-bold">ASHOUR SCHOOL • يرجى الانتظار لحظة</p>
+        </div>
+        <button type="button" onclick="hideDeepLinkLoader()" class="mt-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-white/20 text-slate-300">تصفح الموقع الرئيسي</button>
+    </div>
+
     <!-- Cinema Aperture Shutter Reveal Intro -->
     <div id="cinema-aperture-intro" aria-hidden="true">
         <div class="aperture-ring">
@@ -2607,6 +2619,11 @@
         let cloudTrainingDocs = [], legacyConfigTraining = [], hasCloudTrainingLoaded = false;
         let cloudBookingsDocs = [], bookingsUnsubscribe = null;
         let cloudContractsDocs = [], contractsUnsubscribe = null, activeContractDoc = null;
+        let cloudPitchesDocs = [], legacyConfigPitches = [], hasCloudPitchesLoaded = false;
+        let cloudCallSheetsDocs = [], legacyConfigCallSheets = [], hasCloudCallSheetsLoaded = false;
+        let cloudStoryboardsDocs = [], legacyConfigStoryboards = [], hasCloudStoryboardsLoaded = false;
+        let cloudBriefsDocs = [], legacyConfigBriefs = [], hasCloudBriefsLoaded = false;
+        let cloudReferralsDocs = [], legacyConfigReferrals = [], hasCloudReferralsLoaded = false;
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
@@ -3190,6 +3207,11 @@
                     if (Array.isArray(remote.reviews) && remote.reviews.length) legacyConfigReviews = remote.reviews;
                     if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
                     if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
+                    if (Array.isArray(remote.customPitches) && remote.customPitches.length) legacyConfigPitches = remote.customPitches;
+                    if (Array.isArray(remote.callSheets) && remote.callSheets.length) legacyConfigCallSheets = remote.callSheets;
+                    if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
+                    if (Array.isArray(remote.briefRequests) && remote.briefRequests.length) legacyConfigBriefs = remote.briefRequests;
+                    if (Array.isArray(remote.referrals) && remote.referrals.length) legacyConfigReferrals = remote.referrals;
 
                     const merged = {
                         ...DEFAULT_DATA,
@@ -3204,7 +3226,12 @@
                         partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
                         trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces),
                         bookings: cloudBookingsDocs.length ? cloudBookingsDocs : (state.data.bookings || []),
-                        contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || [])
+                        contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || []),
+                        customPitches: mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches),
+                        callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets),
+                        storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards),
+                        briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests),
+                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals)
                     };
                     hasCloudConfigLoaded = true;
                     state.data = merged;
@@ -3255,6 +3282,52 @@
                     renderTrainingShowcase();
                     populateAdminLists();
                 }, (err) => console.warn("Training listener:", err));
+
+                onSnapshot(collection(db, "ashour_pitches"), (snap) => {
+                    hasCloudPitchesLoaded = true;
+                    cloudPitchesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudPitchesLoaded = true; console.warn("Pitches listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_callsheets"), (snap) => {
+                    hasCloudCallSheetsLoaded = true;
+                    cloudCallSheetsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudCallSheetsLoaded = true; console.warn("CallSheets listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_storyboards"), (snap) => {
+                    hasCloudStoryboardsLoaded = true;
+                    cloudStoryboardsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudStoryboardsLoaded = true; console.warn("Storyboards listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_briefs"), (snap) => {
+                    hasCloudBriefsLoaded = true;
+                    cloudBriefsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudBriefsLoaded = true; console.warn("Briefs listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_referrals"), (snap) => {
+                    hasCloudReferralsLoaded = true;
+                    cloudReferralsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.referrals = mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals);
+                    safeCacheSave(state.data);
+                    if (typeof renderReferralWelcomeBanner === "function") renderReferralWelcomeBanner();
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
             } catch (err) {
                 console.error("Firebase init failed:", err);
                 setSyncBadge(false);
@@ -3521,8 +3594,8 @@
                 </div>`;
 
             if (state.pfOpenFolder) {
-                const targetF = String(state.pfOpenFolder || "").trim().toLowerCase();
-                const activeFolder = folders.find((f) => f.key.trim().toLowerCase() === targetF || (f.folderAr || "").trim().toLowerCase() === targetF || (f.folderEn || "").trim().toLowerCase() === targetF);
+                const targetF = normalizeArabicText(state.pfOpenFolder);
+                const activeFolder = folders.find((f) => normalizeArabicText(f.key) === targetF || normalizeArabicText(f.folderAr) === targetF || normalizeArabicText(f.folderEn) === targetF);
                 if (!activeFolder) {
                     if (hasCloudPortfolioLoaded) {
                         state.pfOpenFolder = null;
@@ -4687,6 +4760,80 @@
 
         const appliedDeepLinks = { card: false, item: false, contract: false, pitch: false, callsheet: false, storyboard: false, episode: false, portfolio: false, ref: false, brief: false };
         let hasCloudConfigLoaded = false;
+        let deepLinkLoaderTimer = null;
+
+        function normalizeArabicText(str) {
+            return String(str || "")
+                .trim()
+                .toLowerCase()
+                .replace(/[أإآ]/g, "ا")
+                .replace(/ة/g, "ه")
+                .replace(/ى/g, "ي")
+                .replace(/\s+/g, " ");
+        }
+
+        function showDeepLinkLoader(label = "جاري فتح الرابط المطلوب...") {
+            const el = document.getElementById("deeplink-loading-overlay");
+            const t = document.getElementById("deeplink-loading-title");
+            if (t) t.textContent = label;
+            if (el) el.classList.remove("hidden");
+            clearTimeout(deepLinkLoaderTimer);
+            deepLinkLoaderTimer = setTimeout(() => hideDeepLinkLoader(), 7000);
+        }
+
+        function hideDeepLinkLoader() {
+            clearTimeout(deepLinkLoaderTimer);
+            document.getElementById("deeplink-loading-overlay")?.classList.add("hidden");
+        }
+        window.hideDeepLinkLoader = hideDeepLinkLoader;
+
+        async function fetchShareableDocById(collectionName, stateKey, id) {
+            if (!id) return null;
+            const localFound = (state.data[stateKey] || []).find((x) => x.id === id || x.code === id);
+            if (localFound) return localFound;
+            if (!isFirebaseReady || !db) return null;
+
+            // Step 1: Try dedicated collection first
+            try {
+                const snap = await getDoc(doc(db, collectionName, id));
+                if (snap.exists()) {
+                    const obj = { id: snap.id, ...snap.data() };
+                    state.data[stateKey] = [obj, ...(state.data[stateKey] || []).filter((x) => x.id !== obj.id)];
+                    return obj;
+                }
+            } catch (e) {
+                console.warn(`Direct fetch ${collectionName}/${id}:`, e?.message || e);
+            }
+
+            // Step 2: Fallback direct fetch from main_config
+            try {
+                const cfgSnap = await getDoc(doc(db, "ashour_school", "main_config"));
+                if (cfgSnap.exists()) {
+                    const remote = cfgSnap.data();
+                    const arr = Array.isArray(remote[stateKey]) ? remote[stateKey] : [];
+                    const found = arr.find((x) => x && (x.id === id || x.code === id));
+                    if (found) {
+                        state.data[stateKey] = mergeCloudAndLegacy([found], state.data[stateKey], arr);
+                        return found;
+                    }
+                }
+            } catch (e) {
+                console.warn("Fallback main_config fetch:", e?.message || e);
+            }
+            return null;
+        }
+
+        function initDeepLinkImmediateLoader() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                if (params.get("pitch")) showDeepLinkLoader("جاري تجهيز العرض المخصص لكم...");
+                else if (params.get("callsheet")) showDeepLinkLoader("جاري فتح الكول شيت وخطة التصوير...");
+                else if (params.get("storyboard")) showDeepLinkLoader("جاري فتح الستوري بورد...");
+                else if (params.get("contract")) showDeepLinkLoader("جاري فتح الاتفاقية الإلكترونية...");
+                else if (params.get("brief")) showDeepLinkLoader("جاري فتح نموذج بيانات وهوية المشروع...");
+                else if (params.get("folder") || params.get("item")) showDeepLinkLoader("جاري فتح العمل المطلوب...");
+            } catch (e) {}
+        }
 
         function applyDeepLinkFromUrl() {
             try {
@@ -4698,45 +4845,44 @@
 
                 if (params.get("card") === "1" && !appliedDeepLinks.card) {
                     appliedDeepLinks.card = true;
-                    setTimeout(() => window.openDigitalCardModal(), 200);
-                }
-                const briefParam = params.get("brief");
-                if (briefParam && !appliedDeepLinks.brief) {
-                    const reqFound = (state.data.briefRequests || []).find((b) => b.id === briefParam);
-                    if (briefParam === "new" || reqFound || hasCloudConfigLoaded) {
-                        appliedDeepLinks.brief = true;
-                        setTimeout(() => window.openCreativeBriefModal(briefParam), 180);
-                    }
+                    setTimeout(() => window.openDigitalCardModal(), 150);
                 }
 
-                const itemId = params.get("item");
-                if (itemId && !appliedDeepLinks.item && (state.data.portfolio || []).some((x) => x.id === itemId)) {
-                    appliedDeepLinks.item = true;
-                    setTimeout(() => window.openMediaFromPortfolio(itemId), 200);
+                const briefParam = params.get("brief");
+                if (briefParam && !appliedDeepLinks.brief && isFirebaseReady) {
+                    appliedDeepLinks.brief = true;
+                    window.openCreativeBriefModal(briefParam);
+                }
+
+                const pitchId = params.get("pitch");
+                if (pitchId && !appliedDeepLinks.pitch && isFirebaseReady) {
+                    appliedDeepLinks.pitch = true;
+                    window.openCustomPitchById(pitchId);
+                }
+
+                const csId = params.get("callsheet");
+                if (csId && !appliedDeepLinks.callsheet && isFirebaseReady) {
+                    appliedDeepLinks.callsheet = true;
+                    window.openCallSheetById(csId);
+                }
+
+                const sbId = params.get("storyboard");
+                if (sbId && !appliedDeepLinks.storyboard && isFirebaseReady) {
+                    appliedDeepLinks.storyboard = true;
+                    window.openStoryboardById(sbId);
                 }
 
                 const ctId = params.get("contract");
                 if (ctId && !appliedDeepLinks.contract && isFirebaseReady) {
                     appliedDeepLinks.contract = true;
-                    setTimeout(() => window.openDigitalContractById(ctId), 200);
+                    window.openDigitalContractById(ctId);
                 }
 
-                const pitchId = params.get("pitch");
-                if (pitchId && !appliedDeepLinks.pitch && (state.data.customPitches || []).some((p) => p.id === pitchId)) {
-                    appliedDeepLinks.pitch = true;
-                    setTimeout(() => window.openCustomPitchById(pitchId), 180);
-                }
-
-                const csId = params.get("callsheet");
-                if (csId && !appliedDeepLinks.callsheet && (state.data.callSheets || []).some((c) => c.id === csId)) {
-                    appliedDeepLinks.callsheet = true;
-                    setTimeout(() => window.openCallSheetById(csId), 180);
-                }
-
-                const sbId = params.get("storyboard");
-                if (sbId && !appliedDeepLinks.storyboard && (state.data.storyboards || []).some((s) => s.id === sbId)) {
-                    appliedDeepLinks.storyboard = true;
-                    setTimeout(() => window.openStoryboardById(sbId), 180);
+                const itemId = params.get("item");
+                if (itemId && !appliedDeepLinks.item && (state.data.portfolio || []).some((x) => x.id === itemId)) {
+                    appliedDeepLinks.item = true;
+                    hideDeepLinkLoader();
+                    setTimeout(() => window.openMediaFromPortfolio(itemId), 150);
                 }
 
                 const epId = params.get("episode");
@@ -4746,65 +4892,70 @@
                     if (state.data.showEpisodesSection === false) {
                         document.getElementById("episodes")?.classList.remove("hidden");
                     }
+                    hideDeepLinkLoader();
                     setTimeout(() => {
                         renderEpisodesHub();
                         document.getElementById("episodes")?.scrollIntoView({ behavior: "smooth" });
-                    }, 220);
+                    }, 180);
                 }
 
                 const refCode = params.get("ref");
                 if (refCode) {
-                    try { localStorage.setItem("ashour_ref_code", refCode.trim().toUpperCase()); } catch (e) {}
+                    const cleanCode = refCode.trim().toUpperCase();
+                    try { localStorage.setItem("ashour_ref_code", cleanCode); } catch (e) {}
                     renderReferralWelcomeBanner();
-                    if (!appliedDeepLinks.ref && hasCloudConfigLoaded) {
+                    if (!appliedDeepLinks.ref && (hasCloudConfigLoaded || hasCloudReferralsLoaded)) {
                         const info = getActiveReferralInfo();
                         if (info) {
                             appliedDeepLinks.ref = true;
                             showToast(`✨ أهلاً بك بترشيح خاص من (${info.name}) — لك أولوية VIP عند الحجز`);
-                            setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 350);
+                            setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 300);
                         }
                     }
                 } else {
                     renderReferralWelcomeBanner();
                 }
 
-                // Portfolio Folder / Subfolder / Type deep-link (wait until folder actually exists in portfolio!)
+                // Portfolio Folder / Subfolder / Type deep-link
                 if (!appliedDeepLinks.portfolio && (t || sc || f || sf)) {
                     const allPf = getSortedPortfolio();
                     if (f) {
-                        const targetF = f.trim().toLowerCase();
+                        const targetF = normalizeArabicText(f);
                         const matchItem = allPf.find((it) => {
-                            const fa = (it.folderAr || "").trim().toLowerCase();
-                            const fe = (it.folderEn || "").trim().toLowerCase();
-                            return fa === targetF || fe === targetF;
+                            const fa = normalizeArabicText(it.folderAr);
+                            const fe = normalizeArabicText(it.folderEn);
+                            return fa === targetF || fe === targetF || (targetF && (fa.includes(targetF) || targetF.includes(fa)));
                         });
                         if (matchItem) {
                             state.pfType = (t === "photo" || t === "video") ? t : (matchItem.type || "photo");
-                            // Verify match exists under chosen type, otherwise switch to item's actual type
-                            const underType = allPf.some((it) => it.type === state.pfType && ((it.folderAr || "").trim().toLowerCase() === targetF || (it.folderEn || "").trim().toLowerCase() === targetF));
+                            const underType = allPf.some((it) => it.type === state.pfType && (normalizeArabicText(it.folderAr) === targetF || normalizeArabicText(it.folderEn) === targetF));
                             if (!underType) state.pfType = matchItem.type || "photo";
-                            state.pfSubcat = sc || "all";
+                            state.pfSubcat = "all";
                             state.pfOpenFolder = (matchItem.folderAr || matchItem.folderEn || f).trim();
                             state.pfOpenSubfolder = sf ? sf.trim() : null;
                             appliedDeepLinks.portfolio = true;
+                            hideDeepLinkLoader();
                             renderPortfolio();
-                            setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }), 220);
+                            setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }), 180);
                         } else if (hasCloudPortfolioLoaded) {
-                            // Cloud loaded and folder still not found -> apply type/subcat only
                             if (t === "photo" || t === "video") state.pfType = t;
                             if (sc) state.pfSubcat = sc;
                             appliedDeepLinks.portfolio = true;
+                            hideDeepLinkLoader();
                             renderPortfolio();
+                            setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }), 180);
                         }
                     } else {
                         if (t === "photo" || t === "video") state.pfType = t;
                         if (sc) state.pfSubcat = sc;
                         appliedDeepLinks.portfolio = true;
+                        hideDeepLinkLoader();
                         renderPortfolio();
-                        setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }), 220);
+                        setTimeout(() => document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" }), 180);
                     }
                 }
             } catch (e) {
+                hideDeepLinkLoader();
                 console.warn("Deep link error:", e);
             }
         }
@@ -6172,6 +6323,7 @@
                     if (snap.exists()) c = { id: snap.id, ...snap.data() };
                 } catch (e) { console.warn("Contract fetch error:", e); }
             }
+            hideDeepLinkLoader();
             if (!c) return showToast("عذراً، لم يتم العثور على هذه الاتفاقية");
 
             activeContractDoc = c;
@@ -7930,8 +8082,10 @@ ${url.toString()}`;
             window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
         };
 
-        window.openCustomPitchById = (id) => {
-            const p = (state.data.customPitches || []).find((x) => x.id === id);
+        window.openCustomPitchById = async (id) => {
+            let p = (state.data.customPitches || []).find((x) => x.id === id);
+            if (!p) p = await fetchShareableDocById("ashour_pitches", "customPitches", id);
+            hideDeepLinkLoader();
             if (!p) return showToast("عذراً، لم يتم العثور على هذا العرض المخصص");
             activePitchDoc = p;
             const allPf = state.data.portfolio || [];
@@ -7946,7 +8100,7 @@ ${url.toString()}`;
 
             const grid = document.getElementById("pitch-view-grid");
             grid.innerHTML = items.length === 0
-                ? `<div class="col-span-full text-center py-10 text-slate-400">لم تعد الأعمال المختارة موجودة في المعرض.</div>`
+                ? `<div class="col-span-full text-center py-10 text-slate-400">${!hasCloudPortfolioLoaded ? "جاري تحميل الأعمال المختارة..." : "لم تعد الأعمال المختارة موجودة في المعرض."}</div>`
                 : items.map((item, idx) => {
                     const thumb = getItemCover(item);
                     const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
@@ -8161,8 +8315,10 @@ ${url.toString()}`;
             renderAdminCallSheetsList();
         };
 
-        window.openCallSheetById = (id) => {
-            const cs = (state.data.callSheets || []).find((x) => x.id === id);
+        window.openCallSheetById = async (id) => {
+            let cs = (state.data.callSheets || []).find((x) => x.id === id);
+            if (!cs) cs = await fetchShareableDocById("ashour_callsheets", "callSheets", id);
+            hideDeepLinkLoader();
             if (!cs) return showToast("عذراً، لم يتم العثور على هذا الكول شيت");
             activeCallSheetDoc = cs;
             document.getElementById("cs-view-id").textContent = cs.id;
@@ -9053,8 +9209,10 @@ ${url.toString()}`;
             renderAdminStoryboardsList();
         };
 
-        window.openStoryboardById = (id) => {
-            const sb = (state.data.storyboards || []).find((x) => x.id === id);
+        window.openStoryboardById = async (id) => {
+            let sb = (state.data.storyboards || []).find((x) => x.id === id);
+            if (!sb) sb = await fetchShareableDocById("ashour_storyboards", "storyboards", id);
+            hideDeepLinkLoader();
             if (!sb) return showToast("لم يتم العثور على هذا الستوري بورد");
             activeStoryboardDoc = sb;
             document.getElementById("sb-view-id").textContent = sb.id;
@@ -10557,10 +10715,14 @@ ${url.toString()}`;
         // =========================================================
         // CREATIVE BRIEF & LOGO COLLECTOR (?brief=ID / ?brief=new)
         // =========================================================
-        window.openCreativeBriefModal = (briefId = "new") => {
+        window.openCreativeBriefModal = async (briefId = "new") => {
             const modal = document.getElementById("creative-brief-modal");
             if (!modal) return;
-            const req = (state.data.briefRequests || []).find((b) => b.id === briefId);
+            let req = (state.data.briefRequests || []).find((b) => b.id === briefId);
+            if (!req && briefId && briefId !== "new") {
+                req = await fetchShareableDocById("ashour_briefs", "briefRequests", briefId);
+            }
+            hideDeepLinkLoader();
             document.getElementById("cb-brief-id").value = req ? req.id : (briefId !== "new" ? briefId : "");
             if (req) {
                 document.getElementById("cb-modal-heading").textContent = `أهلاً ${req.clientName} 👋 — تجميع بيانات المشروع`;
@@ -10648,6 +10810,7 @@ ${url.toString()}`;
 
         function bootApp() {
             initPwaManifestAndPrompt();
+            initDeepLinkImmediateLoader();
             if (window.__ashourBooted) return;
             window.__ashourBooted = true;
             try {
