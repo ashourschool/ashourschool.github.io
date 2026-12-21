@@ -3311,6 +3311,11 @@
         let cloudTrainingDocs = [], legacyConfigTraining = [], hasCloudTrainingLoaded = false;
         let cloudBookingsDocs = [], bookingsUnsubscribe = null;
         let cloudContractsDocs = [], contractsUnsubscribe = null, activeContractDoc = null;
+        let cloudPitchesDocs = [], legacyConfigPitches = [], hasCloudPitchesLoaded = false;
+        let cloudCallSheetsDocs = [], legacyConfigCallSheets = [], hasCloudCallSheetsLoaded = false;
+        let cloudStoryboardsDocs = [], legacyConfigStoryboards = [], hasCloudStoryboardsLoaded = false;
+        let cloudBriefsDocs = [], legacyConfigBriefs = [], hasCloudBriefsLoaded = false;
+        let cloudReferralsDocs = [], legacyConfigReferrals = [], hasCloudReferralsLoaded = false;
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
@@ -3762,6 +3767,15 @@
                 delete toSave.trainingPlaces;
                 delete toSave.bookings;
                 delete toSave.contracts;
+                if (Array.isArray(toSave.storyboards)) {
+                    toSave.storyboards = toSave.storyboards.map((sb) => ({
+                        ...sb,
+                        scenes: (sb.scenes || []).map((sc) => ({
+                            ...sc,
+                            img: (sc.img && String(sc.img).startsWith("data:") && String(sc.img).length > 35000) ? "" : (sc.img || "")
+                        }))
+                    }));
+                }
                 safeCacheSave(state.data);
                 const hasRealAuth = Boolean(auth && auth.currentUser);
                 if (isFirebaseReady && db && hasRealAuth) {
@@ -3910,6 +3924,11 @@
                     if (Array.isArray(remote.reviews) && remote.reviews.length) legacyConfigReviews = remote.reviews;
                     if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
                     if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
+                    if (Array.isArray(remote.customPitches) && remote.customPitches.length) legacyConfigPitches = remote.customPitches;
+                    if (Array.isArray(remote.callSheets) && remote.callSheets.length) legacyConfigCallSheets = remote.callSheets;
+                    if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
+                    if (Array.isArray(remote.briefRequests) && remote.briefRequests.length) legacyConfigBriefs = remote.briefRequests;
+                    if (Array.isArray(remote.referrals) && remote.referrals.length) legacyConfigReferrals = remote.referrals;
 
                     const merged = {
                         ...DEFAULT_DATA,
@@ -3924,7 +3943,12 @@
                         partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
                         trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces),
                         bookings: cloudBookingsDocs.length ? cloudBookingsDocs : (state.data.bookings || []),
-                        contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || [])
+                        contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || []),
+                        customPitches: mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches),
+                        callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets),
+                        storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards),
+                        briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests),
+                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals)
                     };
                     state.data = merged;
                     safeCacheSave(state.data);
@@ -3970,6 +3994,52 @@
                     renderTrainingShowcase();
                     populateAdminLists();
                 }, (err) => console.warn("Training listener:", err));
+
+                onSnapshot(collection(db, "ashour_pitches"), (snap) => {
+                    hasCloudPitchesLoaded = true;
+                    cloudPitchesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudPitchesLoaded = true; console.warn("Pitches listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_callsheets"), (snap) => {
+                    hasCloudCallSheetsLoaded = true;
+                    cloudCallSheetsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudCallSheetsLoaded = true; console.warn("CallSheets listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_storyboards"), (snap) => {
+                    hasCloudStoryboardsLoaded = true;
+                    cloudStoryboardsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudStoryboardsLoaded = true; console.warn("Storyboards listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_briefs"), (snap) => {
+                    hasCloudBriefsLoaded = true;
+                    cloudBriefsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudBriefsLoaded = true; console.warn("Briefs listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_referrals"), (snap) => {
+                    hasCloudReferralsLoaded = true;
+                    cloudReferralsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.referrals = mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals);
+                    safeCacheSave(state.data);
+                    if (typeof renderReferralWelcomeBanner === "function") renderReferralWelcomeBanner();
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
             } catch (err) {
                 console.error("Firebase init failed:", err);
                 setSyncBadge(false);
@@ -8478,14 +8548,9 @@ ${url.toString()}`;
             const phone = (document.getElementById("adm-pitch-phone")?.value || "").trim();
             const subtitle = (document.getElementById("adm-pitch-subtitle")?.value || "").trim() || `جهّزنا لكم مختارات من أعمال ASHOUR SCHOOL تناسب مشروعكم`;
 
-            const list = [...(state.data.customPitches || [])];
             const id = editId || ("PITCH-" + Math.floor(1000 + Math.random() * 9000));
             const obj = { id, clientName, phone, subtitle, itemIds: [...selectedPitchItemIds], createdAt: Date.now() };
-            const idx = list.findIndex((p) => p.id === id);
-            if (idx >= 0) list[idx] = { ...list[idx], ...obj };
-            else list.unshift(obj);
-            state.data.customPitches = list;
-            await persistSiteConfig(true);
+            await saveShareableDoc("ashour_pitches", "customPitches", obj, true);
             window.resetPitchForm();
             renderAdminPitchesList();
             copyTextSafe(buildPitchUrl(id), `تم حفظ العرض (${id}) ونسخ الرابط الخاص للعميل ✓`);
@@ -8536,9 +8601,9 @@ ${url.toString()}`;
 
         window.deleteCustomPitchFromAdmin = async (id) => {
             if (!confirm("هل تريد حذف هذا العرض المخصص؟")) return;
-            state.data.customPitches = (state.data.customPitches || []).filter((x) => x.id !== id);
-            await persistSiteConfig();
+            await deleteShareableDoc("ashour_pitches", "customPitches", id);
             renderAdminPitchesList();
+            showToast("تم حذف العرض المخصص ✓");
         };
 
         window.sendCustomPitchWhatsApp = (id) => {
@@ -8714,12 +8779,7 @@ ${url.toString()}`;
                 gear: Array.from(new Set([...csSelectedGear, ...extraGear])),
                 notes: (document.getElementById("adm-cs-notes")?.value || "").trim()
             };
-            const list = [...(state.data.callSheets || [])];
-            const idx = list.findIndex((x) => x.id === id);
-            if (idx >= 0) list[idx] = obj;
-            else list.unshift(obj);
-            state.data.callSheets = list;
-            await persistSiteConfig(true);
+            await saveShareableDoc("ashour_callsheets", "callSheets", obj, true);
             window.resetCallSheetForm();
             renderAdminCallSheetsList();
             copyTextSafe(buildCallSheetUrl(id), `تم حفظ الكول شيت (${id}) ونسخ الرابط ✓`);
@@ -8777,9 +8837,9 @@ ${url.toString()}`;
 
         window.deleteCallSheetFromAdmin = async (id) => {
             if (!confirm("هل تريد حذف هذا الكول شيت؟")) return;
-            state.data.callSheets = (state.data.callSheets || []).filter((x) => x.id !== id);
-            await persistSiteConfig();
+            await deleteShareableDoc("ashour_callsheets", "callSheets", id);
             renderAdminCallSheetsList();
+            showToast("تم حذف الكول شيت ✓");
         };
 
         window.openCallSheetById = (id) => {
@@ -9616,12 +9676,7 @@ ${url.toString()}`;
                 scenes,
                 totalDuration
             };
-            const list = [...(state.data.storyboards || [])];
-            const idx = list.findIndex((x) => x.id === id);
-            if (idx >= 0) list[idx] = obj;
-            else list.unshift(obj);
-            state.data.storyboards = list;
-            await persistSiteConfig(true);
+            await saveShareableDoc("ashour_storyboards", "storyboards", obj, true);
             window.resetStoryboardForm();
             renderAdminStoryboardsList();
             copyTextSafe(buildStoryboardUrl(id), `تم حفظ الستوري بورد (${id}) ونسخ رابط المعاينة ✓`);
@@ -9669,9 +9724,9 @@ ${url.toString()}`;
 
         window.deleteStoryboardFromAdmin = async (id) => {
             if (!confirm("هل تريد حذف هذا الستوري بورد؟")) return;
-            state.data.storyboards = (state.data.storyboards || []).filter((x) => x.id !== id);
-            await persistSiteConfig();
+            await deleteShareableDoc("ashour_storyboards", "storyboards", id);
             renderAdminStoryboardsList();
+            showToast("تم حذف الستوري بورد ✓");
         };
 
         window.openStoryboardById = (id) => {
@@ -10097,10 +10152,8 @@ ${url.toString()}`;
             const customCode = (document.getElementById("adm-ref-code")?.value || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
             const code = customCode || ("REF-" + Math.floor(1000 + Math.random() * 9000));
             const reward = (document.getElementById("adm-ref-reward")?.value || "").trim() || "خصم خاص أو ريل هدية";
-            const list = [...(state.data.referrals || [])];
-            list.unshift({ id: "ref-" + Date.now(), name, phone, code, reward, createdAt: Date.now() });
-            state.data.referrals = list;
-            await persistSiteConfig(true);
+            const refObj = { id: code, name, phone, code, reward, createdAt: Date.now() };
+            await saveShareableDoc("ashour_referrals", "referrals", refObj, true);
             ["adm-ref-name", "adm-ref-phone", "adm-ref-code", "adm-ref-reward"].forEach((id) => {
                 const el = document.getElementById(id);
                 if (el) el.value = "";
@@ -10151,9 +10204,9 @@ ${url.toString()}`;
 
         window.deleteReferralFromAdmin = async (id) => {
             if (!confirm("هل تريد حذف رابط الترشيح؟")) return;
-            state.data.referrals = (state.data.referrals || []).filter((x) => x.id !== id);
-            await persistSiteConfig();
+            await deleteShareableDoc("ashour_referrals", "referrals", id);
             renderAdminReferralsList();
+            showToast("تم حذف رابط الترشيح ✓");
         };
 
         // 9. FREE CONCEPT DROP BOX
@@ -11169,6 +11222,49 @@ ${url.toString()}`;
         };
 
 
+
+        async function saveShareableDoc(collectionName, stateKey, obj, mirrorToConfig = true) {
+            let savedToCloud = false;
+            const hasRealAuth = Boolean(auth && auth.currentUser);
+            const list = [...(state.data[stateKey] || [])];
+            const idx = list.findIndex((x) => x.id === obj.id);
+            if (idx >= 0) list[idx] = { ...list[idx], ...obj };
+            else list.unshift(obj);
+            state.data[stateKey] = list;
+            safeCacheSave(state.data);
+
+            if (isFirebaseReady && db && hasRealAuth) {
+                try {
+                    await setDoc(doc(db, collectionName, obj.id), obj, { merge: true });
+                    savedToCloud = true;
+                } catch (e) {
+                    console.warn(`Dedicated ${collectionName} write skipped:`, e?.message || e);
+                }
+                if (mirrorToConfig) {
+                    try {
+                        await persistSiteConfig(true);
+                        savedToCloud = true;
+                    } catch (e) {
+                        console.warn("Mirror main_config skipped:", e?.message || e);
+                    }
+                }
+            }
+            if (!savedToCloud) {
+                showToast("⚠️ تم الحفظ محلياً فقط — تأكد من تسجيل الدخول وصلاحيات Firebase");
+            }
+            return savedToCloud;
+        }
+
+        async function deleteShareableDoc(collectionName, stateKey, id) {
+            state.data[stateKey] = (state.data[stateKey] || []).filter((x) => x.id !== id);
+            safeCacheSave(state.data);
+            const hasRealAuth = Boolean(auth && auth.currentUser);
+            if (isFirebaseReady && db && hasRealAuth) {
+                try { await deleteDoc(doc(db, collectionName, id)); } catch (e) {}
+                try { await persistSiteConfig(true); } catch (e) {}
+            }
+        }
+
         // =========================================================
         // V18 ADMIN ENGINE: FOLDER KPI + EPISODES TOGGLE + NUMERIC ORDERING
         // =========================================================
@@ -11589,8 +11685,7 @@ ${url.toString()}`;
             const adminNote = (document.getElementById("adm-brf-note")?.value || "").trim();
             const id = "BRF-" + Math.floor(1000 + Math.random() * 9000);
             const obj = { id, clientName, projectTitle, phone, adminNote, createdAt: Date.now() };
-            state.data.briefRequests = [obj, ...(state.data.briefRequests || [])];
-            await persistSiteConfig(true);
+            await saveShareableDoc("ashour_briefs", "briefRequests", obj, true);
             ["adm-brf-client", "adm-brf-project", "adm-brf-phone", "adm-brf-note"].forEach((elId) => {
                 const el = document.getElementById(elId);
                 if (el) el.value = "";
@@ -11611,8 +11706,7 @@ ${url.toString()}`;
 
         window.deleteBriefRequestFromAdmin = async (id) => {
             if (!confirm("هل تريد حذف رابط البريف هذا؟")) return;
-            state.data.briefRequests = (state.data.briefRequests || []).filter((x) => x.id !== id);
-            await persistSiteConfig(true);
+            await deleteShareableDoc("ashour_briefs", "briefRequests", id);
             renderAdminBriefsTab();
             showToast("تم حذف الرابط ✓");
         };
