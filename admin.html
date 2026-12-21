@@ -1327,8 +1327,9 @@
                 <!-- Compact KPI Strip -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div class="glass-panel rounded-2xl p-3.5 border border-white/10 cursor-pointer hover:border-ashour-400/50" onclick="switchAdminTab('portfolio')">
-                        <div class="text-[11px] text-slate-400 font-bold">إجمالي الأعمال</div>
+                        <div class="text-[11px] text-slate-400 font-bold">إجمالي الأعمال (الفولدرات)</div>
                         <div id="cms-kpi-portfolio" class="text-xl font-black text-white mt-0.5">0</div>
+                        <div id="cms-kpi-portfolio-sub" class="text-[10px] text-cyan-300 font-bold mt-0.5"></div>
                     </div>
                     <div class="glass-panel rounded-2xl p-3.5 border border-white/10 cursor-pointer hover:border-emerald-400/50" onclick="switchAdminTab('bookings')">
                         <div class="text-[11px] text-slate-400 font-bold">طلبات حجز جديدة</div>
@@ -1599,12 +1600,24 @@
 
             <!-- TAB 15: Episodes & Creator Hub Manager -->
             <div id="admin-panel-episodes" class="admin-panel hidden space-y-6">
-                <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-base font-black text-white">مركز الحلقات والمحتوى (Episodes & Creator Hub)</h2>
-                        <p class="text-[11px] text-slate-400">نظّم سلاسل اليوتيوب والريلز التعليمية في مواسم وحلقات مع خلاصة الدروس والملفات المساعدة</p>
+                <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-white/10 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base font-black text-white">مركز الحلقات والمحتوى (Episodes & Creator Hub)</h2>
+                            <p class="text-[11px] text-slate-400">نظّم سلاسل اليوتيوب والريلز التعليمية في مواسم وحلقات مع خلاصة الدروس والملفات المساعدة</p>
+                        </div>
+                        <button type="button" onclick="resetEpisodeForm(); openCmsDrawer('episodes')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-ashour-500 text-white shadow-lg">+ إضافة حلقة جديدة</button>
                     </div>
-                    <button type="button" onclick="resetEpisodeForm(); openCmsDrawer('episodes')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-ashour-500 text-white shadow-lg">+ إضافة حلقة جديدة</button>
+                    <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-black/30 border border-white/10">
+                        <div>
+                            <div class="text-xs sm:text-sm font-black text-white">👁️ ظهور قسم الحلقات في الصفحة الرئيسية</div>
+                            <p class="text-[11px] text-slate-400 mt-0.5">يمكنك إخفاء القسم بالكامل (والرابط الخاص به في الهيدر) مؤقتاً لحين تجهيز الحلقات</p>
+                        </div>
+                        <label id="adm-ep-toggle-pill" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border cursor-pointer transition-all select-none bg-emerald-500/15 border-emerald-400/40">
+                            <input id="adm-ep-section-enabled" type="checkbox" checked onchange="toggleEpisodesSectionNow(this.checked)" class="w-4 h-4 accent-emerald-400 cursor-pointer" />
+                            <span id="adm-ep-toggle-label" class="text-xs font-black text-emerald-300">🟢 القسم ظاهر في الموقع</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div id="cms-drawer-episodes" class="cms-drawer-backdrop" onclick="if(event.target===this) closeCmsDrawer('episodes')">
@@ -2657,7 +2670,7 @@
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <div>
                     <h3 id="reorder-modal-title" class="text-base sm:text-lg font-black text-cyan-300">ترتيب الصور والفيديوهات</h3>
-                    <p class="text-xs text-slate-400">استخدم أزرار ▲ / ▼ لتغيير ترتيب أي صورة أو فيديو</p>
+                    <p class="text-xs text-slate-400">اكتب رقم الترتيب المطلوب واضغط Enter لتغيير ترتيب أي صورة أو فيديو</p>
                 </div>
                 <button type="button" onclick="closeMediaReorderModal()" class="p-1.5 rounded-xl hover:bg-white/10"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -3247,6 +3260,7 @@
             customMapNodes: [],
             storyboards: [],
             referrals: [],
+            showEpisodesSection: true,
             episodes: [
                 {
                     id: "ep-1",
@@ -3393,14 +3407,15 @@
         };
 
         function getPublicSiteBaseUrl() {
-            const p = window.location.pathname.replace(/admin\.html$/i, "");
-            return `${window.location.origin}${p || "/"}`;
+            const p = window.location.pathname.replace(/(?:admin(?:\.html)?|index\.html)$/i, "");
+            const cleanPath = p.endsWith("/") ? p : (p + "/");
+            return `${window.location.origin}${cleanPath}`;
         }
         const STORAGE_KEY = "ashour_school_cms_v3";
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
             pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, coverflowIdx: 0, adminPfShowAll: false, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all", adminBkSearch: "", adminBkStatusFilter: "all", pitchMode: false, directorMonitorOpen: false, shutterSound: false, lbLoupeActive: false, reelPhoneFrame: false, qaFilter: "all", epSeriesFilter: "all", activeEpisodeId: null, adminPfSortMode: "manual", adminCtStatusFilter: "all", selectedPfIds: [], slideshowTimer: null, adminUnsaved: false, adminPfMissingEn: false, lastSubmitTs: 0, activeAdminTab: "general",
-            reviewFilter: "all", selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
+            reviewFilter: "all", reviewsLimit: 4, selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
             _folderKeys: [], _subfolderKeys: [], _trainingPhotos: [], _partnerPhotos: [], _adminFolderMap: []
         };
 
@@ -4755,6 +4770,7 @@
                                         <div class="text-sm font-black text-white truncate">📁 ${escHtml(f.folderAr)}</div>
                                         <div class="text-[11px] text-slate-400">${f.items.length} عناصر ${f.subfoldersList.length ? `• ${f.subfoldersList.length} ساب فولدر` : ""}</div>
                                     </div>
+                                    ${renderOrderNumberInput("folder", String(fIdx), fIdx + 1, groupedAdmin.length)}
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
                                     <button type="button" onclick="adminOpenMainFolder(${fIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 فتح وإدارة</button>
@@ -4782,6 +4798,7 @@
                                         <div class="text-sm font-black text-cyan-200 truncate">📂 ${escHtml(sf.subfolderAr)}</div>
                                         <div class="text-[11px] text-slate-400 truncate">${sf.items.length} عناصر ${sf.descAr ? `• ${escHtml(sf.descAr)}` : ""}</div>
                                     </div>
+                                    ${renderOrderNumberInput("subfolder", String(sfIdx), sfIdx + 1, sfs.length, String(activeFIdx))}
                                 </div>
                                 <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
                                     <button type="button" onclick="adminOpenSubfolder(${activeFIdx}, ${sfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 دخول وتعديل</button>
@@ -4839,10 +4856,7 @@
                                 <div ondblclick="inlineQuickEditPfTitle('${escHtml(item.id)}')" title="اضغط مرتين لتعديل العنوان سريعاً" class="text-xs font-black text-white truncate cursor-text hover:text-cyan-300">${item.pinned ? "📌 " : ""}${escHtml(item.titleAr || item.folderAr)}</div>
                                 <div class="text-[11px] text-cyan-300 truncate">📁 ${escHtml(item.folderAr || "")}${item.subfolderAr ? ` / 📂 ${escHtml(item.subfolderAr)}` : ""}</div>
                             </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', 1)" ${idx === pfSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▼</button>
-                            </div>
+                            ${renderOrderNumberInput("portfolio", escHtml(item.id), idx + 1, pfSorted.length)}
                         </div>
                         <div class="flex items-center gap-1.5 pt-1 border-t border-white/10">
                             <button type="button" onclick="openEditPortfolioItemModal('${escHtml(item.id)}')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/45">✏️ تعديل العنصر</button>
@@ -4926,10 +4940,7 @@
                                 <div class="text-sm font-black text-white truncate mt-1">${escHtml(r.nameAr || r.nameEn || ((r.audioUrl || r.voiceUrl) ? "فيدباك صوتي" : r.videoUrl ? "فيدباك فيديو" : "فيدباك صورة"))}</div>
                                 ${r.quoteAr ? `<p class="text-xs text-slate-300 line-clamp-2">${escHtml(r.quoteAr)}</p>` : ""}
                             </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', 1)" ${idx === filteredApprovedRevs.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+                            ${renderOrderNumberInput("reviews", escHtml(r.id), idx + 1, filteredApprovedRevs.length)}
                         </div>
                         ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
                         ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
@@ -4949,10 +4960,7 @@
                     <div draggable="true" ondragstart="onCmsCardDragStart(event, 'partners', '${escHtml(p.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'partners', '${escHtml(p.id)}')" class="cms-draggable glass-panel rounded-2xl p-3.5 border border-white/10 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-black text-white truncate">${escHtml(p.nameAr || p.nameEn)}</span>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', 1)" ${idx === partnersSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+                            ${renderOrderNumberInput("partners", escHtml(p.id), idx + 1, partnersSorted.length)}
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <button type="button" onclick="editPartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/50">تعديل</button>
@@ -4970,10 +4978,7 @@
                     <div draggable="true" ondragstart="onCmsCardDragStart(event, 'training', '${escHtml(t.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'training', '${escHtml(t.id)}')" class="cms-draggable glass-panel rounded-xl p-3.5 border border-white/10 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
                             <span class="text-xs font-black text-white truncate">${escHtml(t.placeAr || t.placeEn)}</span>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', 1)" ${idx === trSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
+                            ${renderOrderNumberInput("training", escHtml(t.id), idx + 1, trSorted.length)}
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <button type="button" onclick="openMediaReorderModal('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(t.photos || []).length + (t.videos || []).length})</button>
@@ -4992,8 +4997,7 @@
                             <div class="text-[10px] text-ashour-300 truncate">${escHtml(g.catAr || "")} — ${escHtml(g.specAr || "")}</div>
                         </div>
                         <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, 1)" ${i === gArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            ${renderOrderNumberInput("config", String(i), i + 1, gArr.length, "gear")}
                             <button type="button" onclick="deleteConfigArrayItem('gear', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
@@ -5010,8 +5014,7 @@
                             <div class="text-[10px] text-slate-400 truncate">${escHtml(p.descAr || "")}</div>
                         </div>
                         <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, 1)" ${i === pArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            ${renderOrderNumberInput("config", String(i), i + 1, pArr.length, "policy")}
                             <button type="button" onclick="deleteConfigArrayItem('policy', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
@@ -5028,8 +5031,7 @@
                             <div class="text-[10px] text-slate-400 truncate">${escHtml(f.aAr || "")}</div>
                         </div>
                         <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, 1)" ${i === fArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                            ${renderOrderNumberInput("config", String(i), i + 1, fArr.length, "faq")}
                             <button type="button" onclick="deleteConfigArrayItem('faq', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
@@ -5148,7 +5150,9 @@
             }
             updateContractsBadge();
             const setK = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-            setK("cms-kpi-portfolio", (state.data.portfolio || []).length);
+            const pfFolderCounts = getPortfolioFolderCounts();
+            setK("cms-kpi-portfolio", pfFolderCounts.total);
+            setK("cms-kpi-portfolio-sub", `📷 ${pfFolderCounts.photo} صور • 🎬 ${pfFolderCounts.video} فيديو`);
             setK("cms-kpi-bookings", (state.data.bookings || []).filter((b) => (b.status || "new") === "new").length);
             setK("cms-kpi-contracts", (state.data.contracts || []).filter((c) => c.status === "signed").length);
             setK("cms-kpi-pending", (state.data.reviews || []).filter((r) => r.status === "pending").length);
@@ -5235,7 +5239,7 @@
         window.openStandalonePortfolio = () => { document.getElementById("standalone-portfolio-view")?.classList.remove("hidden"); renderPortfolioInto("standalone-portfolio-mount"); };
         window.exitStandalonePortfolio = () => document.getElementById("standalone-portfolio-view")?.classList.add("hidden");
                 function buildPortfolioDirectUrl() {
-            const url = new URL(window.location.href);
+            const url = new URL(getPublicSiteBaseUrl());
             url.searchParams.set("type", state.pfType);
             if (state.pfSubcat && state.pfSubcat !== "all") url.searchParams.set("subcat", state.pfSubcat);
             else url.searchParams.delete("subcat");
@@ -6473,8 +6477,7 @@
                                     <div class="flex items-center justify-between gap-2">
                                         <span class="text-[11px] font-mono text-slate-400">#${i + 1}</span>
                                         <div class="flex items-center gap-1">
-                                            <button type="button" onclick="moveInnerMediaItem('photos', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                            <button type="button" onclick="moveInnerMediaItem('photos', ${i}, 1)" ${i === photos.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                                            ${renderOrderNumberInput("innerMedia", String(i), i + 1, photos.length, "photos")}
                                             <button type="button" onclick="deleteInnerMediaItem('photos', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
                                         </div>
                                     </div>
@@ -6497,8 +6500,7 @@
                                     <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-3">
                                         <span class="text-xs text-cyan-200 truncate" dir="ltr">#${i + 1} — ${escHtml(vUrl)}</span>
                                         <div class="flex items-center gap-1 shrink-0">
-                                            <button type="button" onclick="moveInnerMediaItem('videos', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                            <button type="button" onclick="moveInnerMediaItem('videos', ${i}, 1)" ${i === videos.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
+                                            ${renderOrderNumberInput("innerMedia", String(i), i + 1, videos.length, "videos")}
                                             <button type="button" onclick="deleteInnerMediaItem('videos', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
                                         </div>
                                     </div>
@@ -7581,7 +7583,7 @@ ${url}`;
         window.copyFolderWhatsAppPitch = (fIdx) => {
             const f = (state._adminFolderMap || [])[fIdx];
             if (!f) return;
-            const url = new URL(window.location.href);
+            const url = new URL(getPublicSiteBaseUrl());
             url.searchParams.set("type", f.items[0]?.type || "photo");
             url.searchParams.set("folder", f.key);
             url.hash = "portfolio";
@@ -10974,6 +10976,7 @@ ${url.toString()}`;
         };
 
         window.renderAdminEpisodesList = () => {
+            syncEpisodesToggleUi();
             const listEl = document.getElementById("adm-ep-list");
             const cntEl = document.getElementById("adm-ep-count");
             const selEl = document.getElementById("adm-ep-series-filter");
@@ -10996,7 +10999,7 @@ ${url.toString()}`;
 
             listEl.innerHTML = filtered.length === 0
                 ? `<p class="text-xs text-slate-400 col-span-full py-6 text-center">لا توجد حلقات حالياً — اضغط "+ إضافة حلقة جديدة" للبدء.</p>`
-                : filtered.map((ep) => `
+                : filtered.map((ep, idx) => `
                     <div class="glass-panel rounded-2xl p-4 border ${ep.featured ? 'border-amber-400/40' : 'border-white/10'} space-y-3">
                         <div class="flex items-start gap-3">
                             <img src="${escHtml(getEpisodeThumb(ep))}" class="w-24 aspect-video rounded-xl object-cover bg-black/40 shrink-0 border border-white/10" />
@@ -11009,8 +11012,7 @@ ${url.toString()}`;
                         <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
                             <button type="button" onclick="editEpisodeFromAdmin('${escHtml(ep.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-ashour-600/40 text-ashour-100 hover:bg-ashour-600/60">✏️ تعديل</button>
                             <button type="button" onclick="copyTextSafe('${escHtml(buildEpisodeDirectUrl(ep.id))}', 'تم نسخ رابط الحلقة المباشر ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200">🔗 نسخ الرابط</button>
-                            <button type="button" onclick="moveEpisodeOrder('${escHtml(ep.id)}', -1)" class="px-2 py-1.5 rounded-xl text-[11px] bg-white/10 text-slate-200" title="تقديم">▲</button>
-                            <button type="button" onclick="moveEpisodeOrder('${escHtml(ep.id)}', 1)" class="px-2 py-1.5 rounded-xl text-[11px] bg-white/10 text-slate-200" title="تأخير">▼</button>
+                            ${renderOrderNumberInput("episodes", escHtml(ep.id), idx + 1, filtered.length)}
                             <button type="button" onclick="deleteEpisodeFromAdmin('${escHtml(ep.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
@@ -11059,6 +11061,220 @@ ${url.toString()}`;
             await persistSiteConfig();
             renderEpisodesHub();
             window.renderAdminEpisodesList();
+        };
+
+
+        // =========================================================
+        // V18 ADMIN ENGINE: FOLDER KPI + EPISODES TOGGLE + NUMERIC ORDERING
+        // =========================================================
+
+        function getPortfolioFolderCounts() {
+            const photoSet = new Set();
+            const videoSet = new Set();
+            (state.data.portfolio || []).forEach((it) => {
+                const key = (it.folderAr || it.folderEn || "أعمال عامة").trim().toLowerCase();
+                if (it.type === "video") videoSet.add(key);
+                else photoSet.add(key);
+            });
+            return { photo: photoSet.size, video: videoSet.size, total: photoSet.size + videoSet.size };
+        }
+
+        function syncEpisodesToggleUi() {
+            const enabled = state.data.showEpisodesSection !== false;
+            const cb = document.getElementById("adm-ep-section-enabled");
+            const pill = document.getElementById("adm-ep-toggle-pill");
+            const lbl = document.getElementById("adm-ep-toggle-label");
+            if (cb) cb.checked = enabled;
+            if (pill) {
+                pill.className = enabled
+                    ? "inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border cursor-pointer transition-all select-none bg-emerald-500/15 border-emerald-400/40"
+                    : "inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl border cursor-pointer transition-all select-none bg-white/5 border-white/15";
+            }
+            if (lbl) {
+                lbl.textContent = enabled ? "🟢 القسم ظاهر في الموقع" : "⚪ القسم مخفي حالياً";
+                lbl.className = enabled ? "text-xs font-black text-emerald-300" : "text-xs font-black text-slate-400";
+            }
+        }
+
+        window.toggleEpisodesSectionNow = async (checked) => {
+            state.data.showEpisodesSection = Boolean(checked);
+            syncEpisodesToggleUi();
+            await persistSiteConfig(true);
+            showToast(checked ? "تم إظهار قسم الحلقات في الموقع ✓" : "تم إخفاء قسم الحلقات من الموقع ✓");
+        };
+
+        function renderOrderNumberInput(kind, key, currentPos, total, extra = "") {
+            const safeTotal = Math.max(1, Number(total) || 1);
+            return `<div class="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-black/45 border border-cyan-400/35 shrink-0" title="اكتب رقم الترتيب (1 - ${safeTotal}) واضغط Enter">
+                <span class="text-[10px] font-black text-cyan-300">#</span>
+                <input type="number" min="1" max="${safeTotal}" value="${currentPos}"
+                    onchange="setItemOrderPosition('${kind}', '${key}', this.value, '${extra}')"
+                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }"
+                    onclick="event.stopPropagation()"
+                    class="w-10 bg-transparent text-center text-xs font-black text-white focus:outline-none" dir="ltr" />
+            </div>`;
+        }
+
+        window.setItemOrderPosition = async (kind, key, rawPos, extra = "") => {
+            const parsed = parseInt(rawPos, 10);
+            if (isNaN(parsed)) return populateAdminLists();
+
+            const clampIdx = (len) => Math.min(Math.max(0, parsed - 1), Math.max(0, len - 1));
+
+            if (kind === "portfolio") {
+                const list = [...(state._adminDisplayedPf || getSortedPortfolio())];
+                const curIdx = list.findIndex((x) => x.id === key);
+                const newIdx = clampIdx(list.length);
+                if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
+                const [moved] = list.splice(curIdx, 1);
+                list.splice(newIdx, 0, moved);
+                const base = Date.now();
+                for (let i = 0; i < list.length; i++) {
+                    await saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...list[i], order: base - i * 100 }, true);
+                }
+                showToast(`تم نقل العنصر للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "folder") {
+                const folders = [...(state._adminFolderMap || [])];
+                const curIdx = parseInt(key, 10);
+                const newIdx = clampIdx(folders.length);
+                if (isNaN(curIdx) || curIdx < 0 || curIdx >= folders.length || curIdx === newIdx) return populateAdminLists();
+                const [movedF] = folders.splice(curIdx, 1);
+                folders.splice(newIdx, 0, movedF);
+                const base = Date.now();
+                let step = 0;
+                for (const f of folders) {
+                    for (const it of f.items) {
+                        await saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...it, order: base - step * 100 }, true);
+                        step++;
+                    }
+                }
+                showToast(`تم نقل الفولدر للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "subfolder") {
+                const fIdx = parseInt(extra, 10);
+                const folder = (state._adminFolderMap || [])[fIdx];
+                if (!folder) return populateAdminLists();
+                const sfs = [...(folder.subfoldersList || [])];
+                const curIdx = parseInt(key, 10);
+                const newIdx = clampIdx(sfs.length);
+                if (isNaN(curIdx) || curIdx < 0 || curIdx >= sfs.length || curIdx === newIdx) return populateAdminLists();
+                const [movedSf] = sfs.splice(curIdx, 1);
+                sfs.splice(newIdx, 0, movedSf);
+                const base = Date.now();
+                let step = 0;
+                for (const sf of sfs) {
+                    for (const it of sf.items) {
+                        await saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...it, order: base - step * 100 }, true);
+                        step++;
+                    }
+                }
+                showToast(`تم نقل الساب فولدر للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "reviews") {
+                const list = [...(state._adminDisplayedRevs || [])];
+                const curIdx = list.findIndex((x) => x.id === key);
+                const newIdx = clampIdx(list.length);
+                if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
+                const [moved] = list.splice(curIdx, 1);
+                list.splice(newIdx, 0, moved);
+                const base = Date.now();
+                for (let i = 0; i < list.length; i++) {
+                    await saveCollectionDoc("ashour_reviews", "reviews", { ...list[i], order: base - i * 100 }, true);
+                }
+                showToast(`تم نقل الفيدباك للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "partners") {
+                const list = [...getSortedPartners()];
+                const curIdx = list.findIndex((x) => x.id === key);
+                const newIdx = clampIdx(list.length);
+                if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
+                const [moved] = list.splice(curIdx, 1);
+                list.splice(newIdx, 0, moved);
+                const base = Date.now();
+                for (let i = 0; i < list.length; i++) {
+                    await saveCollectionDoc("ashour_partners", "partners", { ...list[i], order: base - i * 100 }, true);
+                }
+                showToast(`تم نقل شريك النجاح للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "training") {
+                const list = [...getSortedTrainingPlaces()];
+                const curIdx = list.findIndex((x) => x.id === key);
+                const newIdx = clampIdx(list.length);
+                if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
+                const [moved] = list.splice(curIdx, 1);
+                list.splice(newIdx, 0, moved);
+                const base = Date.now();
+                for (let i = 0; i < list.length; i++) {
+                    await saveCollectionDoc("ashour_training_places", "trainingPlaces", { ...list[i], order: base - i * 100 }, true);
+                }
+                showToast(`تم نقل مكان التدريب للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "episodes") {
+                const list = [...getSortedEpisodes()];
+                const curIdx = list.findIndex((x) => x.id === key);
+                const newIdx = clampIdx(list.length);
+                if (curIdx < 0 || curIdx === newIdx) return window.renderAdminEpisodesList();
+                const [moved] = list.splice(curIdx, 1);
+                list.splice(newIdx, 0, moved);
+                const base = Date.now();
+                state.data.episodes = list.map((ep, i) => ({ ...ep, order: base - i * 100 }));
+                await persistSiteConfig(true);
+                showToast(`تم نقل الحلقة للترتيب #${newIdx + 1} ✓`);
+                window.renderAdminEpisodesList();
+                return;
+            }
+
+            if (kind === "config") {
+                const arr = [...(state.data[extra] || [])];
+                const curIdx = parseInt(key, 10);
+                const newIdx = clampIdx(arr.length);
+                if (isNaN(curIdx) || curIdx < 0 || curIdx >= arr.length || curIdx === newIdx) return populateAdminLists();
+                const [moved] = arr.splice(curIdx, 1);
+                arr.splice(newIdx, 0, moved);
+                state.data[extra] = arr;
+                await persistSiteConfig(true);
+                showToast(`تم التحديث للترتيب #${newIdx + 1} ✓`);
+                populateAdminLists();
+                return;
+            }
+
+            if (kind === "innerMedia") {
+                if (!activeReorderTarget) return;
+                const { kind: entKind, id } = activeReorderTarget;
+                const colName = entKind === "partner" ? "ashour_partners" : "ashour_training_places";
+                const stateKey = entKind === "partner" ? "partners" : "trainingPlaces";
+                const entity = (state.data[stateKey] || []).find((x) => x.id === id);
+                if (!entity) return;
+                const arr = [...(entity[extra] || [])];
+                const curIdx = parseInt(key, 10);
+                const newIdx = clampIdx(arr.length);
+                if (isNaN(curIdx) || curIdx < 0 || curIdx >= arr.length || curIdx === newIdx) return renderMediaReorderModalBody();
+                const [moved] = arr.splice(curIdx, 1);
+                arr.splice(newIdx, 0, moved);
+                await saveCollectionDoc(colName, stateKey, { ...entity, [extra]: arr }, true);
+                showToast(`تم التحديث للترتيب #${newIdx + 1} ✓`);
+                renderMediaReorderModalBody();
+                populateAdminLists();
+            }
         };
 
         function bootApp() {
