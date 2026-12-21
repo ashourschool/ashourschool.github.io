@@ -1147,6 +1147,34 @@
             min-width: 102px !important;
         }
 
+    
+        /* Universal Admin PDF Export Print Rules */
+        @media print {
+            body.printing-universal * {
+                visibility: hidden !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            body.printing-universal #universal-pdf-modal,
+            body.printing-universal #universal-pdf-modal * { visibility: visible !important; }
+            body.printing-universal #universal-pdf-modal {
+                position: absolute !important;
+                inset: 0 !important;
+                background: #ffffff !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            body.printing-universal #universal-pdf-modal .no-print,
+            body.printing-universal #universal-pdf-modal .no-print * { display: none !important; }
+            body.printing-universal #universal-pdf-sheet {
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+            }
+        }
+
     </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
@@ -1257,6 +1285,10 @@
                     </button>
                     <button type="button" onclick="switchAdminTab('referrals')" data-admintab="referrals" title="ترشيح العملاء Referrals" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
                         <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">ترشيح العملاء (Referrals)</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('briefs')" data-admintab="briefs" title="تجميع بيانات ولوجو العميل" class="admin-tab-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
+                        <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">بيانات ولوجو العميل (Brief)</span></span>
+                        <span id="admin-tab-briefs-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-500 text-black shrink-0">0</span>
                     </button>
                 </div>
 
@@ -1915,7 +1947,10 @@
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <h3 class="text-sm sm:text-base font-black text-cyan-300">📋 جدول المسجلين والحضور (<span id="adm-ws-regs-count">0</span>)</h3>
-                            <button type="button" onclick="exportWorkshopAttendanceCsv()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200">📊 تصدير جدول الحضور Excel</button>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <button type="button" onclick="exportAdminItemAsPdf('workshop', 'current')" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-ashour-600/45 hover:bg-ashour-600 text-white">🖨️ تصدير الورشة والحضور PDF</button>
+                                <button type="button" onclick="exportWorkshopAttendanceCsv()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200">📊 تصدير جدول الحضور Excel</button>
+                            </div>
                         </div>
                         <div class="overflow-x-auto rounded-2xl border border-white/10">
                             <table class="w-full text-xs text-right">
@@ -2393,6 +2428,39 @@
                 </div>
             </div>
 
+
+            <!-- TAB 16: Creative Brief & Client Logo Collector -->
+            <div id="admin-panel-briefs" class="admin-panel hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-black text-cyan-300">📋 منشئ رابط تجميع بيانات ولوجو العميل (Creative Brief Collector)</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">أنشئ رابطاً مخصصاً باسم العميل والمشروع — يرفع فيه اللوجو وألوان البراند والمراجع البصرية وتوصلك هنا فوراً مع تصدير PDF</p>
+                        </div>
+                        <button type="button" onclick="copyTextSafe(getPublicSiteBaseUrl() + '?brief=new', 'تم نسخ الرابط العام لتجميع بيانات العملاء ✓')" class="px-3.5 py-2 rounded-xl text-xs font-black bg-white/10 hover:bg-white/20 text-cyan-200 border border-cyan-400/35">🔗 نسخ الرابط العام السريع</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <input id="adm-brf-client" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم العميل / البراند *" />
+                        <input id="adm-brf-project" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المشروع / الحملة *" />
+                        <input id="adm-brf-phone" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="رقم واتساب العميل (اختياري)" />
+                        <input id="adm-brf-note" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="ملاحظة للعميل (اختياري)" />
+                    </div>
+                    <button type="button" onclick="createBriefRequestFromAdmin()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">إنشاء رابط تجميع البيانات ونسخه ✓</button>
+                </div>
+
+                <!-- Submitted Briefs Inbox -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-emerald-400/30">
+                    <h3 class="text-base font-black text-emerald-300">📥 البيانات واللوجوهات المُستلمة من العملاء (<span id="adm-brf-subs-count">0</span>)</h3>
+                    <div id="adm-brf-subs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+
+                <!-- Created Brief Links -->
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-black text-white">🔗 روابط البريف المُنشأة (<span id="adm-brf-reqs-count">0</span>)</h3>
+                    <div id="adm-brf-reqs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
             <!-- TAB 12: Quick Storyboard Builder -->
             <div id="admin-panel-storyboards" class="admin-panel hidden space-y-6">
                 <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -2448,6 +2516,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <input id="lighting-scene-title" type="text" value="مخطط إضاءة مشهد" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold w-44" placeholder="عنوان المخطط" />
                             <button type="button" onclick="exportLightingDiagramPng()" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow">⬇️ تحميل PNG</button>
+                            <button type="button" onclick="exportAdminItemAsPdf('lighting', 'current')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-ashour-500 text-white shadow">🖨️ تصدير PDF</button>
                         </div>
                     </div>
 
@@ -3187,6 +3256,35 @@
         </div>
     </div>
 
+    
+    <!-- Universal Branded PDF Export Modal -->
+    <div id="universal-pdf-modal" class="hidden fixed inset-0 z-[105] bg-[#07050e]/96 backdrop-blur-lg overflow-y-auto p-4 sm:p-6" onclick="if(event.target===this) closeUniversalPdfModal()">
+        <div class="no-print max-w-3xl mx-auto mb-4 sticky top-2 z-30 glass-panel rounded-2xl px-4 py-3 border border-cyan-400/45 shadow-2xl flex flex-wrap items-center justify-between gap-2">
+            <span id="updf-bar-title" class="text-xs sm:text-sm font-black text-white">🖨️ معاينة وتصدير PDF</span>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="printUniversalPdf()" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg">🖨️ حفظ كملف PDF / طباعة</button>
+                <button type="button" onclick="closeUniversalPdfModal()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-white/20 text-white">إغلاق ✕</button>
+            </div>
+        </div>
+        <div id="universal-pdf-sheet" class="max-w-3xl mx-auto bg-white text-[#140b24] rounded-3xl p-6 sm:p-9 border border-purple-200 shadow-2xl space-y-6">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b-2 border-purple-200 pb-4">
+                <div class="space-y-1">
+                    <div class="text-[#6919b0] font-black text-2xl tracking-tight">ASHOUR SCHOOL</div>
+                    <div class="text-xs font-bold text-slate-500">استوديو التصوير والإنتاج السينمائي</div>
+                </div>
+                <div class="text-left space-y-0.5">
+                    <div id="updf-doc-badge" class="inline-block px-3 py-1 rounded-full bg-purple-100 text-[#6919b0] text-xs font-black">DOCUMENT</div>
+                    <div id="updf-doc-date" class="text-[11px] text-slate-500 font-mono"></div>
+                </div>
+            </div>
+            <div id="universal-pdf-body" class="space-y-5 text-sm"></div>
+            <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-bold">
+                <span>ASHOUR SCHOOL — Cinema & Photography Studio</span>
+                <span id="updf-footer-contact" dir="ltr"></span>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Application Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -3260,6 +3358,7 @@
             customMapNodes: [],
             storyboards: [],
             referrals: [],
+            briefRequests: [],
             showEpisodesSection: true,
             episodes: [
                 {
@@ -4321,7 +4420,7 @@
         }
 
         function updateBookingsBadge() {
-            const count = (state.data.bookings || []).filter((b) => b.source !== "qa_question" && (b.status || "new") === "new").length;
+            const count = (state.data.bookings || []).filter((b) => b.source !== "qa_question" && b.source !== "creative_brief" && (b.status || "new") === "new").length;
             const badge = document.getElementById("admin-tab-bookings-badge");
             if (badge) {
                 badge.textContent = String(count);
@@ -4982,6 +5081,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap">
                             <button type="button" onclick="openMediaReorderModal('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(t.photos || []).length + (t.videos || []).length})</button>
+                            <button type="button" onclick="exportAdminItemAsPdf('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-black bg-ashour-600/40 text-ashour-100 hover:bg-ashour-600/65">🖨️ PDF</button>
                             <button type="button" onclick="deleteTrainingPlaceFromAdmin('${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                         </div>
                     </div>
@@ -5042,7 +5142,7 @@
             if (bkListEl) {
                 const bkQ = (state.adminBkSearch || "").trim().toLowerCase();
                 const bkSt = state.adminBkStatusFilter || "all";
-                let bks = [...(state.data.bookings || [])].filter((b) => b.source !== "qa_question").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                let bks = [...(state.data.bookings || [])].filter((b) => b.source !== "qa_question" && b.source !== "creative_brief").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 if (bkSt !== "all") bks = bks.filter((b) => (b.status || "new") === bkSt);
                 if (bkQ) {
                     bks = bks.filter((b) =>
@@ -5142,6 +5242,7 @@
                                 <button type="button" onclick="copyContractLink('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
                                 <button type="button" onclick="sendContractWhatsApp('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">واتساب</button>${!isSigned ? ` <button type="button" onclick="sendContractReminderWhatsApp('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/25 text-amber-200 hover:bg-amber-500/40">🔔 تذكير</button>` : ""}
                                 <button type="button" onclick="openDigitalContractById('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">👁️ عرض</button>
+                                <button type="button" onclick="exportAdminItemAsPdf('contract', '${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/35 text-emerald-200 hover:bg-emerald-600/55">🖨️ PDF</button>
                                 <button type="button" onclick="duplicateContractFromAdmin('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/10 text-slate-200 hover:bg-white/20">📄 تكرار</button>
                                 <button type="button" onclick="deleteContractFromAdmin('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
                             </div>
@@ -5174,6 +5275,7 @@
             renderAdminCallSheetsList();
             initCallSheetEditorRowsIfEmpty();
             renderAdminReferralsList();
+            renderAdminBriefsTab();
             renderAdminStoryboardsList();
             initStoryboardScenesIfEmpty();
             renderAdminQaManager();
@@ -5675,6 +5777,7 @@
             pdfdeck: "منشئ بروفايل PDF فوري (Portfolio Deck)",
             callsheets: "كول شيت يوم التصوير (Call Sheet)",
             referrals: "ترشيح العملاء (Client Referrals)",
+            briefs: "تجميع بيانات ولوجو العميل (Creative Brief)",
             storyboards: "منشئ الستوري بورد السريع (Storyboard)",
             lighting: "رسّام مخطط الإضاءة (Lighting Diagram)",
             aboutfaq: "نبذة عن والأسئلة الشائعة"
@@ -8409,6 +8512,7 @@ ${url.toString()}`;
                         <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
                             <button type="button" onclick="copyTextSafe('${escHtml(buildPitchUrl(p.id))}', 'تم نسخ رابط العرض المخصص ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
                             <button type="button" onclick="sendCustomPitchWhatsApp('${escHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">💬 واتساب</button>
+                            <button type="button" onclick="exportAdminItemAsPdf('pitch', '${escHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-ashour-600/40 text-ashour-100 hover:bg-ashour-600/65">🖨️ PDF</button>
                             <button type="button" onclick="openCustomPitchById('${escHtml(p.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200">👁️ معاينة</button>
                             <button type="button" onclick="editCustomPitchFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/10 text-slate-200">✏️ تعديل</button>
                             <button type="button" onclick="deleteCustomPitchFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
@@ -10027,6 +10131,7 @@ ${url.toString()}`;
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
                                 <button type="button" onclick="copyTextSafe('${escHtml(buildReferralUrl(r.code))}', 'تم نسخ رابط الترشيح ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200">🔗 نسخ الرابط</button>
+                                <button type="button" onclick="exportAdminItemAsPdf('referral', '${escHtml(r.id || r.code)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-ashour-600/40 text-ashour-100 hover:bg-ashour-600/65">🖨️ PDF</button>
                                 <button type="button" onclick="sendReferralWhatsApp('${escHtml(r.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/30 text-emerald-200">💬 إرسال له</button>
                                 <button type="button" onclick="deleteReferralFromAdmin('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
                             </div>
@@ -11276,6 +11381,324 @@ ${url.toString()}`;
                 populateAdminLists();
             }
         };
+
+
+        // =========================================================
+        // UNIVERSAL BRANDED PDF EXPORT ENGINE (CLIENTS, SALES, PRODUCTION & TRAINING)
+        // =========================================================
+        window.closeUniversalPdfModal = () => {
+            document.getElementById("universal-pdf-modal")?.classList.add("hidden");
+            document.body.classList.remove("printing-universal");
+        };
+
+        window.printUniversalPdf = () => {
+            document.body.classList.add("printing-universal");
+            setTimeout(() => {
+                window.print();
+                setTimeout(() => document.body.classList.remove("printing-universal"), 600);
+            }, 120);
+        };
+
+        window.exportAdminItemAsPdf = (kind, id) => {
+            const modal = document.getElementById("universal-pdf-modal");
+            const body = document.getElementById("universal-pdf-body");
+            const badge = document.getElementById("updf-doc-badge");
+            const dateEl = document.getElementById("updf-doc-date");
+            const barTitle = document.getElementById("updf-bar-title");
+            const footerContact = document.getElementById("updf-footer-contact");
+            if (!modal || !body) return;
+
+            const todayStr = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+            if (dateEl) dateEl.textContent = todayStr;
+            if (footerContact) footerContact.textContent = `${state.data.phone || ""} • ${getPublicSiteBaseUrl()}`;
+
+            let html = "";
+            let docBadge = "ASHOUR SCHOOL";
+
+            if (kind === "pitch") {
+                const p = (state.data.customPitches || []).find((x) => x.id === id);
+                if (!p) return showToast("لم يتم العثور على العرض المخصص");
+                docBadge = `VIP PITCH • ${p.id}`;
+                const allPf = state.data.portfolio || [];
+                const items = (p.itemIds || []).map((pid) => allPf.find((x) => x.id === pid)).filter(Boolean);
+                const pitchUrl = buildPitchUrl(p.id);
+                html = `
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">
+                        <div class="text-xs font-bold text-purple-700">عرض أعمال مخصص إلى:</div>
+                        <h2 class="text-2xl font-black text-[#140b24]">${escHtml(p.clientName)}</h2>
+                        <p class="text-sm text-slate-600">${escHtml(p.subtitle || "جهّزنا لكم مختارات من أعمال ASHOUR SCHOOL تناسب مشروعكم")}</p>
+                        <div class="text-xs font-mono text-purple-700 pt-1" dir="ltr">${escHtml(pitchUrl)}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        ${items.map((it) => `
+                            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+                                <img src="${escHtml(getItemCover(it))}" class="w-full aspect-video object-cover" />
+                                <div class="p-2.5">
+                                    <div class="font-black text-xs text-[#140b24]">${escHtml(it.titleAr || it.folderAr)}</div>
+                                    <div class="text-[11px] text-slate-500">${escHtml(it.folderAr || "")} • ${it.type === "video" ? "فيديو" : "صورة"}</div>
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>`;
+            } else if (kind === "contract") {
+                const c = (state.data.contracts || []).find((x) => x.id === id);
+                if (!c) return showToast("لم يتم العثور على العقد");
+                docBadge = `CONTRACT • ${c.id}`;
+                html = `
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">العميل / الجهة</span><strong class="text-sm font-black">${escHtml(c.clientName)}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">المشروع / الخدمة</span><strong class="text-sm font-black">${escHtml(c.projectTitle)}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">موعد التصوير</span><strong>${escHtml(c.shootDate || "-")}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">إجمالي السعر</span><strong class="text-[#6919b0]">${escHtml(c.price || "-")}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">العربون</span><strong>${escHtml(c.deposit || "-")}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">مدة التسليم</span><strong>${escHtml(c.delivery || "-")}</strong></div>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
+                        <div class="text-xs font-black text-[#6919b0]">بنود وشروط الاتفاقية</div>
+                        <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${escHtml(c.terms || "• يتم تأكيد الحجز بسداد العربون المتفق عليه.\n• يشمل السعر جولتين تعديل مجاناً لضمان أعلى جودة.")}</p>
+                    </div>
+                    ${c.status === "signed" && c.signatureImg ? `
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-black text-emerald-700">✅ تم التوقيع الإلكتروني</div>
+                                <div class="text-xs text-slate-600 mt-0.5">الموقّع: ${escHtml(c.signerName || c.clientName)}</div>
+                            </div>
+                            <img src="${escHtml(c.signatureImg)}" class="h-16 object-contain bg-white p-1.5 rounded-xl border border-slate-200" />
+                        </div>
+                    ` : `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">⏳ حالة العقد: بانتظار توقيع العميل الإلكتروني</div>`}`;
+            } else if (kind === "referral") {
+                const r = (state.data.referrals || []).find((x) => x.id === id || x.code === id);
+                if (!r) return showToast("لم يتم العثور على رابط الترشيح");
+                docBadge = `VIP REFERRAL • ${r.code}`;
+                const refUrl = buildReferralUrl(r.code);
+                const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(refUrl)}`;
+                html = `
+                    <div class="p-6 rounded-2xl bg-purple-50 border border-purple-200 text-center space-y-4">
+                        <div class="text-xs font-black text-purple-700">كارت سفير وترشيح عملاء ASHOUR SCHOOL</div>
+                        <h2 class="text-2xl font-black text-[#140b24]">${escHtml(r.name)}</h2>
+                        <div class="inline-block px-4 py-1.5 rounded-full bg-[#6919b0] text-white font-mono text-sm font-black" dir="ltr">${escHtml(r.code)}</div>
+                        <p class="text-sm font-bold text-slate-700">🎁 المكافأة: ${escHtml(r.reward || "خصم خاص أو ريل هدية")}</p>
+                        <img src="${escHtml(qrUrl)}" class="w-40 h-40 mx-auto rounded-2xl border-2 border-purple-200 p-2 bg-white" />
+                        <div class="text-xs font-mono text-purple-800 break-all" dir="ltr">${escHtml(refUrl)}</div>
+                    </div>`;
+            } else if (kind === "lighting") {
+                const title = (document.getElementById("lighting-scene-title")?.value || "مخطط إضاءة مشهد").trim();
+                docBadge = "LIGHTING DIAGRAM";
+                const W = 900, H = 520;
+                const c = document.createElement("canvas");
+                c.width = W; c.height = H;
+                const ctx = c.getContext("2d");
+                ctx.fillStyle = "#0b0816"; ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = "rgba(150,56,255,0.16)"; ctx.lineWidth = 1;
+                for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+                for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+                const nodes = typeof lightingNodes !== "undefined" ? lightingNodes : [];
+                nodes.forEach((n) => {
+                    const px = (n.x / 100) * W, py = (n.y / 100) * H;
+                    ctx.save(); ctx.translate(px, py);
+                    ctx.fillStyle = n.color || "#22d3ee";
+                    ctx.beginPath(); ctx.arc(0, 0, 22, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#ffffff"; ctx.font = "bold 14px Cairo, sans-serif"; ctx.textAlign = "center";
+                    ctx.fillText(n.label || n.type || "", 0, 38);
+                    ctx.restore();
+                });
+                const imgData = c.toDataURL("image/png");
+                html = `
+                    <div class="space-y-3">
+                        <h2 class="text-xl font-black text-[#140b24]">💡 ${escHtml(title)}</h2>
+                        <img src="${imgData}" class="w-full rounded-2xl border border-slate-200" />
+                    </div>`;
+            } else if (kind === "workshop") {
+                const ws = state.data.upcomingWorkshop || DEFAULT_DATA.upcomingWorkshop;
+                const regs = (state.data.bookings || []).filter((b) => b.source === "workshop_registration");
+                docBadge = "WORKSHOP REPORT";
+                html = `
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">
+                        <h2 class="text-xl font-black text-[#140b24]">🎓 ${escHtml(ws.titleAr || "ورشة التدريب العملي")}</h2>
+                        <div class="text-xs text-slate-600 font-bold">📅 ${escHtml(ws.dateAr || "-")} • 📍 ${escHtml(ws.locationAr || "-")} • 💰 ${escHtml(ws.priceAr || "-")}</div>
+                        <div class="text-xs font-black text-[#6919b0]">المقاعد: ${ws.bookedSeats || 0} / ${ws.totalSeats || 15} • إجمالي المسجلين في الجدول: ${regs.length}</div>
+                    </div>
+                    <table class="w-full text-xs text-right border border-slate-200 rounded-xl overflow-hidden">
+                        <thead class="bg-slate-100 font-black">
+                            <tr><th class="p-2.5">#</th><th class="p-2.5">اسم المتدرب</th><th class="p-2.5">الموبايل</th><th class="p-2.5">المستوى</th><th class="p-2.5">الحالة</th></tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            ${regs.length === 0 ? `<tr><td colspan="5" class="p-4 text-center text-slate-400">لا يوجد مسجلون حالياً</td></tr>` : regs.map((r, i) => `
+                                <tr><td class="p-2.5">${i + 1}</td><td class="p-2.5 font-bold">${escHtml(r.name || "-")}</td><td class="p-2.5 font-mono" dir="ltr">${escHtml(r.phone || "-")}</td><td class="p-2.5">${escHtml(r.level || "-")}</td><td class="p-2.5">${escHtml(r.status || "new")}</td></tr>
+                            `).join("")}
+                        </tbody>
+                    </table>`;
+            } else if (kind === "training") {
+                const tr = (state.data.trainingPlaces || []).find((x) => x.id === id);
+                if (!tr) return showToast("لم يتم العثور على مكان التدريب");
+                docBadge = "TRAINING CASE";
+                html = `
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 space-y-1.5">
+                        <h2 class="text-xl font-black text-[#140b24]">🎓 ${escHtml(tr.placeAr || tr.placeEn)}</h2>
+                        <div class="text-xs font-bold text-purple-700">${escHtml(tr.dateAr || "")}</div>
+                        <p class="text-sm text-slate-700">${escHtml(tr.briefAr || "")}</p>
+                    </div>
+                    ${(tr.photos || []).length ? `<div class="grid grid-cols-2 gap-3">${tr.photos.slice(0, 6).map((src) => `<img src="${escHtml(src)}" class="w-full aspect-video object-cover rounded-xl border border-slate-200" />`).join("")}</div>` : ""}
+                    ${tr.revText ? `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs italic">"${escHtml(tr.revText)}" — <strong>${escHtml(tr.revAuthor || "")}</strong></div>` : ""}`;
+            } else if (kind === "brief") {
+                const b = (state.data.bookings || []).find((x) => x.id === id);
+                if (!b) return showToast("لم يتم العثور على ملف البيانات");
+                docBadge = `CREATIVE BRIEF • ${b.briefId || b.id}`;
+                const colors = Array.isArray(b.brandColors) ? b.brandColors : [];
+                const fmts = Array.isArray(b.formats) ? b.formats.join(" • ") : "-";
+                html = `
+                    <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200 flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <div class="text-xs font-bold text-purple-700">ملف بيانات وهوية العميل</div>
+                            <h2 class="text-2xl font-black text-[#140b24]">${escHtml(b.name || "-")}</h2>
+                            <div class="text-sm font-bold text-slate-600">${escHtml(b.service || "-")} • <span dir="ltr">${escHtml(b.phone || "")}</span></div>
+                        </div>
+                        ${b.logoUrl ? `<img src="${escHtml(b.logoUrl)}" class="w-24 h-24 object-contain rounded-2xl bg-white p-2 border border-purple-200 shrink-0" />` : ""}
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">الجمهور المستهدف</span><strong>${escHtml(b.audience || "-")}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">المود والستايل</span><strong>${escHtml(b.mood || "-")}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">المقاسات المطلوبة</span><strong>${escHtml(fmts)}</strong></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">ميعاد التسليم المفضل</span><strong>${escHtml(b.deadline || "-")}</strong></div>
+                    </div>
+                    ${colors.length ? `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3 text-xs"><span class="font-black text-slate-600">ألوان البراند:</span>${colors.map((c) => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono"><span class="w-4 h-4 rounded-full inline-block border" style="background:${escHtml(c)}"></span>${escHtml(c)}</span>`).join("")}</div>` : ""}
+                    ${b.driveLink ? `<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs"><span class="text-slate-500 block">رابط ملفات الهوية (Drive):</span><strong class="font-mono break-all" dir="ltr">${escHtml(b.driveLink)}</strong></div>` : ""}
+                    ${b.references ? `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"><span class="font-black text-[#6919b0] block">المراجع البصرية (References):</span><div class="font-mono whitespace-pre-line break-all" dir="ltr">${escHtml(b.references)}</div></div>` : ""}
+                    ${b.notes ? `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"><span class="font-black text-[#6919b0] block">ملاحظات وتفاصيل إضافية:</span><p class="whitespace-pre-line leading-relaxed">${escHtml(b.notes)}</p></div>` : ""}`;
+            }
+
+            if (badge) badge.textContent = docBadge;
+            if (barTitle) barTitle.textContent = `🖨️ معاينة وتصدير PDF — ${docBadge}`;
+            body.innerHTML = html;
+            modal.classList.remove("hidden");
+        };
+
+
+        // =========================================================
+        // CREATIVE BRIEF COLLECTOR ADMIN ENGINE
+        // =========================================================
+        function buildBriefUrl(id) {
+            return `${getPublicSiteBaseUrl()}?brief=${encodeURIComponent(id)}`;
+        }
+
+        window.createBriefRequestFromAdmin = async () => {
+            const clientName = (document.getElementById("adm-brf-client")?.value || "").trim();
+            const projectTitle = (document.getElementById("adm-brf-project")?.value || "").trim();
+            if (!clientName || !projectTitle) return showToast("أدخل اسم العميل واسم المشروع أولاً");
+            const phone = (document.getElementById("adm-brf-phone")?.value || "").trim();
+            const adminNote = (document.getElementById("adm-brf-note")?.value || "").trim();
+            const id = "BRF-" + Math.floor(1000 + Math.random() * 9000);
+            const obj = { id, clientName, projectTitle, phone, adminNote, createdAt: Date.now() };
+            state.data.briefRequests = [obj, ...(state.data.briefRequests || [])];
+            await persistSiteConfig(true);
+            ["adm-brf-client", "adm-brf-project", "adm-brf-phone", "adm-brf-note"].forEach((elId) => {
+                const el = document.getElementById(elId);
+                if (el) el.value = "";
+            });
+            copyTextSafe(buildBriefUrl(id), "تم إنشاء رابط تجميع البيانات ونسخه ✓");
+            renderAdminBriefsTab();
+        };
+
+        window.sendBriefWhatsApp = (id) => {
+            const req = (state.data.briefRequests || []).find((x) => x.id === id);
+            if (!req) return;
+            const url = buildBriefUrl(id);
+            const clean = (req.phone || "").replace(/[^0-9]/g, "");
+            const waNum = clean ? (clean.startsWith("0") ? "2" + clean : clean) : "";
+            const msg = `أهلاً ${req.clientName} 👋\nعشان نجهّز مشروع (${req.projectTitle}) بأعلى دقة، يرجى ملء البيانات السريعة ورفع لوجو البراند من الرابط ده:\n${url}`;
+            window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        };
+
+        window.deleteBriefRequestFromAdmin = async (id) => {
+            if (!confirm("هل تريد حذف رابط البريف هذا؟")) return;
+            state.data.briefRequests = (state.data.briefRequests || []).filter((x) => x.id !== id);
+            await persistSiteConfig(true);
+            renderAdminBriefsTab();
+            showToast("تم حذف الرابط ✓");
+        };
+
+        window.deleteBriefSubmissionFromAdmin = async (id) => {
+            if (!confirm("هل تريد حذف بيانات العميل هذه؟")) return;
+            await removeCollectionDoc("ashour_bookings", "bookings", id);
+            renderAdminBriefsTab();
+        };
+
+        function renderAdminBriefsTab() {
+            const subs = (state.data.bookings || []).filter((b) => b.source === "creative_brief").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const reqs = [...(state.data.briefRequests || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            const badge = document.getElementById("admin-tab-briefs-badge");
+            if (badge) {
+                badge.textContent = String(subs.length);
+                badge.classList.toggle("hidden", subs.length === 0);
+            }
+
+            const subsCnt = document.getElementById("adm-brf-subs-count");
+            const subsList = document.getElementById("adm-brf-subs-list");
+            if (subsCnt) subsCnt.textContent = String(subs.length);
+            if (subsList) {
+                subsList.innerHTML = subs.length === 0
+                    ? `<p class="text-xs text-slate-400 col-span-full py-4 text-center">لم يتم استلام أي بيانات عملاء بعد — ابعت رابط البريف لأول عميل.</p>`
+                    : subs.map((b) => {
+                        const colors = Array.isArray(b.brandColors) ? b.brandColors : [];
+                        const fmts = Array.isArray(b.formats) ? b.formats.join(" • ") : "";
+                        const dt = b.createdAt ? new Date(b.createdAt).toLocaleDateString("ar-EG") : "";
+                        return `
+                        <div class="glass-panel rounded-2xl p-4 border border-emerald-400/30 space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/35">✅ بريف مُستلم</span>
+                                        <span class="text-[10px] text-slate-400">${escHtml(dt)}</span>
+                                    </div>
+                                    <div class="text-sm font-black text-white mt-1 truncate">${escHtml(b.name)} — ${escHtml(b.service)}</div>
+                                    <div class="text-xs font-mono text-cyan-300" dir="ltr">${escHtml(b.phone || "")}</div>
+                                </div>
+                                ${b.logoUrl ? `<a href="${escHtml(b.logoUrl)}" target="_blank" rel="noopener" title="فتح / تحميل اللوجو" class="w-14 h-14 rounded-xl bg-white p-1.5 border border-cyan-400/40 shrink-0 flex items-center justify-center overflow-hidden"><img src="${escHtml(b.logoUrl)}" class="w-full h-full object-contain" /></a>` : ""}
+                            </div>
+                            <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-black/25 p-2.5 rounded-xl border border-white/5">
+                                <div><span class="text-slate-400">المود:</span> <strong class="text-white">${escHtml(b.mood || "-")}</strong></div>
+                                <div><span class="text-slate-400">التسليم:</span> <strong class="text-white">${escHtml(b.deadline || "-")}</strong></div>
+                                <div class="col-span-2"><span class="text-slate-400">المقاسات:</span> <strong class="text-cyan-200">${escHtml(fmts || "-")}</strong></div>
+                                ${colors.length ? `<div class="col-span-2 flex items-center gap-2 pt-1"><span class="text-slate-400">الألوان:</span>${colors.map((c) => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/10 font-mono text-[10px]"><span class="w-3 h-3 rounded-full inline-block" style="background:${escHtml(c)}"></span>${escHtml(c)}</span>`).join("")}</div>` : ""}
+                                ${b.driveLink ? `<div class="col-span-2 truncate"><a href="${escHtml(b.driveLink)}" target="_blank" rel="noopener" class="text-cyan-300 underline font-mono">📁 رابط Drive / الهوية</a></div>` : ""}
+                                ${b.notes ? `<div class="col-span-2 text-slate-300 border-t border-white/10 pt-1">${escHtml(b.notes)}</div>` : ""}
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap pt-1">
+                                <button type="button" onclick="exportAdminItemAsPdf('brief', '${escHtml(b.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-ashour-600/45 text-white hover:bg-ashour-600">🖨️ تصدير PDF</button>
+                                ${b.logoUrl ? `<a href="${escHtml(b.logoUrl)}" download="client-logo.png" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">⬇️ اللوجو</a>` : ""}
+                                <button type="button" onclick="deleteBriefSubmissionFromAdmin('${escHtml(b.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
+                            </div>
+                        </div>`;
+                    }).join("");
+            }
+
+            const reqsCnt = document.getElementById("adm-brf-reqs-count");
+            const reqsList = document.getElementById("adm-brf-reqs-list");
+            if (reqsCnt) reqsCnt.textContent = String(reqs.length);
+            if (reqsList) {
+                reqsList.innerHTML = reqs.length === 0
+                    ? `<p class="text-xs text-slate-400 col-span-full py-4 text-center">لم تنشئ روابط بريف مخصصة بعد.</p>`
+                    : reqs.map((r) => {
+                        const received = subs.some((s) => s.briefId === r.id);
+                        return `
+                        <div class="glass-panel rounded-2xl p-4 border ${received ? 'border-emerald-400/40' : 'border-white/10'} space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="min-w-0">
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${received ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${received ? '✅ تم الاستلام' : '⏳ بانتظار العميل'}</span>
+                                    <div class="text-sm font-black text-white mt-1 truncate">📋 ${escHtml(r.clientName)} — ${escHtml(r.projectTitle)}</div>
+                                    <div class="text-[11px] font-mono text-cyan-300">${escHtml(r.id)}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                                <button type="button" onclick="copyTextSafe('${escHtml(buildBriefUrl(r.id))}', 'تم نسخ رابط البريف ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
+                                <button type="button" onclick="sendBriefWhatsApp('${escHtml(r.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">💬 واتساب</button>
+                                <button type="button" onclick="deleteBriefRequestFromAdmin('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
+                            </div>
+                        </div>`;
+                    }).join("");
+            }
+        }
 
         function bootApp() {
             initPwaManifestAndPrompt();
