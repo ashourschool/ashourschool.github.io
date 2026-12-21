@@ -1529,6 +1529,7 @@
                 <div id="reviews-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div class="skeleton-box h-44"></div><div class="skeleton-box h-44"></div>
                 </div>
+                <div id="reviews-more-wrap" class="hidden flex items-center justify-center gap-3 pt-1"></div>
 
                 <!-- Public Feedback Form -->
                 <div class="spotlight-card glass-panel rounded-3xl p-5 sm:p-7 border border-ashour-400/30 space-y-4">
@@ -1742,7 +1743,7 @@
             </div>
         </section>
 
-        <div class="section-divider"></div>
+        <div id="episodes-section-divider" class="section-divider"></div>
 
         <!-- TRAINING -->
         <section id="training" class="py-10 sm:py-16 px-4 sm:px-6">
@@ -2565,6 +2566,7 @@
             customMapNodes: [],
             storyboards: [],
             referrals: [],
+            showEpisodesSection: true,
             episodes: [
                 {
                     id: "ep-1",
@@ -2714,7 +2716,7 @@
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
             pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, coverflowIdx: 0, adminPfShowAll: false, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all", adminBkSearch: "", adminBkStatusFilter: "all", pitchMode: false, directorMonitorOpen: false, shutterSound: false, lbLoupeActive: false, reelPhoneFrame: false, qaFilter: "all", epSeriesFilter: "all", activeEpisodeId: null, adminPfSortMode: "manual", adminCtStatusFilter: "all", selectedPfIds: [], slideshowTimer: null, adminUnsaved: false, adminPfMissingEn: false, lastSubmitTs: 0, activeAdminTab: "general",
-            reviewFilter: "all", selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
+            reviewFilter: "all", reviewsLimit: 4, selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
             _folderKeys: [], _subfolderKeys: [], _trainingPhotos: [], _partnerPhotos: [], _adminFolderMap: []
         };
 
@@ -3128,7 +3130,11 @@
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
                     state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
                     safeCacheSave(state.data);
+                    applyDeepLinkFromUrl();
                     renderPortfolio();
+                    if (activePitchDoc && !document.getElementById("custom-pitch-view")?.classList.contains("hidden")) {
+                        window.openCustomPitchById(activePitchDoc.id);
+                    }
                     populateAdminLists();
                 }, (err) => console.warn("Portfolio listener:", err));
 
@@ -3641,10 +3647,31 @@
 
             if (!list.length) {
                 grid.innerHTML = `<div class="col-span-full text-center py-10 glass-panel rounded-2xl text-sm text-slate-400">${isAr ? "لا يوجد فيدباك في هذا القسم حالياً." : "No feedback yet."}</div>`;
+                const mw = document.getElementById("reviews-more-wrap"); if (mw) { mw.classList.add("hidden"); mw.innerHTML = ""; }
                 return;
             }
 
-            grid.innerHTML = list.map((r) => {
+            const limit = Math.max(4, Number(state.reviewsLimit) || 4);
+            const visibleList = list.slice(0, limit);
+            const moreWrap = document.getElementById("reviews-more-wrap");
+            if (moreWrap) {
+                const rem = list.length - visibleList.length;
+                if (rem > 0) {
+                    moreWrap.classList.remove("hidden");
+                    moreWrap.innerHTML = `
+                        <button type="button" onclick="loadMoreReviews(4)" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg hover:opacity-95 transition-all">${isAr ? `عرض المزيد من الآراء (+${Math.min(4, rem)} من ${rem} متبقي)` : `Show More Reviews (+${Math.min(4, rem)} of ${rem} left)`}</button>
+                        ${rem > 4 ? `<button type="button" onclick="loadMoreReviews(999)" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold glass-panel border border-cyan-400/35 text-cyan-300 hover:bg-cyan-500/15">${isAr ? `عرض الكل (${list.length})` : `Show All (${list.length})`}</button>` : ""}
+                    `;
+                } else if (list.length > 4 && limit > 4) {
+                    moreWrap.classList.remove("hidden");
+                    moreWrap.innerHTML = `<button type="button" onclick="resetReviewsLimit()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold glass-panel border border-white/15 text-slate-300 hover:text-white">${isAr ? "عرض أقل ↑" : "Show Less ↑"}</button>`;
+                } else {
+                    moreWrap.classList.add("hidden");
+                    moreWrap.innerHTML = "";
+                }
+            }
+
+            grid.innerHTML = visibleList.map((r) => {
                 const cat = r.category || "clients";
                 const catLabel = cat === "training" ? (isAr ? "فيدباك التدريب" : "Training") : (isAr ? "فيدباك العملاء" : "Client");
                 const badgeCls = cat === "training" ? "bg-cyan-500/15 text-cyan-300 border-cyan-400/35" : "bg-ashour-500/20 text-ashour-200 border-ashour-400/35";
@@ -4605,6 +4632,9 @@
                 if (epId && !appliedDeepLinks.episode && (state.data.episodes || []).some((ep) => ep.id === epId)) {
                     appliedDeepLinks.episode = true;
                     state.activeEpisodeId = epId;
+                    if (state.data.showEpisodesSection === false) {
+                        document.getElementById("episodes")?.classList.remove("hidden");
+                    }
                     setTimeout(() => {
                         renderEpisodesHub();
                         document.getElementById("episodes")?.scrollIntoView({ behavior: "smooth" });
@@ -4692,7 +4722,9 @@
             renderMediaModalCurrent();
         };
 
-        window.setReviewFilter = (f) => { state.reviewFilter = f; renderReviews(); };
+        window.setReviewFilter = (f) => { state.reviewFilter = f; state.reviewsLimit = 4; renderReviews(); };
+        window.loadMoreReviews = (step = 4) => { state.reviewsLimit = (Number(state.reviewsLimit) || 4) + Number(step || 4); renderReviews(); };
+        window.resetReviewsLimit = () => { state.reviewsLimit = 4; renderReviews(); document.getElementById("reviews")?.scrollIntoView({ behavior: "smooth" }); };
         window.openReviewLightbox = (id) => {
             const isAr = state.lang === "ar";
             const approved = getSortedApprovedReviews().filter((r) => state.reviewFilter === "all" || (r.category || "clients") === state.reviewFilter);
@@ -6126,7 +6158,7 @@
                 (g.specAr || "").toLowerCase().includes(q)
             ).slice(0, 4);
 
-            const epMatches = (state.data.episodes || []).filter((ep) =>
+            const epMatches = (state.data.showEpisodesSection === false ? [] : (state.data.episodes || [])).filter((ep) =>
                 (ep.titleAr || "").toLowerCase().includes(q) ||
                 (ep.seriesAr || "").toLowerCase().includes(q) ||
                 (ep.summaryAr || "").toLowerCase().includes(q)
@@ -8333,7 +8365,7 @@ ${url.toString()}`;
             const intro = document.getElementById("cinema-aperture-intro");
             if (!intro) return;
             const params = new URLSearchParams(window.location.search);
-            const skip = params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+            const skip = params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || params.has("storyboard") || params.has("episode") || params.has("item") || params.has("folder") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
             if (skip) {
                 intro.remove();
                 return;
@@ -10068,6 +10100,13 @@ ${url.toString()}`;
         }
 
         function renderEpisodesHub() {
+            const showEp = state.data.showEpisodesSection !== false;
+            const epSec = document.getElementById("episodes");
+            const epDiv = document.getElementById("episodes-section-divider");
+            if (epSec) epSec.classList.toggle("hidden", !showEp);
+            if (epDiv) epDiv.classList.toggle("hidden", !showEp);
+            document.querySelectorAll('a[href="#episodes"]').forEach((a) => a.classList.toggle("hidden", !showEp));
+            if (!showEp) return;
             const tabsEl = document.getElementById("episodes-series-tabs");
             const stageEl = document.getElementById("episodes-featured-stage");
             const gridEl = document.getElementById("episodes-playlist-grid");
@@ -10372,6 +10411,7 @@ ${url.toString()}`;
                 renderAllSections();
                 initThreeBg();
                 initFirebase();
+                applyDeepLinkFromUrl();
                 initSpotlightCards();
                 initCinemaCursor();
                 initLightboxSwipe();
