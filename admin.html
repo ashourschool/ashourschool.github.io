@@ -2754,60 +2754,116 @@
 
             <!-- TAB 18: Mini Finance & Deposits Tracker -->
             <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
-                <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
-                    <div class="glass-panel rounded-2xl p-4 border border-white/10">
-                        <div class="text-[11px] text-slate-400 font-bold">إجمالي المتفق عليه</div>
-                        <div id="fin-kpi-total" class="sensitive-val text-lg font-black text-white mt-1" dir="ltr">0 EGP</div>
+                <!-- Finance Toolbar: Year Filter + Export Excel + Quick Increase Income -->
+                <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-base sm:text-xl font-black text-white">💰 المالية والتحصيل والدخل السنوي</h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">متابعة إجمالي الدخل، الدخل السنوي والشهري، المصاريف، وصافي الربح الفعلي مع تصدير Excel كامل</p>
                     </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-emerald-400/30">
-                        <div class="text-[11px] text-emerald-300 font-bold">المحصّل (المدفوع)</div>
-                        <div id="fin-kpi-paid" class="sensitive-val text-lg font-black text-emerald-300 mt-1" dir="ltr">0 EGP</div>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-amber-400/30">
-                        <div class="text-[11px] text-amber-300 font-bold">المتبقي عند التسليم</div>
-                        <div id="fin-kpi-rem" class="sensitive-val text-lg font-black text-amber-300 mt-1" dir="ltr">0 EGP</div>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-rose-400/30">
-                        <div class="text-[11px] text-rose-300 font-bold">إجمالي المصاريف</div>
-                        <div id="fin-kpi-exp" class="sensitive-val text-lg font-black text-rose-300 mt-1" dir="ltr">0 EGP</div>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-ashour-400/40 bg-ashour-500/10">
-                        <div class="text-[11px] text-ashour-200 font-bold">💎 صافي الربح الفعلي</div>
-                        <div id="fin-kpi-net" class="sensitive-val text-lg font-black text-ashour-100 mt-1" dir="ltr">0 EGP</div>
-                    </div>
-                    <div class="glass-panel rounded-2xl p-4 border border-cyan-400/30">
-                        <div class="text-[11px] text-cyan-300 font-bold">دخل الشهر الحالي</div>
-                        <div id="fin-kpi-month" class="sensitive-val text-lg font-black text-cyan-300 mt-1" dir="ltr">0 EGP</div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/35 border border-cyan-400/35">
+                            <span class="text-[11px] font-black text-cyan-300">📅 السنة:</span>
+                            <select id="adm-fin-year-filter" onchange="renderAdminFinanceTab()" class="bg-transparent text-xs font-black text-white focus:outline-none cursor-pointer">
+                                <option value="2026" class="bg-[#130d24]">2026</option>
+                            </select>
+                        </div>
+                        <button type="button" onclick="openQuickAddIncomeFocus()" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow hover:opacity-95">➕ زيادة / إضافة دخل</button>
+                        <button type="button" id="adm-fin-xlsx-btn" onclick="exportFinanceToExcel()" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow hover:opacity-95">📊 تصدير Excel (.xlsx) كامل</button>
                     </div>
                 </div>
 
-                <div class="glass-panel rounded-2xl p-5 space-y-3 border border-ashour-400/30">
-                    <h3 class="text-sm sm:text-base font-black text-ashour-200">➕ تسجيل عملية مالية / مشروع سريع</h3>
+                <!-- Hero Income KPIs -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="glass-panel rounded-2xl p-5 border-2 border-emerald-400/45 bg-emerald-500/10">
+                        <div class="text-xs text-emerald-300 font-black">💰 إجمالي الدخل الكلي (المحصّل)</div>
+                        <div id="fin-kpi-paid" class="sensitive-val text-2xl sm:text-3xl font-black text-emerald-300 mt-1.5" dir="ltr">0 EGP</div>
+                        <div class="text-[10px] text-slate-300 mt-1">كل العقود + الدفعات المسجلة</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border-2 border-cyan-400/45 bg-cyan-500/10">
+                        <div id="fin-kpi-year-lbl" class="text-xs text-cyan-300 font-black">📆 الدخل السنوي (2026)</div>
+                        <div id="fin-kpi-year" class="sensitive-val text-2xl sm:text-3xl font-black text-cyan-200 mt-1.5" dir="ltr">0 EGP</div>
+                        <div id="fin-kpi-year-sub" class="text-[10px] text-slate-300 mt-1">المتفق عليه للسنة: 0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-ashour-400/45 bg-ashour-500/10">
+                        <div class="text-xs text-ashour-200 font-black">💎 صافي الربح الفعلي (الكل)</div>
+                        <div id="fin-kpi-net" class="sensitive-val text-2xl font-black text-ashour-100 mt-1.5" dir="ltr">0 EGP</div>
+                        <div id="fin-kpi-year-net" class="text-[10px] text-emerald-200 mt-1">صافي ربح السنة: 0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-white/15">
+                        <div class="text-xs text-sky-300 font-black">🗓️ دخل الشهر الحالي</div>
+                        <div id="fin-kpi-month" class="sensitive-val text-2xl font-black text-white mt-1.5" dir="ltr">0 EGP</div>
+                        <div class="text-[10px] text-slate-400 mt-1">المحصّل خلال هذا الشهر</div>
+                    </div>
+                </div>
+
+                <!-- Secondary Financial Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="glass-panel rounded-2xl p-4 border border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-bold">📝 إجمالي المتفق عليه (الكل)</span>
+                        <span id="fin-kpi-total" class="sensitive-val text-base font-black text-white" dir="ltr">0 EGP</span>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-amber-400/30 flex items-center justify-between">
+                        <span class="text-xs text-amber-300 font-bold">⏳ المتبقي عند التسليم</span>
+                        <span id="fin-kpi-rem" class="sensitive-val text-base font-black text-amber-300" dir="ltr">0 EGP</span>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-rose-400/30 flex items-center justify-between">
+                        <span class="text-xs text-rose-300 font-bold">💸 إجمالي المصاريف</span>
+                        <span id="fin-kpi-exp" class="sensitive-val text-base font-black text-rose-300" dir="ltr">0 EGP</span>
+                    </div>
+                </div>
+
+                <!-- 12-Month Annual Income Strip -->
+                <div class="glass-panel rounded-2xl p-5 border border-cyan-400/25 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 id="adm-fin-monthly-title" class="text-sm font-black text-cyan-300">📊 توزيع الدخل الشهري خلال السنة</h3>
+                        <span class="text-[11px] text-slate-400">اضغط تصدير Excel لتحميل التقرير الشهري الكامل</span>
+                    </div>
+                    <div id="adm-fin-monthly-strip" class="sensitive-val grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-center text-[11px]"></div>
+                </div>
+
+                <!-- Quick Add / Increase Income Form -->
+                <div id="adm-fin-add-box" class="glass-panel rounded-2xl p-5 space-y-3 border border-ashour-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-black text-ashour-200">➕ تسجيل دخل جديد / زيادة الإجمالي / مشروع سريع</h3>
+                        <label class="inline-flex items-center gap-2 text-[11px] font-bold text-emerald-300 cursor-pointer">
+                            <input id="adm-fin-auto-paid" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-400" />
+                            <span>اعتبار المبلغ محصّلاً بالكامل لو خانة المدفوع فارغة</span>
+                        </label>
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
-                        <input id="adm-fin-client" type="text" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="العميل / المشروع *" />
-                        <input id="adm-fin-total" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="الإجمالي (ج.م) *" />
-                        <input id="adm-fin-paid" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="المدفوع / العربون (ج.م)" />
-                        <input id="adm-fin-exp" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs" placeholder="المصاريف (بنزين/إيجار)" />
-                        <input id="adm-fin-date" type="date" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" />
-                        <button type="button" onclick="addManualFinanceEntry()" class="py-2 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white">إضافة ✓</button>
+                        <input id="adm-fin-client" type="text" class="lg:col-span-2 px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="العميل / المشروع / مصدر الدخل *" />
+                        <input id="adm-fin-total" type="number" dir="ltr" class="px-3 py-2.5 rounded-xl bg-white/5 border border-emerald-400/30 text-xs sm:text-sm font-bold" placeholder="الإجمالي (ج.م) *" />
+                        <input id="adm-fin-paid" type="number" dir="ltr" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="المدفوع (اختياري)" />
+                        <input id="adm-fin-exp" type="number" dir="ltr" class="px-3 py-2.5 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs sm:text-sm" placeholder="المصاريف (ج.م)" />
+                        <input id="adm-fin-date" type="date" class="px-3 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs" />
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <input id="adm-fin-note" type="text" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="ملاحظة / وسيلة الدفع (كاش، إنستاباي، فودافون كاش...)" />
+                        <button type="button" onclick="addManualFinanceEntry()" class="py-2.5 px-6 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg">➕ إضافة للدخل ✓</button>
                     </div>
                 </div>
 
+                <!-- Ledger Table -->
                 <div class="glass-panel rounded-2xl p-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-sm sm:text-base font-black text-white">📊 سجل التحصيل (العقود + العمليات المسجلة)</h3>
-                        <span class="text-[11px] text-slate-400">يتم حساب العقود تلقائياً</span>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-sm sm:text-base font-black text-white">📊 سجل التحصيل والعقود (<span id="adm-fin-rows-count">0</span>)</h3>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <input id="adm-fin-search" type="text" oninput="renderAdminFinanceTab()" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs w-44" placeholder="🔍 بحث بالعميل أو المشروع..." />
+                            <button type="button" onclick="exportFinanceToExcel()" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/35 hover:bg-emerald-600/55 text-emerald-200">⬇️ Excel</button>
+                        </div>
                     </div>
                     <div class="overflow-x-auto rounded-2xl border border-white/10">
                         <table class="w-full text-xs text-right">
                             <thead class="bg-white/5 text-slate-300 font-black">
                                 <tr>
                                     <th class="py-2.5 px-3">العميل / المشروع</th>
+                                    <th class="py-2.5 px-3">التاريخ</th>
                                     <th class="py-2.5 px-3">الإجمالي</th>
                                     <th class="py-2.5 px-3">المدفوع</th>
                                     <th class="py-2.5 px-3">المتبقي</th>
+                                    <th class="py-2.5 px-3">المصاريف</th>
                                     <th class="py-2.5 px-3">الحالة</th>
-                                    <th class="py-2.5 px-3">إجراء</th>
+                                    <th class="py-2.5 px-3">إجراءات</th>
                                 </tr>
                             </thead>
                             <tbody id="adm-fin-tbody" class="sensitive-val divide-y divide-white/10 bg-black/20"></tbody>
@@ -3059,19 +3115,91 @@
 
             <!-- TAB 21: CUSTOM AI KNOWLEDGE BOX & TELEGRAM ALERTS -->
             <div id="admin-panel-aikb" class="admin-panel hidden space-y-6">
+                <!-- 1. Identity & Floating Label Control -->
                 <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-cyan-400/35 space-y-4">
-                    <div>
-                        <h2 class="text-base sm:text-lg font-black text-cyan-300">🤖 تدريب مساعد ASHOUR الذكي بإجاباتك الخاصة</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">أضف كلمات مفتاحية للسؤال (افصل بينها بعلامة <code>|</code>) وإجابتك الدقيقة، وهيرد بيها المساعد الذكي على العملاء في الموقع فوراً.</p>
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-cyan-300">🤖 إعدادات وهوية المساعد الذكي</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">تحكّم في اسم المساعد، النص اللي جنب الأيقونة العائمة، رسالة الترحيب، والرد الافتراضي</p>
+                        </div>
+                        <button type="button" onclick="saveFullAiConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">💾 حفظ كل إعدادات المساعد</button>
                     </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1">اسم المساعد (فوق الشات — عربي)</label>
+                            <input id="adm-ai-name" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="مساعد ASHOUR الذكي" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1">اسم المساعد (إنجليزي)</label>
+                            <input id="adm-ai-name-en" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="ASHOUR AI Assistant" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-cyan-300 mb-1">النص جنب الأيقونة العائمة (عربي)</label>
+                            <input id="adm-ai-fab-ar" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-cyan-400/35 text-xs font-bold" placeholder="مساعد ذكي" />
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-cyan-300 mb-1">النص جنب الأيقونة العائمة (إنجليزي)</label>
+                            <input id="adm-ai-fab-en" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-cyan-400/35 text-xs font-bold" placeholder="AI Assistant" />
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1">رسالة الترحيب أول ما العميل يفتح الشات (عربي)</label>
+                            <textarea id="adm-ai-kb-welcome-ar" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="أهلاً بك في ASHOUR SCHOOL 👋..."></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1">رسالة الترحيب (إنجليزي)</label>
+                            <textarea id="adm-ai-kb-welcome-en" rows="2" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="Welcome to ASHOUR SCHOOL..."></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-amber-300 mb-1">الرد الافتراضي لو العميل سأل سؤال مش متسجل</label>
+                        <textarea id="adm-ai-fallback" rows="2" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-amber-400/30 text-xs" placeholder="سؤال ممتاز! اضغط على واتساب أو املا فورم الحجز..."></textarea>
+                    </div>
+                </div>
+
+                <!-- 2. Editable Core / Basic Replies -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-ashour-400/35 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-ashour-200">⚡ التحكم في الردود الأساسية والأزرار السريعة</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">عدّل نص كل رد أساسي، كلمات التفعيل (مفصولة بـ <code>|</code>)، عنوان الزر، أو اخفيه. في رد «أقرب موعد» استخدم <code>{slot}</code> لعرض حالة التوفر الحالية تلقائياً.</p>
+                        </div>
+                        <button type="button" onclick="resetDefaultCoreReplies()" class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-white/20 text-slate-200">↺ استعادة الافتراضي</button>
+                    </div>
+                    <div id="adm-ai-core-replies-list" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5"></div>
+                    <button type="button" onclick="saveFullAiConfigFromAdmin()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow">💾 حفظ الردود الأساسية وإعدادات المساعد ✓</button>
+                </div>
+
+                <!-- 3. Custom Q&A Knowledge Box (Add + Edit + Delete) -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-white/15 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-white">📚 أسئلة وإجابات مخصصة إضافية</h2>
+                            <p class="text-xs text-slate-400 mt-0.5">لأي سؤال خاص بشغلك (عناوين، باقات مدارس، دفع، إنستاباي...) — ليها أولوية أعلى من الردود الأساسية.</p>
+                        </div>
+                        <button type="button" id="adm-aikb-cancel-edit" onclick="cancelEditAiKnowledgeRule()" class="hidden px-3 py-1 rounded-lg text-[11px] font-bold bg-white/10 text-slate-200">إلغاء التعديل</button>
+                    </div>
+                    <input id="adm-aikb-edit-idx" type="hidden" value="-1" />
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                        <input id="adm-aikb-q" type="text" class="md:col-span-4 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="كلمات السؤال (مثال: درون|جوي|طيارة)" />
+                        <input id="adm-aikb-q" type="text" class="md:col-span-4 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="كلمات السؤال (مثال: عنوان|مكان|فين)" />
                         <input id="adm-aikb-a" type="text" class="md:col-span-6 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="إجابتك بأسلوبك..." />
-                        <button type="button" onclick="addAiKnowledgeRule()" class="md:col-span-2 py-2.5 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة ✓</button>
+                        <button type="button" id="adm-aikb-submit-btn" onclick="addAiKnowledgeRule()" class="md:col-span-2 py-2.5 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إضافة ✓</button>
                     </div>
                     <div id="adm-aikb-list" class="space-y-2"></div>
                 </div>
 
+                <!-- 4. Live Reply Tester inside Dashboard -->
+                <div class="glass-panel rounded-2xl p-5 border border-cyan-400/25 space-y-3">
+                    <h3 class="text-sm font-black text-cyan-300">🧪 جرّب رد المساعد الذكي قبل النشر</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <input id="adm-ai-test-input" type="text" onkeydown="if(event.key==='Enter') testAdminAiReply()" class="flex-1 min-w-[200px] px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs text-white" placeholder="اكتب سؤالاً لتجربته (مثال: بكام تصوير الدرون؟)" />
+                        <button type="button" onclick="testAdminAiReply()" class="px-4 py-2 rounded-xl text-xs font-black bg-cyan-600 hover:bg-cyan-500 text-white">جرّب الرد</button>
+                    </div>
+                    <div id="adm-ai-test-output" class="hidden p-3 rounded-xl bg-white/5 border border-cyan-400/30 text-xs text-slate-100 leading-relaxed whitespace-pre-line"></div>
+                </div>
+
+                <!-- 5. Secure Telegram Webhook Proxy -->
                 <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-400/35 space-y-4">
                     <div>
                         <h2 class="text-base sm:text-lg font-black text-emerald-300">📲 إشعارات تليجرام الآمنة (Secure Webhook Proxy)</h2>
@@ -3907,11 +4035,72 @@
         </div>
     </div>
 
+
+    <!-- Custom In-Page Confirm Modal (replaces flaky mobile/PWA window.confirm) -->
+    <div id="ashour-confirm-modal" class="hidden fixed inset-0 z-[200] bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-sm w-full p-6 border border-rose-400/50 shadow-2xl space-y-5 text-center bg-[#120b24]">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-400/40 mx-auto flex items-center justify-center text-2xl">⚠️</div>
+            <p id="ashour-confirm-msg" class="text-sm font-bold text-white leading-relaxed"></p>
+            <div class="flex items-center gap-2.5">
+                <button type="button" id="ashour-confirm-ok" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-rose-600 hover:bg-rose-500 text-white shadow">نعم، متابعة</button>
+                <button type="button" id="ashour-confirm-cancel" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white/10 hover:bg-white/20 text-slate-200">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Finance Edit / Add Payment Modal -->
+    <div id="admin-fin-edit-modal" class="hidden fixed inset-0 z-[130] bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="if(event.target===this) closeFinEditModal()">
+        <div class="glass-panel rounded-3xl max-w-md w-full p-6 border border-cyan-400/45 shadow-2xl space-y-4 bg-[#100b1e]">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <h3 id="fin-edit-title" class="text-sm sm:text-base font-black text-cyan-300">✏️ تعديل العملية المالية</h3>
+                <button type="button" onclick="closeFinEditModal()" class="p-1.5 rounded-lg bg-white/10 text-xs text-white">✕</button>
+            </div>
+            <input id="fin-edit-id" type="hidden" />
+            <input id="fin-edit-is-contract" type="hidden" value="0" />
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 mb-1">اسم العميل / المشروع</label>
+                    <input id="fin-edit-client" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm text-white" />
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 mb-1">الإجمالي المتفق عليه (ج.م)</label>
+                        <input id="fin-edit-total" type="number" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-sm font-bold text-white" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-emerald-300 mb-1">المدفوع / المحصّل (ج.م)</label>
+                        <input id="fin-edit-paid" type="number" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/35 text-sm font-bold text-emerald-200" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-rose-300 mb-1">المصاريف (ج.م)</label>
+                        <input id="fin-edit-exp" type="number" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-400/30 text-sm text-rose-200" />
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-bold text-slate-400 mb-1">التاريخ</label>
+                        <input id="fin-edit-date" type="date" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white" />
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-slate-400 mb-1">ملاحظات / وسيلة الدفع</label>
+                    <input id="fin-edit-note" type="text" class="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white" />
+                </div>
+                <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-400/30 flex items-center gap-2">
+                    <input id="fin-edit-add-pay" type="number" dir="ltr" class="flex-1 px-3 py-1.5 rounded-lg bg-black/30 border border-white/15 text-xs font-bold text-white" placeholder="أو زود دفعة إضافية (مثال: 2000)" />
+                    <button type="button" onclick="applyQuickAddPaymentInModal()" class="px-3 py-1.5 rounded-lg text-[11px] font-black bg-emerald-600 text-white shrink-0">+ زيادة</button>
+                </div>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button type="button" onclick="saveFinEditModal()" class="flex-1 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">حفظ التعديلات ✓</button>
+                <button type="button" onclick="closeFinEditModal()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Main Application Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
         import { getAnalytics, isSupported as isAnalyticsSupported, logEvent } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
 
@@ -3931,8 +4120,8 @@
         let cloudReviewsDocs = [], legacyConfigReviews = [], hasCloudReviewsLoaded = false;
         let cloudPartnersDocs = [], legacyConfigPartners = [], hasCloudPartnersLoaded = false;
         let cloudTrainingDocs = [], legacyConfigTraining = [], hasCloudTrainingLoaded = false;
-        let cloudBookingsDocs = [], bookingsUnsubscribe = null;
-        let cloudContractsDocs = [], contractsUnsubscribe = null, activeContractDoc = null;
+        let cloudBookingsDocs = [], hasCloudBookingsLoaded = false, bookingsUnsubscribe = null;
+        let cloudContractsDocs = [], hasCloudContractsLoaded = false, contractsUnsubscribe = null, activeContractDoc = null;
         let cloudPitchesDocs = [], legacyConfigPitches = [], hasCloudPitchesLoaded = false;
         let cloudCallSheetsDocs = [], legacyConfigCallSheets = [], hasCloudCallSheetsLoaded = false;
         let cloudStoryboardsDocs = [], legacyConfigStoryboards = [], hasCloudStoryboardsLoaded = false;
@@ -4465,20 +4654,80 @@
             }
         }
 
-        async function removeCollectionDoc(collectionName, stateKey, id) {
-            state.data[stateKey] = (state.data[stateKey] || []).filter((x) => x.id !== id);
+        function trackDeletedId(id, removeFlag = false) {
+            const set = new Set(Array.isArray(state.data.deletedIds) ? state.data.deletedIds : []);
+            if (removeFlag) set.delete(id);
+            else if (id) set.add(id);
+            state.data.deletedIds = Array.from(set).slice(-300);
+        }
+
+        function purgeIdFromLocalCaches(stateKey, id) {
+            state.data[stateKey] = (state.data[stateKey] || []).filter((x) => x && x.id !== id);
+            if (stateKey === "portfolio") {
+                cloudPortfolioDocs = cloudPortfolioDocs.filter((x) => x && x.id !== id);
+                legacyConfigPortfolio = legacyConfigPortfolio.filter((x) => x && x.id !== id);
+            } else if (stateKey === "reviews") {
+                cloudReviewsDocs = cloudReviewsDocs.filter((x) => x && x.id !== id);
+                legacyConfigReviews = legacyConfigReviews.filter((x) => x && x.id !== id);
+            } else if (stateKey === "partners") {
+                cloudPartnersDocs = cloudPartnersDocs.filter((x) => x && x.id !== id);
+                legacyConfigPartners = legacyConfigPartners.filter((x) => x && x.id !== id);
+            } else if (stateKey === "trainingPlaces") {
+                cloudTrainingDocs = cloudTrainingDocs.filter((x) => x && x.id !== id);
+                legacyConfigTraining = legacyConfigTraining.filter((x) => x && x.id !== id);
+            } else if (stateKey === "bookings") {
+                cloudBookingsDocs = cloudBookingsDocs.filter((x) => x && x.id !== id);
+            } else if (stateKey === "contracts") {
+                cloudContractsDocs = cloudContractsDocs.filter((x) => x && x.id !== id);
+            } else if (stateKey === "customPitches") {
+                cloudPitchesDocs = cloudPitchesDocs.filter((x) => x && x.id !== id);
+                legacyConfigPitches = legacyConfigPitches.filter((x) => x && x.id !== id);
+            } else if (stateKey === "callSheets") {
+                cloudCallSheetsDocs = cloudCallSheetsDocs.filter((x) => x && x.id !== id);
+                legacyConfigCallSheets = legacyConfigCallSheets.filter((x) => x && x.id !== id);
+            } else if (stateKey === "storyboards") {
+                cloudStoryboardsDocs = cloudStoryboardsDocs.filter((x) => x && x.id !== id);
+                legacyConfigStoryboards = legacyConfigStoryboards.filter((x) => x && x.id !== id);
+            } else if (stateKey === "briefRequests") {
+                cloudBriefsDocs = cloudBriefsDocs.filter((x) => x && x.id !== id);
+                legacyConfigBriefs = legacyConfigBriefs.filter((x) => x && x.id !== id);
+            } else if (stateKey === "referrals") {
+                cloudReferralsDocs = cloudReferralsDocs.filter((x) => x && x.id !== id);
+                legacyConfigReferrals = legacyConfigReferrals.filter((x) => x && x.id !== id);
+            } else if (stateKey === "deliveries") {
+                cloudDeliveriesDocs = cloudDeliveriesDocs.filter((x) => x && x.id !== id);
+                legacyConfigDeliveries = legacyConfigDeliveries.filter((x) => x && x.id !== id);
+            }
             safeCacheSave(state.data);
+        }
+
+        async function removeCollectionDoc(collectionName, stateKey, id) {
             const hasRealAuth = Boolean(auth && auth.currentUser);
+            purgeIdFromLocalCaches(stateKey, id);
+            trackDeletedId(id, false);
+            safeCacheSave(state.data);
             try {
                 if (isFirebaseReady && db && hasRealAuth) {
                     await deleteDoc(doc(db, collectionName, id));
-                    showToast(state.lang === "ar" ? "تم الحذف من Firebase ✓" : "Deleted from Firebase ✓");
+                    // Also remove stale legacy copy inside main_config if present
+                    if (["portfolio", "reviews", "partners", "trainingPlaces"].includes(stateKey)) {
+                        const patch = { deletedIds: state.data.deletedIds };
+                        const legacyArr = stateKey === "portfolio" ? legacyConfigPortfolio
+                            : stateKey === "reviews" ? legacyConfigReviews
+                            : stateKey === "partners" ? legacyConfigPartners
+                            : legacyConfigTraining;
+                        patch[stateKey] = legacyArr.length ? legacyArr : deleteField();
+                        await setDoc(doc(db, "ashour_school", "main_config"), patch, { merge: true }).catch(() => {});
+                    } else {
+                        await setDoc(doc(db, "ashour_school", "main_config"), { deletedIds: state.data.deletedIds }, { merge: true }).catch(() => {});
+                    }
+                    showToast(state.lang === "ar" ? "تم الحذف نهائياً من Firebase ✓" : "Deleted from Firebase ✓");
                 } else {
-                    showToast(state.lang === "ar" ? "تم الحذف في المعاينة فقط (سجّل دخول الأدمن للحذف من Firebase)" : "Deleted in preview only (Admin login required)");
+                    showToast("⚠️ سجّل دخول الأدمن أولاً ليتم الحذف من السحابة");
                 }
             } catch (err) {
-                console.warn(`${collectionName} delete skipped:`, err?.message || err);
-                showToast(state.lang === "ar" ? "تم الحذف محلياً (يتطلب تسجيل دخول الأدمن)" : "Deleted locally");
+                console.error(`${collectionName} delete failed:`, err);
+                showToast(`⚠️ تعذر الحذف من Firebase: ${err?.code || err?.message || "تحقق من الصلاحيات"}`);
             }
         }
 
@@ -4494,15 +4743,17 @@
             }
         }
 
-        function mergeCloudAndLegacy(cloudArr, legacyArr, fallbackArr) {
+        function mergeCloudAndLegacy(cloudArr, legacyArr, fallbackArr, hasCloudLoaded = false) {
             const map = new Map();
+            const deletedSet = new Set(Array.isArray(state.data?.deletedIds) ? state.data.deletedIds : []);
             (legacyArr || []).forEach((item) => {
-                if (item && item.id) map.set(item.id, item);
+                if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
             });
             (cloudArr || []).forEach((item) => {
-                if (item && item.id) map.set(item.id, item);
+                if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
             });
             const combined = Array.from(map.values()).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+            if (hasCloudLoaded) return combined;
             return combined.length ? combined : (fallbackArr || []);
         }
 
@@ -4540,6 +4791,7 @@
                     if (contractsUnsubscribe) { contractsUnsubscribe(); contractsUnsubscribe = null; }
                     if (user && db) {
                         bookingsUnsubscribe = onSnapshot(collection(db, "ashour_bookings"), (snap) => {
+                            hasCloudBookingsLoaded = true;
                             cloudBookingsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                             state.data.bookings = cloudBookingsDocs;
                             safeCacheSave(state.data);
@@ -4548,6 +4800,7 @@
             renderAdminBusyDates();
                         }, (err) => console.warn("Bookings listener:", err));
                         contractsUnsubscribe = onSnapshot(collection(db, "ashour_contracts"), (snap) => {
+                            hasCloudContractsLoaded = true;
                             cloudContractsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                             state.data.contracts = cloudContractsDocs;
                             safeCacheSave(state.data);
@@ -4562,16 +4815,16 @@
                 onSnapshot(doc(db, "ashour_school", "main_config"), (snap) => {
                     if (!snap.exists()) return;
                     const remote = snap.data();
-                    if (Array.isArray(remote.portfolio) && remote.portfolio.length) legacyConfigPortfolio = remote.portfolio;
-                    if (Array.isArray(remote.reviews) && remote.reviews.length) legacyConfigReviews = remote.reviews;
-                    if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
-                    if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
-                    if (Array.isArray(remote.customPitches) && remote.customPitches.length) legacyConfigPitches = remote.customPitches;
-                    if (Array.isArray(remote.callSheets) && remote.callSheets.length) legacyConfigCallSheets = remote.callSheets;
-                    if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
-                    if (Array.isArray(remote.briefRequests) && remote.briefRequests.length) legacyConfigBriefs = remote.briefRequests;
-                    if (Array.isArray(remote.referrals) && remote.referrals.length) legacyConfigReferrals = remote.referrals;
-                    if (Array.isArray(remote.deliveries) && remote.deliveries.length) legacyConfigDeliveries = remote.deliveries;
+                    legacyConfigPortfolio = Array.isArray(remote.portfolio) ? remote.portfolio : [];
+                    legacyConfigReviews = Array.isArray(remote.reviews) ? remote.reviews : [];
+                    legacyConfigPartners = Array.isArray(remote.partners) ? remote.partners : [];
+                    legacyConfigTraining = Array.isArray(remote.trainingPlaces) ? remote.trainingPlaces : [];
+                    legacyConfigPitches = Array.isArray(remote.customPitches) ? remote.customPitches : [];
+                    legacyConfigCallSheets = Array.isArray(remote.callSheets) ? remote.callSheets : [];
+                    legacyConfigStoryboards = Array.isArray(remote.storyboards) ? remote.storyboards : [];
+                    legacyConfigBriefs = Array.isArray(remote.briefRequests) ? remote.briefRequests : [];
+                    legacyConfigReferrals = Array.isArray(remote.referrals) ? remote.referrals : [];
+                    legacyConfigDeliveries = Array.isArray(remote.deliveries) ? remote.deliveries : [];
 
                     const merged = {
                         ...DEFAULT_DATA,
@@ -4581,18 +4834,18 @@
                         aboutBioAr: remote.aboutBioAr || remote.about?.bioAr || DEFAULT_DATA.aboutBioAr,
                         aboutBioEn: remote.aboutBioEn || remote.about?.bioEn || DEFAULT_DATA.aboutBioEn,
                         aboutAvatar: remote.aboutAvatar || remote.about?.avatar || DEFAULT_DATA.aboutAvatar,
-                        portfolio: mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio),
-                        reviews: mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews),
-                        partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
-                        trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces),
-                        bookings: cloudBookingsDocs.length ? cloudBookingsDocs : (state.data.bookings || []),
-                        contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || []),
-                        customPitches: mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches),
-                        callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets),
-                        storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards),
-                        briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests),
-                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals),
-                        deliveries: mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries)
+                        portfolio: mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio, hasCloudPortfolioLoaded),
+                        reviews: mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews, hasCloudReviewsLoaded),
+                        partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners, hasCloudPartnersLoaded),
+                        trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces, hasCloudTrainingLoaded),
+                        bookings: hasCloudBookingsLoaded ? cloudBookingsDocs : (state.data.bookings || []),
+                        contracts: hasCloudContractsLoaded ? cloudContractsDocs : (state.data.contracts || []),
+                        customPitches: mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches, hasCloudPitchesLoaded),
+                        callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets, hasCloudCallSheetsLoaded),
+                        storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards, hasCloudStoryboardsLoaded),
+                        briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests, hasCloudBriefsLoaded),
+                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals, hasCloudReferralsLoaded),
+                        deliveries: mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries, hasCloudDeliveriesLoaded)
                     };
                     state.data = merged;
                     safeCacheSave(state.data);
@@ -4605,7 +4858,7 @@
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
                     hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
-                    state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
+                    state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio, hasCloudPortfolioLoaded);
                     safeCacheSave(state.data);
                     renderPortfolio();
                     populateAdminLists();
@@ -4614,7 +4867,7 @@
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
                     hasCloudReviewsLoaded = true;
                     cloudReviewsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews);
+                    state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews, hasCloudReviewsLoaded);
                     safeCacheSave(state.data);
                     renderReviews();
                     populateAdminLists();
@@ -4624,7 +4877,7 @@
                 onSnapshot(collection(db, "ashour_partners"), (snap) => {
                     hasCloudPartnersLoaded = true;
                     cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners);
+                    state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners, hasCloudPartnersLoaded);
                     safeCacheSave(state.data);
                     renderPartners();
                     populateAdminLists();
@@ -4633,7 +4886,7 @@
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
                     hasCloudTrainingLoaded = true;
                     cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces);
+                    state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces, hasCloudTrainingLoaded);
                     safeCacheSave(state.data);
                     renderTrainingShowcase();
                     populateAdminLists();
@@ -4642,7 +4895,7 @@
                 onSnapshot(collection(db, "ashour_pitches"), (snap) => {
                     hasCloudPitchesLoaded = true;
                     cloudPitchesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches);
+                    state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches, hasCloudPitchesLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
@@ -4651,7 +4904,7 @@
                 onSnapshot(collection(db, "ashour_callsheets"), (snap) => {
                     hasCloudCallSheetsLoaded = true;
                     cloudCallSheetsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets);
+                    state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets, hasCloudCallSheetsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
@@ -4660,7 +4913,7 @@
                 onSnapshot(collection(db, "ashour_storyboards"), (snap) => {
                     hasCloudStoryboardsLoaded = true;
                     cloudStoryboardsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards);
+                    state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards, hasCloudStoryboardsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
@@ -4669,7 +4922,7 @@
                 onSnapshot(collection(db, "ashour_briefs"), (snap) => {
                     hasCloudBriefsLoaded = true;
                     cloudBriefsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests);
+                    state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests, hasCloudBriefsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
@@ -4678,7 +4931,7 @@
                 onSnapshot(collection(db, "ashour_referrals"), (snap) => {
                     hasCloudReferralsLoaded = true;
                     cloudReferralsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.referrals = mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals);
+                    state.data.referrals = mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals, hasCloudReferralsLoaded);
                     safeCacheSave(state.data);
                     if (typeof renderReferralWelcomeBanner === "function") renderReferralWelcomeBanner();
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
@@ -4688,7 +4941,7 @@
                 onSnapshot(collection(db, "ashour_deliveries"), (snap) => {
                     hasCloudDeliveriesLoaded = true;
                     cloudDeliveriesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries);
+                    state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries, hasCloudDeliveriesLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
@@ -5492,7 +5745,7 @@
             setV("adm-showreel-chapters", chs.map((c) => `${c.time || "00:00"} | ${c.labelAr || c.labelEn || ""}`).join("\n"));
             const aic = state.data.aiConfig || DEFAULT_DATA.aiConfig;
             setV("adm-ai-welcome", aic.welcomeAr || "");
-            setV("adm-ai-apikey", aic.apiKey || "");
+            // apiKey intentionally excluded from public config
             populateWorkshopAdminInputs();
         }
 
@@ -6462,7 +6715,7 @@
             populateAdminLists();
         };
         window.deleteBookingFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف طلب الحجز هذا؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف طلب الحجز هذا؟"))) return;
             await removeCollectionDoc("ashour_bookings", "bookings", id);
             populateAdminLists();
         };
@@ -6609,7 +6862,7 @@
             state.data.aiConfig = {
                 ...(state.data.aiConfig || DEFAULT_DATA.aiConfig),
                 welcomeAr: (document.getElementById("adm-ai-welcome")?.value || "").trim() || DEFAULT_DATA.aiConfig.welcomeAr,
-                apiKey: (document.getElementById("adm-ai-apikey")?.value || "").trim()
+                
             };
             await persistSiteConfig();
             renderAllSections();
@@ -6727,7 +6980,7 @@
             if (!toAdd.length) return showToast("ارفع صورة أو أدخل رابطاً واحداً على الأقل");
             const existingUrls = new Set((state.data.portfolio || []).filter((x) => (x.folderAr || "").trim() === folderAr).map((x) => x.url));
             const dupCount = toAdd.filter((x) => existingUrls.has(x.url)).length;
-            if (dupCount > 0 && !confirm(`تنبيه: يوجد ${dupCount} رابط مكرر بالفعل داخل نفس الفولدر. هل تريد المتابعة؟`)) { hideUploadProgress(); return; }
+            if (dupCount > 0 && !(await ashourConfirm(`تنبيه: يوجد ${dupCount} رابط مكرر بالفعل داخل نفس الفولدر. هل تريد المتابعة؟`))) { hideUploadProgress(); return; }
             for (const it of toAdd) await saveCollectionDoc("ashour_portfolio_items", "portfolio", it, true);
             hideUploadProgress();
             ["adm-pf-cover-file", "adm-pf-cover-url", "adm-pf-files", "adm-pf-folder-files", "adm-pf-photo-bulk", "adm-pf-video-bulk"].forEach((id) => {
@@ -6774,7 +7027,7 @@
             const sf = mode === "sub" ? f.subfoldersList[sfIdx] : null;
             const targetItems = mode === "sub" ? (sf?.items || []) : f.items;
             const label = mode === "sub" ? `الساب فولدر "${sf?.subfolderAr}"` : `الفولدر "${f.folderAr}" بالكامل`;
-            if (!confirm(`هل أنت متأكد من حذف ${label} وجميع العناصر بداخله (${targetItems.length} عنصر)؟`)) return;
+            if (!(await ashourConfirm(`هل أنت متأكد من حذف ${label} وجميع العناصر بداخله (${targetItems.length} عنصر)؟`))) return;
             for (const it of targetItems) {
                 await removeCollectionDoc("ashour_portfolio_items", "portfolio", it.id);
             }
@@ -6953,7 +7206,7 @@
             renderPortfolio();
             populateAdminLists();
         };
-        window.deletePortfolioItem = async (id) => { if (!confirm("هل تريد حذف هذا العنصر من المعرض؟")) return; await removeCollectionDoc("ashour_portfolio_items", "portfolio", id); renderPortfolio(); populateAdminLists(); };
+        window.deletePortfolioItem = async (id) => { if (!(await ashourConfirm("هل تريد حذف هذا العنصر من المعرض؟"))) return; await removeCollectionDoc("ashour_portfolio_items", "portfolio", id); renderPortfolio(); populateAdminLists(); };
 
         window.addReviewFromAdmin = async () => {
             const category = document.getElementById("adm-rev-category").value || "clients";
@@ -7111,7 +7364,7 @@
         };
 
         window.deleteReviewFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذا الفيدباك؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذا الفيدباك؟"))) return;
             await removeCollectionDoc("ashour_reviews", "reviews", id);
             renderReviews();
             populateAdminLists();
@@ -7184,7 +7437,7 @@
             window.closeCmsDrawer("partners");
             populateAdminLists();
         };
-        window.deletePartnerFromAdmin = async (id) => { if (!confirm("هل تريد حذف شريك النجاح هذا؟")) return; await removeCollectionDoc("ashour_partners", "partners", id); renderPartners(); populateAdminLists(); };
+        window.deletePartnerFromAdmin = async (id) => { if (!(await ashourConfirm("هل تريد حذف شريك النجاح هذا؟"))) return; await removeCollectionDoc("ashour_partners", "partners", id); renderPartners(); populateAdminLists(); };
         window.movePartnerOrder = async (id, dir) => {
             const list = getSortedPartners();
             const idx = list.findIndex((x) => x.id === id);
@@ -7217,7 +7470,7 @@
             renderTrainingShowcase();
             populateAdminLists();
         };
-        window.deleteTrainingPlaceFromAdmin = async (id) => { if (!confirm("هل تريد حذف مكان التدريب هذا؟")) return; await removeCollectionDoc("ashour_training_places", "trainingPlaces", id); renderTrainingShowcase(); populateAdminLists(); };
+        window.deleteTrainingPlaceFromAdmin = async (id) => { if (!(await ashourConfirm("هل تريد حذف مكان التدريب هذا؟"))) return; await removeCollectionDoc("ashour_training_places", "trainingPlaces", id); renderTrainingShowcase(); populateAdminLists(); };
         window.moveTrainingOrder = async (id, dir) => {
             const list = getSortedTrainingPlaces();
             const idx = list.findIndex((x) => x.id === id);
@@ -7482,7 +7735,7 @@
         };
 
         window.deleteContractFromAdmin = async (id) => {
-            if (!confirm("هل أنت متأكد من حذف هذه الاتفاقية؟")) return;
+            if (!(await ashourConfirm("هل أنت متأكد من حذف هذه الاتفاقية؟"))) return;
             await removeCollectionDoc("ashour_contracts", "contracts", id);
             populateAdminLists();
         };
@@ -8105,7 +8358,7 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (!parsed || typeof parsed !== "object") throw new Error("Invalid");
-                    if (!confirm("هل تريد استرجاع هذه النسخة الاحتياطية وتحديث البيانات؟")) return;
+                    if (!(await ashourConfirm("هل تريد استرجاع هذه النسخة الاحتياطية وتحديث البيانات؟"))) return;
                     state.data = { ...DEFAULT_DATA, ...parsed };
                     safeCacheSave(state.data);
                     await persistSiteConfig(true);
@@ -8207,7 +8460,7 @@
 
         window.bulkDeletePortfolioItems = async () => {
             if (!state.selectedPfIds.length) return;
-            if (!confirm(`هل أنت متأكد من حذف ${state.selectedPfIds.length} عنصر محدد؟`)) return;
+            if (!(await ashourConfirm(`هل أنت متأكد من حذف ${state.selectedPfIds.length} عنصر محدد؟`))) return;
             for (const id of [...state.selectedPfIds]) {
                 await removeCollectionDoc("ashour_portfolio_items", "portfolio", id);
             }
@@ -9139,7 +9392,7 @@ ${url.toString()}`;
         };
 
         window.deleteCustomGovernorateFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذه المحافظة من الخريطة؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذه المحافظة من الخريطة؟"))) return;
             state.data.customMapNodes = (state.data.customMapNodes || []).filter((n) => n.id !== id);
             if (state.data.egyptMapPins && state.data.egyptMapPins[id]) {
                 const copyPins = { ...state.data.egyptMapPins };
@@ -9287,7 +9540,7 @@ ${url.toString()}`;
         };
 
         window.deleteCustomPitchFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذا العرض المخصص؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذا العرض المخصص؟"))) return;
             await deleteShareableDoc("ashour_pitches", "customPitches", id);
             renderAdminPitchesList();
             showToast("تم حذف العرض المخصص ✓");
@@ -9523,7 +9776,7 @@ ${url.toString()}`;
         };
 
         window.deleteCallSheetFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذا الكول شيت؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذا الكول شيت؟"))) return;
             await deleteShareableDoc("ashour_callsheets", "callSheets", id);
             renderAdminCallSheetsList();
             showToast("تم حذف الكول شيت ✓");
@@ -10410,7 +10663,7 @@ ${url.toString()}`;
         };
 
         window.deleteStoryboardFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذا الستوري بورد؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذا الستوري بورد؟"))) return;
             await deleteShareableDoc("ashour_storyboards", "storyboards", id);
             renderAdminStoryboardsList();
             showToast("تم حذف الستوري بورد ✓");
@@ -10890,7 +11143,7 @@ ${url.toString()}`;
         };
 
         window.deleteReferralFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف رابط الترشيح؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف رابط الترشيح؟"))) return;
             await deleteShareableDoc("ashour_referrals", "referrals", id);
             renderAdminReferralsList();
             showToast("تم حذف رابط الترشيح ✓");
@@ -11095,7 +11348,7 @@ ${url.toString()}`;
         };
 
         window.deletePublishedQa = async (id) => {
-            if (!confirm("هل تريد حذف هذا السؤال من الحائط؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذا السؤال من الحائط؟"))) return;
             state.data.qaWall = (state.data.qaWall || []).filter((x) => x.id !== id);
             await persistSiteConfig();
             renderPublicQaWall();
@@ -11901,7 +12154,7 @@ ${url.toString()}`;
         };
 
         window.deleteEpisodeFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف هذه الحلقة؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذه الحلقة؟"))) return;
             state.data.episodes = getSortedEpisodes().filter((x) => x.id !== id);
             await persistSiteConfig();
             renderEpisodesHub();
@@ -11943,12 +12196,15 @@ ${url.toString()}`;
         }
 
         async function deleteShareableDoc(collectionName, stateKey, id) {
-            state.data[stateKey] = (state.data[stateKey] || []).filter((x) => x.id !== id);
+            purgeIdFromLocalCaches(stateKey, id);
+            trackDeletedId(id, false);
             safeCacheSave(state.data);
             const hasRealAuth = Boolean(auth && auth.currentUser);
             if (isFirebaseReady && db && hasRealAuth) {
-                try { await deleteDoc(doc(db, collectionName, id)); } catch (e) {}
-                try { await persistSiteConfig(true); } catch (e) {}
+                try { await deleteDoc(doc(db, collectionName, id)); } catch (e) { console.warn("deleteShareableDoc:", e); }
+                try { await persistSiteConfig(true); } catch (e) { console.warn("persist after delete:", e); }
+            } else {
+                showToast("⚠️ سجّل دخول الأدمن ليتم الحذف من السحابة");
             }
         }
 
@@ -12392,14 +12648,14 @@ ${url.toString()}`;
         };
 
         window.deleteBriefRequestFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف رابط البريف هذا؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف رابط البريف هذا؟"))) return;
             await deleteShareableDoc("ashour_briefs", "briefRequests", id);
             renderAdminBriefsTab();
             showToast("تم حذف الرابط ✓");
         };
 
         window.deleteBriefSubmissionFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف بيانات العميل هذه؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف بيانات العميل هذه؟"))) return;
             await removeCollectionDoc("ashour_bookings", "bookings", id);
             renderAdminBriefsTab();
         };
@@ -12571,7 +12827,7 @@ ${url.toString()}`;
         };
 
         window.deleteDeliveryFromAdmin = async (id) => {
-            if (!confirm("هل تريد حذف رابط التسليم هذا؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف رابط التسليم هذا؟"))) return;
             await deleteShareableDoc("ashour_deliveries", "deliveries", id);
             renderAdminDeliveriesTab();
             showToast("تم حذف رابط التسليم ✓");
@@ -12655,7 +12911,7 @@ ${url.toString()}`;
         };
 
         window.deleteManualFinanceEntry = async (id) => {
-            if (!confirm("هل تريد حذف هذه العملية؟")) return;
+            if (!(await ashourConfirm("هل تريد حذف هذه العملية؟"))) return;
             state.data.financeEntries = (state.data.financeEntries || []).filter((x) => x.id !== id);
             await persistSiteConfig(true);
             renderAdminFinanceTab();
@@ -13427,20 +13683,38 @@ ${url.toString()}`;
             renderAdminArchiveAndTrash();
             showToast("تم النقل إلى سلة المهملات (يُحفظ 30 يوماً)");
         };
+        const SHAREABLE_COLS = new Set(["ashour_pitches", "ashour_callsheets", "ashour_storyboards", "ashour_briefs", "ashour_referrals", "ashour_deliveries"]);
         window.restoreFromRecycleBin = async (idx) => {
             const bin = getRecycleBinList();
             const [item] = bin.splice(idx, 1);
             if (!item) return;
             const col = item._binCol, key = item._binKey;
             delete item._binCol; delete item._binKey; delete item.deletedAt;
-            await saveCollectionDoc(col, key, item, true);
-            await persistSiteConfig(true);
+            trackDeletedId(item.id, true);
+            if (SHAREABLE_COLS.has(col)) {
+                await saveShareableDoc(col, key, item, true);
+            } else if (col === "main_config_array") {
+                state.data[key] = [item, ...(state.data[key] || [])];
+                await persistSiteConfig(true);
+            } else {
+                await saveCollectionDoc(col, key, item, true);
+                await persistSiteConfig(true);
+            }
             populateAdminLists();
             renderAdminArchiveAndTrash();
             showToast("تم الاسترجاع بنجاح ✓");
         };
+        window.permanentlyDeleteBinItem = async (idx) => {
+            if (!(await ashourConfirm("هل تريد حذف هذا العنصر نهائياً من السلة؟ لا يمكن التراجع."))) return;
+            const bin = getRecycleBinList();
+            bin.splice(idx, 1);
+            state.data.recycleBin = bin;
+            await persistSiteConfig(true);
+            renderAdminArchiveAndTrash();
+            showToast("تم الحذف النهائي ✓");
+        };
         window.emptyRecycleBin = async () => {
-            if (!confirm("هل تريد تفريغ سلة المهملات نهائياً؟")) return;
+            if (!(await ashourConfirm("هل تريد تفريغ سلة المهملات نهائياً؟"))) return;
             state.data.recycleBin = [];
             await persistSiteConfig(true);
             renderAdminArchiveAndTrash();
@@ -13462,7 +13736,7 @@ ${url.toString()}`;
             if (binBox) {
                 const bin = getRecycleBinList();
                 binBox.innerHTML = bin.length
-                    ? bin.map((b, i) => `<div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2"><span>${escHtml(b.clientName || b.name || b.projectTitle || b.titleAr || b.id)}</span><button type="button" onclick="restoreFromRecycleBin(${i})" class="px-2.5 py-1 rounded-lg bg-emerald-600/35 text-emerald-200 font-black">استرجاع</button></div>`).join("")
+                    ? bin.map((b, i) => `<div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2"><div class="min-w-0 truncate"><span>${escHtml(b.clientName || b.name || b.client || b.projectTitle || b.titleAr || b.id)}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" onclick="restoreFromRecycleBin(${i})" class="px-2.5 py-1 rounded-lg bg-emerald-600/35 hover:bg-emerald-600/55 text-emerald-200 font-black">استرجاع</button><button type="button" onclick="permanentlyDeleteBinItem(${i})" class="px-2 py-1 rounded-lg bg-rose-600/25 hover:bg-rose-600/45 text-rose-300 font-bold" title="حذف نهائي">✕</button></div></div>`).join("")
                     : `<p class="text-slate-400">سلة المهملات فارغة.</p>`;
             }
         }
@@ -13521,11 +13795,8 @@ ${url.toString()}`;
                     ? kb.map((item, i) => `<div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start justify-between gap-2 text-xs"><div><div class="font-black text-cyan-300">${escHtml(item.q)}</div><div class="text-slate-200 mt-0.5">${escHtml(item.a)}</div></div><button type="button" onclick="deleteAiKnowledgeRule(${i})" class="px-2.5 py-1 rounded-lg bg-rose-600/25 text-rose-300 font-bold shrink-0">حذف</button></div>`).join("")
                     : `<p class="text-xs text-slate-400">لم تُضف إجابات مخصصة بعد — أضف أول سؤال وإجابة بالأعلى لتدريب المساعد الذكي.</p>`;
             }
-            const tg = state.data.telegramConfig || {};
-            const tokEl = document.getElementById("adm-tg-token");
-            const cidEl = document.getElementById("adm-tg-chatid");
-            if (tokEl && !tokEl.value) tokEl.value = tg.token || "";
-            if (cidEl && !cidEl.value) cidEl.value = tg.chatId || "";
+            const pxEl = document.getElementById("adm-tg-proxy");
+            if (pxEl && !pxEl.value) pxEl.value = state.data.telegramProxyUrl || "";
         }
         window.addAiKnowledgeRule = async () => {
             const q = (document.getElementById("adm-aikb-q")?.value || "").trim();
@@ -14132,6 +14403,678 @@ ${url.toString()}`;
                 }, () => {});
             } catch {}
         }
+
+
+        // =========================================================
+        // V20 FINAL ENGINE:
+        // 1) Custom Async Confirm Modal (Works on Mobile / PWA / Desktop)
+        // 2) Enhanced Finance: Annual Income + 12-Month Strip + Edit/Add Payment Modal + Real .xlsx Excel Export (SheetJS)
+        // 3) Full Smart Assistant Control Center (Name, FAB Label, Welcome, Fallback, 5 Editable Core Replies, Edit Custom Rules, Live Tester)
+        // 4) Recycle-Bin + 6s Undo on Shareable & Finance Deletes
+        // 5) Final window.* Pointer Sync & Auto Tab Refresh
+        // =========================================================
+
+        window.ashourConfirm = (message, okText = "نعم، متابعة") => {
+            return new Promise((resolve) => {
+                const modal = document.getElementById("ashour-confirm-modal");
+                const msgEl = document.getElementById("ashour-confirm-msg");
+                const okBtn = document.getElementById("ashour-confirm-ok");
+                const cancelBtn = document.getElementById("ashour-confirm-cancel");
+                if (!modal || !msgEl || !okBtn || !cancelBtn) {
+                    resolve(true);
+                    return;
+                }
+                msgEl.textContent = message;
+                okBtn.textContent = okText;
+                modal.classList.remove("hidden");
+                const cleanup = (val) => {
+                    modal.classList.add("hidden");
+                    okBtn.onclick = null;
+                    cancelBtn.onclick = null;
+                    modal.onclick = null;
+                    document.removeEventListener("keydown", onKey);
+                    resolve(val);
+                };
+                const onKey = (e) => {
+                    if (e.key === "Escape") cleanup(false);
+                    else if (e.key === "Enter") cleanup(true);
+                };
+                okBtn.onclick = () => cleanup(true);
+                cancelBtn.onclick = () => cleanup(false);
+                modal.onclick = (e) => { if (e.target === modal) cleanup(false); };
+                document.addEventListener("keydown", onKey);
+            });
+        };
+
+        // Also hook remaining shareable + manual finance deletes into Recycle Bin + 6s Undo Toast
+        [
+            ["deleteCustomPitchFromAdmin", "ashour_pitches", "customPitches"],
+            ["deleteCallSheetFromAdmin", "ashour_callsheets", "callSheets"],
+            ["deleteStoryboardFromAdmin", "ashour_storyboards", "storyboards"],
+            ["deleteReferralFromAdmin", "ashour_referrals", "referrals"],
+            ["deleteBriefRequestFromAdmin", "ashour_briefs", "briefRequests"],
+            ["deleteManualFinanceEntry", "main_config_array", "financeEntries"]
+        ].forEach(([fnName, col, key]) => {
+            const origFn = window[fnName];
+            if (typeof origFn === "function") {
+                window[fnName] = async (id) => {
+                    const snapshot = (state.data[key] || []).find((x) => x.id === id);
+                    const res = await origFn(id);
+                    const stillExists = (state.data[key] || []).some((x) => x.id === id);
+                    if (snapshot && !stillExists) {
+                        const bin = getRecycleBinList();
+                        bin.unshift({ ...snapshot, _binCol: col, _binKey: key, deletedAt: Date.now() });
+                        state.data.recycleBin = bin;
+                        await persistSiteConfig(true);
+                        renderAdminArchiveAndTrash();
+                        showUndoDeleteToast("تم الحذف ونقله للسلة (30 يوم)");
+                    }
+                    return res;
+                };
+            }
+        });
+
+        // === FINANCE V20: Annual Income + 12-Month Breakdown + Edit/Add Payment + Multi-Sheet .xlsx Excel Export ===
+        const MONTH_NAMES_AR = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+
+        function getUnifiedFinanceRows() {
+            const rows = [];
+            (state.data.contracts || []).filter((c) => !c.archived).forEach((c) => {
+                const total = parseAmountNum(c.price);
+                if (total <= 0) return;
+                const paid = c.fullyPaid ? total : (c.status === "signed" ? parseAmountNum(c.deposit) : parseAmountNum(c.paidExtra || 0));
+                const exp = Number(c.expense) || 0;
+                const dt = c.shootDate && /^\d{4}-\d{2}-\d{2}/.test(c.shootDate)
+                    ? c.shootDate.slice(0, 10)
+                    : (c.createdAt ? new Date(c.createdAt).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
+                rows.push({
+                    id: c.id,
+                    client: `${c.clientName || ""} — ${c.projectTitle || ""}`.trim(),
+                    total,
+                    paid: Math.min(paid, total),
+                    expense: exp,
+                    date: dt,
+                    note: c.delivery || "",
+                    isContract: true
+                });
+            });
+            (state.data.financeEntries || []).forEach((f) => {
+                const total = Number(f.total) || 0;
+                const paid = Number(f.paid) || 0;
+                rows.push({
+                    id: f.id,
+                    client: f.client || "",
+                    total,
+                    paid,
+                    expense: Number(f.expense) || 0,
+                    date: f.date || (f.createdAt ? new Date(f.createdAt).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10)),
+                    note: f.note || "",
+                    isContract: false
+                });
+            });
+            rows.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+            return rows;
+        }
+
+        window.openQuickAddIncomeFocus = () => {
+            const box = document.getElementById("adm-fin-add-box");
+            box?.scrollIntoView({ behavior: "smooth", block: "center" });
+            setTimeout(() => document.getElementById("adm-fin-client")?.focus(), 250);
+        };
+
+        window.addManualFinanceEntry = async () => {
+            const client = (document.getElementById("adm-fin-client")?.value || "").trim();
+            const total = Number(document.getElementById("adm-fin-total")?.value || 0);
+            const rawPaid = document.getElementById("adm-fin-paid")?.value;
+            const autoPaid = Boolean(document.getElementById("adm-fin-auto-paid")?.checked);
+            const paid = (rawPaid === "" || rawPaid === undefined || rawPaid === null) ? (autoPaid ? total : 0) : Number(rawPaid);
+            const expense = Number(document.getElementById("adm-fin-exp")?.value || 0);
+            const date = (document.getElementById("adm-fin-date")?.value || "").trim() || new Date().toISOString().slice(0, 10);
+            const note = (document.getElementById("adm-fin-note")?.value || "").trim();
+            if (!client || total <= 0) return showToast("أدخل اسم العميل / المصدر والإجمالي أولاً");
+            const entry = { id: "FIN-" + Date.now(), client, total, paid, expense, date, note, createdAt: Date.now() };
+            state.data.financeEntries = [entry, ...(state.data.financeEntries || [])];
+            await persistSiteConfig(true);
+            ["adm-fin-client", "adm-fin-total", "adm-fin-paid", "adm-fin-exp", "adm-fin-note"].forEach((elId) => {
+                const el = document.getElementById(elId);
+                if (el) el.value = "";
+            });
+            renderAdminFinanceTab();
+            showToast("تمت إضافة الدخل وتحديث الإجمالي والسنوي ✓");
+        };
+
+        window.openFinEditModal = (id, isContract) => {
+            const rows = getUnifiedFinanceRows();
+            const r = rows.find((x) => x.id === id && Boolean(x.isContract) === Boolean(isContract));
+            if (!r) return;
+            document.getElementById("fin-edit-id").value = r.id;
+            document.getElementById("fin-edit-is-contract").value = r.isContract ? "1" : "0";
+            document.getElementById("fin-edit-title").textContent = r.isContract ? "✏️ تعديل دفعة / مصاريف عقد" : "✏️ تعديل أو زيادة العملية المالية";
+            document.getElementById("fin-edit-client").value = r.client;
+            document.getElementById("fin-edit-client").disabled = r.isContract;
+            document.getElementById("fin-edit-total").value = r.total;
+            document.getElementById("fin-edit-paid").value = r.paid;
+            document.getElementById("fin-edit-exp").value = r.expense || 0;
+            document.getElementById("fin-edit-date").value = r.date || "";
+            document.getElementById("fin-edit-note").value = r.note || "";
+            document.getElementById("fin-edit-add-pay").value = "";
+            document.getElementById("admin-fin-edit-modal")?.classList.remove("hidden");
+        };
+        window.closeFinEditModal = () => document.getElementById("admin-fin-edit-modal")?.classList.add("hidden");
+        window.applyQuickAddPaymentInModal = () => {
+            const addVal = Number(document.getElementById("fin-edit-add-pay")?.value || 0);
+            if (!addVal) return;
+            const paidEl = document.getElementById("fin-edit-paid");
+            const cur = Number(paidEl?.value || 0);
+            if (paidEl) paidEl.value = String(cur + addVal);
+            document.getElementById("fin-edit-add-pay").value = "";
+            showToast(`تمت إضافة ${addVal.toLocaleString("en-US")} ج.م للمدفوع — اضغط حفظ ✓`);
+        };
+        window.saveFinEditModal = async () => {
+            const id = document.getElementById("fin-edit-id").value;
+            const isContract = document.getElementById("fin-edit-is-contract").value === "1";
+            const client = document.getElementById("fin-edit-client").value.trim();
+            const total = Number(document.getElementById("fin-edit-total").value || 0);
+            const paid = Number(document.getElementById("fin-edit-paid").value || 0);
+            const expense = Number(document.getElementById("fin-edit-exp").value || 0);
+            const date = document.getElementById("fin-edit-date").value.trim();
+            const note = document.getElementById("fin-edit-note").value.trim();
+            if (isContract) {
+                const c = (state.data.contracts || []).find((x) => x.id === id);
+                if (!c) return;
+                c.price = `${total} EGP`;
+                c.deposit = `${paid} EGP`;
+                c.expense = expense;
+                c.fullyPaid = total > 0 && paid >= total;
+                if (paid > 0 && c.status !== "signed") c.paidExtra = paid;
+                await saveCollectionDoc("ashour_contracts", "contracts", c, true);
+            } else {
+                const f = (state.data.financeEntries || []).find((x) => x.id === id);
+                if (!f) return;
+                f.client = client || f.client;
+                f.total = total;
+                f.paid = paid;
+                f.expense = expense;
+                f.date = date || f.date;
+                f.note = note;
+                await persistSiteConfig(true);
+            }
+            window.closeFinEditModal();
+            renderAdminFinanceTab();
+            showToast("تم تحديث البيانات المالية بنجاح ✓");
+        };
+
+        renderAdminFinanceTab = function() {
+            const tbody = document.getElementById("adm-fin-tbody");
+            if (!tbody) return;
+            const allRows = getUnifiedFinanceRows();
+            const now = new Date();
+            const curYear = String(now.getFullYear());
+            const nowMonth = now.toISOString().slice(0, 7);
+
+            // Populate Year Filter Dropdown dynamically
+            const yearSel = document.getElementById("adm-fin-year-filter");
+            const yearsSet = new Set([curYear]);
+            allRows.forEach((r) => {
+                const y = String(r.date || "").slice(0, 4);
+                if (/^\d{4}$/.test(y)) yearsSet.add(y);
+            });
+            const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+            const selectedYear = yearSel?.value && (yearSel.value === "all" || yearsSet.has(yearSel.value)) ? yearSel.value : curYear;
+            if (yearSel) {
+                yearSel.innerHTML = sortedYears.map((y) => `<option value="${y}" class="bg-[#130d24]" ${y === selectedYear ? "selected" : ""}>${y}</option>`).join("") +
+                    `<option value="all" class="bg-[#130d24]" ${selectedYear === "all" ? "selected" : ""}>كل السنوات</option>`;
+            }
+
+            // Compute client extra expenses from clientMeta
+            let clientExtraExp = 0;
+            Object.values(state.data.clientMeta || {}).forEach((m) => {
+                (m.expenses || []).forEach((ex) => { clientExtraExp += Number(ex.amount) || 0; });
+            });
+
+            // All-time totals
+            let sumTotal = 0, sumPaid = 0, sumMonth = 0, sumRowExp = 0;
+            let yearTotal = 0, yearPaid = 0, yearExp = 0;
+            const monthlyPaid = new Array(12).fill(0);
+            const activeYearForChart = selectedYear === "all" ? curYear : selectedYear;
+
+            allRows.forEach((r) => {
+                const paidAmt = Math.max(0, Number(r.paid) || 0);
+                const totAmt = Math.max(0, Number(r.total) || 0);
+                const expAmt = Math.max(0, Number(r.expense) || 0);
+                sumTotal += totAmt;
+                sumPaid += paidAmt;
+                sumRowExp += expAmt;
+                if ((r.date || "").startsWith(nowMonth)) sumMonth += paidAmt;
+                if (selectedYear === "all" || (r.date || "").startsWith(selectedYear)) {
+                    yearTotal += totAmt;
+                    yearPaid += paidAmt;
+                    yearExp += expAmt;
+                }
+                if ((r.date || "").startsWith(activeYearForChart + "-")) {
+                    const mIdx = parseInt(String(r.date).slice(5, 7), 10) - 1;
+                    if (mIdx >= 0 && mIdx < 12) monthlyPaid[mIdx] += paidAmt;
+                }
+            });
+
+            const totalExp = sumRowExp + clientExtraExp;
+            const sumRem = Math.max(0, sumTotal - sumPaid);
+            const netAll = sumPaid - totalExp;
+            const netYear = yearPaid - yearExp;
+            const fmt = (n) => `${Math.round(n).toLocaleString("en-US")} EGP`;
+            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setT("fin-kpi-total", fmt(sumTotal));
+            setT("fin-kpi-paid", fmt(sumPaid));
+            setT("fin-kpi-rem", fmt(sumRem));
+            setT("fin-kpi-month", fmt(sumMonth));
+            setT("fin-kpi-exp", fmt(totalExp));
+            setT("fin-kpi-year-lbl", selectedYear === "all" ? "📆 إجمالي الدخل (كل السنوات)" : `📆 الدخل السنوي (${selectedYear})`);
+            setT("fin-kpi-year", fmt(yearPaid));
+            setT("fin-kpi-year-sub", `المتفق عليه للسنة: ${fmt(yearTotal)}`);
+            setT("fin-kpi-year-net", `صافي ربح السنة: ${fmt(netYear)}`);
+            const nEl = document.getElementById("fin-kpi-net");
+            if (nEl) {
+                nEl.textContent = fmt(netAll);
+                nEl.className = `sensitive-val text-2xl font-black mt-1.5 ${netAll >= 0 ? "text-emerald-200" : "text-rose-300"}`;
+            }
+
+            // Render 12-Month Breakdown Strip
+            const mTitle = document.getElementById("adm-fin-monthly-title");
+            if (mTitle) mTitle.textContent = `📊 توزيع الدخل الشهري لسنة ${activeYearForChart}`;
+            const mStrip = document.getElementById("adm-fin-monthly-strip");
+            if (mStrip) {
+                const maxM = Math.max(1, ...monthlyPaid);
+                mStrip.innerHTML = MONTH_NAMES_AR.map((mn, i) => {
+                    const val = monthlyPaid[i];
+                    const pct = Math.round((val / maxM) * 100);
+                    return `<div class="p-2.5 rounded-xl bg-black/30 border ${val > 0 ? 'border-cyan-400/35' : 'border-white/5'} space-y-1.5">
+                        <div class="text-[10px] font-bold text-slate-400">${mn}</div>
+                        <div class="font-mono font-black ${val > 0 ? 'text-emerald-300' : 'text-slate-500'}" dir="ltr">${val > 0 ? val.toLocaleString("en-US") : "0"}</div>
+                        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden"><div class="h-full bg-gradient-to-r from-ashour-500 to-cyan-400" style="width:${pct}%"></div></div>
+                    </div>`;
+                }).join("");
+            }
+
+            // Filter Table Rows by Selected Year + Search
+            const q = (document.getElementById("adm-fin-search")?.value || "").trim().toLowerCase();
+            const filtered = allRows.filter((r) => {
+                if (selectedYear !== "all" && !(r.date || "").startsWith(selectedYear)) return false;
+                if (q && !(r.client || "").toLowerCase().includes(q) && !(r.note || "").toLowerCase().includes(q)) return false;
+                return true;
+            });
+            setT("adm-fin-rows-count", String(filtered.length));
+
+            tbody.innerHTML = filtered.length === 0
+                ? `<tr><td colspan="8" class="py-6 text-center text-slate-400">لا توجد عمليات مالية مسجّلة في هذه السنة حتى الآن.</td></tr>`
+                : filtered.map((r) => {
+                    const rem = Math.max(0, r.total - r.paid);
+                    const done = rem === 0;
+                    return `
+                    <tr>
+                        <td class="py-2.5 px-3">
+                            <div class="font-black text-white">${escHtml(r.client)} ${r.isContract ? `<span class="text-[10px] text-cyan-300">(عقد)</span>` : ""}</div>
+                            ${r.note ? `<div class="text-[10px] text-slate-400 truncate max-w-[200px]">${escHtml(r.note)}</div>` : ""}
+                        </td>
+                        <td class="py-2.5 px-3 font-mono text-[11px] text-slate-300 whitespace-nowrap" dir="ltr">${escHtml(r.date || "-")}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-200 whitespace-nowrap" dir="ltr">${fmt(r.total)}</td>
+                        <td class="py-2.5 px-3 font-mono text-emerald-300 font-bold whitespace-nowrap" dir="ltr">${fmt(r.paid)}</td>
+                        <td class="py-2.5 px-3 font-mono text-amber-300 font-bold whitespace-nowrap" dir="ltr">${fmt(rem)}</td>
+                        <td class="py-2.5 px-3 font-mono text-rose-300 whitespace-nowrap" dir="ltr">${r.expense > 0 ? fmt(r.expense) : "-"}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[10px] font-black ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${done ? '✅ خالص' : '⏳ متبقي'}</span></td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">
+                            <div class="flex items-center gap-1">
+                                <button type="button" onclick="openFinEditModal('${escHtml(r.id)}', ${r.isContract})" class="px-2 py-1 rounded-lg text-[10px] font-black bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-200">✏️ تعديل / +دفعة</button>
+                                ${!done ? `<button type="button" onclick="markFinanceEntryPaid('${escHtml(r.id)}', ${r.isContract})" class="px-2 py-1 rounded-lg text-[10px] font-black bg-emerald-600/35 text-emerald-200 hover:bg-emerald-600/60" title="تحصيل كامل">✓</button>` : ""}
+                                ${!r.isContract ? `<button type="button" onclick="deleteManualFinanceEntry('${escHtml(r.id)}')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45" title="حذف">🗑️</button>` : ""}
+                            </div>
+                        </td>
+                    </tr>`;
+                }).join("");
+        };
+
+        // Load SheetJS dynamically for genuine .xlsx Excel workbook export
+        function ensureSheetJsLoaded() {
+            if (window.XLSX) return Promise.resolve(window.XLSX);
+            return new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+                s.onload = () => window.XLSX ? resolve(window.XLSX) : reject(new Error("XLSX missing"));
+                s.onerror = () => reject(new Error("SheetJS CDN unavailable"));
+                document.head.appendChild(s);
+            });
+        }
+
+        window.exportFinanceToExcel = async () => {
+            const btn = document.getElementById("adm-fin-xlsx-btn");
+            if (btn) btn.textContent = "⏳ جاري تجهيز Excel...";
+            const allRows = getUnifiedFinanceRows();
+            const curYear = String(new Date().getFullYear());
+            const selYear = document.getElementById("adm-fin-year-filter")?.value || curYear;
+            const targetYear = selYear === "all" ? curYear : selYear;
+
+            const clientExpRows = [];
+            Object.entries(state.data.clientMeta || {}).forEach(([cName, m]) => {
+                (m.expenses || []).forEach((ex) => {
+                    clientExpRows.push({
+                        "العميل": cName,
+                        "البند": ex.label || ex.title || "مصروف",
+                        "القيمة (ج.م)": Number(ex.amount) || 0,
+                        "التاريخ": ex.date || ""
+                    });
+                });
+            });
+
+            const monthlyTotals = new Array(12).fill(0);
+            const monthlyContracted = new Array(12).fill(0);
+            const monthlyExp = new Array(12).fill(0);
+            let sumTot = 0, sumPaid = 0, sumExp = 0;
+            allRows.forEach((r) => {
+                sumTot += r.total; sumPaid += r.paid; sumExp += r.expense;
+                if ((r.date || "").startsWith(targetYear + "-")) {
+                    const mi = parseInt(String(r.date).slice(5, 7), 10) - 1;
+                    if (mi >= 0 && mi < 12) {
+                        monthlyTotals[mi] += r.paid;
+                        monthlyContracted[mi] += r.total;
+                        monthlyExp[mi] += r.expense;
+                    }
+                }
+            });
+            const extraExpSum = clientExpRows.reduce((a, b) => a + (b["القيمة (ج.م)"] || 0), 0);
+            const totalAllExp = sumExp + extraExpSum;
+
+            try {
+                const XLSX = await ensureSheetJsLoaded();
+                const wb = XLSX.utils.book_new();
+
+                // Sheet 1: Annual & Overall Summary
+                const summaryAoa = [
+                    ["تقرير المالية والدخل السنوي — ASHOUR SCHOOL"],
+                    ["تاريخ التصدير", new Date().toLocaleDateString("en-GB")],
+                    ["السنة التفصيلية", targetYear],
+                    [],
+                    ["الملخص الإجمالي (كل السنوات)", "القيمة (EGP)"],
+                    ["إجمالي المتفق عليه", sumTot],
+                    ["إجمالي الدخل المحصّل", sumPaid],
+                    ["المتبقي عند التسليم", Math.max(0, sumTot - sumPaid)],
+                    ["إجمالي المصاريف (المشاريع + العملاء)", totalAllExp],
+                    ["صافي الربح الفعلي", sumPaid - totalAllExp],
+                    [],
+                    [`التفصيل الشهري لسنة ${targetYear}`, "المتفق عليه (EGP)", "المحصّل / الدخل (EGP)", "المصاريف (EGP)", "صافي الربح (EGP)"]
+                ];
+                let ySumTot = 0, ySumPaid = 0, ySumExp = 0;
+                MONTH_NAMES_AR.forEach((mn, idx) => {
+                    const net = monthlyTotals[idx] - monthlyExp[idx];
+                    ySumTot += monthlyContracted[idx]; ySumPaid += monthlyTotals[idx]; ySumExp += monthlyExp[idx];
+                    summaryAoa.push([mn, monthlyContracted[idx], monthlyTotals[idx], monthlyExp[idx], net]);
+                });
+                summaryAoa.push([`إجمالي سنة ${targetYear}`, ySumTot, ySumPaid, ySumExp, ySumPaid - ySumExp]);
+
+                const ws1 = XLSX.utils.aoa_to_sheet(summaryAoa);
+                ws1["!cols"] = [{ wch: 32 }, { wch: 18 }, { wch: 20 }, { wch: 16 }, { wch: 18 }];
+                ws1["!views"] = [{ rightToLeft: true }];
+                XLSX.utils.book_append_sheet(wb, ws1, "ملخص الدخل السنوي");
+
+                // Sheet 2: All Ledger Rows (Contracts + Manual Income Entries)
+                const ledgerData = allRows.map((r) => ({
+                    "المعرّف": r.id,
+                    "النوع": r.isContract ? "عقد رسمي" : "دخل / مشروع",
+                    "العميل / المشروع": r.client,
+                    "التاريخ": r.date,
+                    "الإجمالي (EGP)": r.total,
+                    "المحصّل / المدفوع (EGP)": r.paid,
+                    "المتبقي (EGP)": Math.max(0, r.total - r.paid),
+                    "المصاريف (EGP)": r.expense,
+                    "صافي الربح (EGP)": r.paid - r.expense,
+                    "الحالة": r.paid >= r.total ? "خالص" : "متبقي",
+                    "ملاحظات": r.note || ""
+                }));
+                const ws2 = XLSX.utils.json_to_sheet(ledgerData.length ? ledgerData : [{ "ملاحظة": "لا توجد عمليات مسجلة بعد" }]);
+                ws2["!cols"] = [{ wch: 16 }, { wch: 14 }, { wch: 32 }, { wch: 12 }, { wch: 16 }, { wch: 18 }, { wch: 15 }, { wch: 14 }, { wch: 16 }, { wch: 10 }, { wch: 26 }];
+                ws2["!views"] = [{ rightToLeft: true }];
+                XLSX.utils.book_append_sheet(wb, ws2, "كل العمليات والعقود");
+
+                // Sheet 3: Client Expenses
+                const ws3 = XLSX.utils.json_to_sheet(clientExpRows.length ? clientExpRows : [{ "ملاحظة": "لا توجد مصاريف إضافية مسجلة على العملاء" }]);
+                ws3["!cols"] = [{ wch: 26 }, { wch: 28 }, { wch: 16 }, { wch: 14 }];
+                ws3["!views"] = [{ rightToLeft: true }];
+                XLSX.utils.book_append_sheet(wb, ws3, "مصاريف العملاء");
+
+                XLSX.writeFile(wb, `ASHOUR-Finance-${targetYear}-${new Date().toISOString().slice(0, 10)}.xlsx`);
+                showToast("تم تصدير ملف Excel (.xlsx) الكامل بـ 3 شيتات بنجاح ✓");
+            } catch (err) {
+                console.warn("XLSX CDN fallback to CSV:", err);
+                const headers = ["المعرّف", "النوع", "العميل / المشروع", "التاريخ", "الإجمالي", "المدفوع", "المتبقي", "المصاريف", "الصافي", "ملاحظات"];
+                const lines = [headers.join(",")].concat(
+                    allRows.map((r) => [r.id, r.isContract ? "عقد" : "دخل", r.client, r.date, r.total, r.paid, Math.max(0, r.total - r.paid), r.expense, r.paid - r.expense, r.note].map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","))
+                );
+                const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+                const a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = `ASHOUR-Finance-${targetYear}.csv`;
+                a.click();
+                showToast("تم التحميل بصيغة CSV (افتحه بـ Excel) ✓");
+            } finally {
+                if (btn) btn.textContent = "📊 تصدير Excel (.xlsx) كامل";
+            }
+        };
+
+        // === SMART ASSISTANT V20 CONTROL CENTER ===
+        const DEFAULT_AI_QUICK_REPLIES = [
+            { id: "price", titleAr: "1. الأسعار والتكلفة", enabled: true, label: "💰 الأسعار", prompt: "الأسعار والتكلفة", keywords: "سعر|اسعار|بكام|تكلف|price|cost|quote", reply: "💰 تقدر تحسب التكلفة التقديرية لمشروعك فوراً من «حاسبة التكلفة» في قسم التواصل، أو تبعتلنا تفاصيل يوم التصوير على واتساب ونبعتلك عرض سعر رسمي PDF في دقائق!" },
+            { id: "drone", titleAr: "2. التصوير الجوي بالدرون", enabled: true, label: "🚁 درون", prompt: "التصوير الجوي بالدرون", keywords: "درون|جوي|طيار|drone|aerial", reply: "🚁 أيوة! بنوفّر تصوير جوي بالدرون بجودة 4K للمشاريع العقارية، المدارس، والإيفنتات المفتوحة." },
+            { id: "slot", titleAr: "3. أقرب موعد متاح", enabled: true, label: "📅 أقرب موعد", prompt: "أقرب موعد متاح للحجز", keywords: "موعد|متاح|فاضي|امتي|امتى|slot|available", reply: "📅 {slot}. تقدر تحجز موعدك مباشرة من قسم «احجز معنا» أسفل الصفحة!" },
+            { id: "delivery", titleAr: "4. مدة التسليم والتعديلات", enabled: true, label: "⚡ التسليم", prompt: "مدة التسليم", keywords: "تسليم|تعديل|مدة|deliver|revision", reply: "⚡ تسليم الصور خلال 3-5 أيام عمل والفيديوهات خلال 5-10 أيام عمل عبر بوابة تسليم خاصة بالعميل، مع جولتين تعديل مجاناً." },
+            { id: "training", titleAr: "5. التدريب والورش", enabled: true, label: "🎓 التدريب", prompt: "التدريب والورش", keywords: "تدريب|كورس|ورش|training|workshop|course", reply: "🎓 بنقدّم ورش وتدريبات عملية في التصوير والإضاءة والمونتاج للمبتدئين وللمدارس والشركات في موقعكم — راجع قسم «التدريب مع عاشور» في الصفحة." }
+        ];
+        function getResolvedAiCoreReplies() {
+            const saved = state.data.aiConfig?.quickReplies;
+            if (Array.isArray(saved) && saved.length) {
+                return DEFAULT_AI_QUICK_REPLIES.map((def) => {
+                    const hit = saved.find((x) => x && x.id === def.id);
+                    return hit ? { ...def, ...hit } : { ...def };
+                });
+            }
+            return DEFAULT_AI_QUICK_REPLIES.map((d) => ({ ...d }));
+        }
+
+        renderAdminAiKbAndTelegram = function() {
+            state.data.aiConfig = state.data.aiConfig || {};
+            const cfg = state.data.aiConfig;
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+            setV("adm-ai-name", cfg.assistantName || "مساعد ASHOUR الذكي");
+            setV("adm-ai-name-en", cfg.assistantNameEn || "ASHOUR AI Assistant");
+            setV("adm-ai-fab-ar", cfg.fabLabelAr || "مساعد ذكي");
+            setV("adm-ai-fab-en", cfg.fabLabelEn || "AI Assistant");
+            setV("adm-ai-kb-welcome-ar", cfg.welcomeAr || "أهلاً بك في ASHOUR SCHOOL 👋 أنا مساعدك الذكي — اسألني عن الأسعار، أعمالنا في مجالك، المواعيد المتاحة، أو التدريب!");
+            setV("adm-ai-kb-welcome-en", cfg.welcomeEn || "Welcome to ASHOUR SCHOOL 👋 Ask me about pricing, portfolio works, availability, or training!");
+            setV("adm-ai-fallback", cfg.fallbackReply || "سؤال ممتاز! عشان أديك أدق تفاصيل لمشروعك، اضغط على زرار واتساب أو املا فورم الحجز وهيتواصل معاك فريق ASHOUR SCHOOL فوراً.");
+            setV("adm-tg-proxy", state.data.telegramProxyUrl || "");
+
+            // Render 5 editable core replies
+            const coreBox = document.getElementById("adm-ai-core-replies-list");
+            if (coreBox) {
+                const list = getResolvedAiCoreReplies();
+                coreBox.innerHTML = list.map((r) => `
+                    <div class="p-4 rounded-2xl bg-black/30 border border-white/10 space-y-2.5" data-core-ai-id="${escHtml(r.id)}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-black text-cyan-300">${escHtml(r.titleAr)}</span>
+                            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-300 cursor-pointer">
+                                <input type="checkbox" class="adm-core-enabled accent-emerald-400" ${r.enabled !== false ? "checked" : ""} />
+                                <span>إظهار كزر سريع</span>
+                            </label>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <input type="text" class="adm-core-label px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs font-bold text-white" value="${escHtml(r.label)}" placeholder="عنوان الزر" />
+                            <input type="text" class="adm-core-keywords px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs font-mono text-cyan-200" value="${escHtml(r.keywords)}" placeholder="كلمات التفعيل مفصولة بـ |" />
+                        </div>
+                        <textarea rows="2" class="adm-core-reply w-full px-3 py-2 rounded-lg bg-white/5 border border-white/15 text-xs text-slate-100 leading-relaxed" placeholder="نص الرد...">${escHtml(r.reply)}</textarea>
+                    </div>
+                `).join("");
+            }
+
+            // Render custom Q&A with Edit + Delete
+            const kb = Array.isArray(cfg.knowledge) ? cfg.knowledge : [];
+            const listEl = document.getElementById("adm-aikb-list");
+            if (listEl) {
+                listEl.innerHTML = kb.length
+                    ? kb.map((item, i) => `
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10 flex items-start justify-between gap-2 text-xs">
+                            <div class="min-w-0">
+                                <div class="font-black text-cyan-300">${escHtml(item.q)}</div>
+                                <div class="text-slate-200 mt-0.5 whitespace-pre-line">${escHtml(item.a)}</div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="editAiKnowledgeRule(${i})" class="px-2.5 py-1 rounded-lg bg-cyan-600/30 text-cyan-200 font-bold">✏️ تعديل</button>
+                                <button type="button" onclick="deleteAiKnowledgeRule(${i})" class="px-2.5 py-1 rounded-lg bg-rose-600/25 text-rose-300 font-bold">حذف</button>
+                            </div>
+                        </div>`).join("")
+                    : `<p class="text-xs text-slate-400">لم تُضف أسئلة مخصصة إضافية بعد — يمكنك تعديل الردود الأساسية بالأعلى أو إضافة سؤال جديد هنا.</p>`;
+            }
+        };
+
+        window.saveFullAiConfigFromAdmin = async () => {
+            const coreReplies = [];
+            document.querySelectorAll("#adm-ai-core-replies-list > div[data-core-ai-id]").forEach((card) => {
+                const id = card.getAttribute("data-core-ai-id");
+                const def = DEFAULT_AI_QUICK_REPLIES.find((d) => d.id === id) || {};
+                coreReplies.push({
+                    id,
+                    titleAr: def.titleAr || id,
+                    prompt: def.prompt || id,
+                    enabled: Boolean(card.querySelector(".adm-core-enabled")?.checked),
+                    label: (card.querySelector(".adm-core-label")?.value || "").trim() || def.label,
+                    keywords: (card.querySelector(".adm-core-keywords")?.value || "").trim() || def.keywords,
+                    reply: (card.querySelector(".adm-core-reply")?.value || "").trim() || def.reply
+                });
+            });
+            state.data.aiConfig = {
+                ...(state.data.aiConfig || {}),
+                assistantName: (document.getElementById("adm-ai-name")?.value || "").trim() || "مساعد ASHOUR الذكي",
+                assistantNameEn: (document.getElementById("adm-ai-name-en")?.value || "").trim() || "ASHOUR AI Assistant",
+                fabLabelAr: (document.getElementById("adm-ai-fab-ar")?.value || "").trim() || "مساعد ذكي",
+                fabLabelEn: (document.getElementById("adm-ai-fab-en")?.value || "").trim() || "AI Assistant",
+                welcomeAr: (document.getElementById("adm-ai-kb-welcome-ar")?.value || "").trim(),
+                welcomeEn: (document.getElementById("adm-ai-kb-welcome-en")?.value || "").trim(),
+                fallbackReply: (document.getElementById("adm-ai-fallback")?.value || "").trim(),
+                quickReplies: coreReplies,
+                knowledge: Array.isArray(state.data.aiConfig?.knowledge) ? state.data.aiConfig.knowledge : []
+            };
+            delete state.data.aiConfig.apiKey;
+            await persistSiteConfig(false);
+            renderAdminAiKbAndTelegram();
+            showToast("تم حفظ كل إعدادات وردود المساعد الذكي بنجاح 🤖✓");
+        };
+
+        window.resetDefaultCoreReplies = async () => {
+            if (!(await ashourConfirm("هل تريد استعادة النصوص الافتراضية للردود الأساسية الخمسة؟", "استعادة"))) return;
+            state.data.aiConfig = state.data.aiConfig || {};
+            state.data.aiConfig.quickReplies = DEFAULT_AI_QUICK_REPLIES.map((d) => ({ ...d }));
+            await persistSiteConfig(true);
+            renderAdminAiKbAndTelegram();
+            showToast("تمت استعادة الردود الافتراضية ✓");
+        };
+
+        window.editAiKnowledgeRule = (idx) => {
+            const kb = state.data.aiConfig?.knowledge || [];
+            const item = kb[idx];
+            if (!item) return;
+            document.getElementById("adm-aikb-edit-idx").value = String(idx);
+            document.getElementById("adm-aikb-q").value = item.q || "";
+            document.getElementById("adm-aikb-a").value = item.a || "";
+            document.getElementById("adm-aikb-submit-btn").textContent = "حفظ التعديل ✓";
+            document.getElementById("adm-aikb-cancel-edit")?.classList.remove("hidden");
+            document.getElementById("adm-aikb-q")?.focus();
+        };
+
+        window.cancelEditAiKnowledgeRule = () => {
+            document.getElementById("adm-aikb-edit-idx").value = "-1";
+            document.getElementById("adm-aikb-q").value = "";
+            document.getElementById("adm-aikb-a").value = "";
+            document.getElementById("adm-aikb-submit-btn").textContent = "إضافة ✓";
+            document.getElementById("adm-aikb-cancel-edit")?.classList.add("hidden");
+        };
+
+        window.addAiKnowledgeRule = async () => {
+            const q = (document.getElementById("adm-aikb-q")?.value || "").trim();
+            const a = (document.getElementById("adm-aikb-a")?.value || "").trim();
+            const editIdx = Number(document.getElementById("adm-aikb-edit-idx")?.value ?? -1);
+            if (!q || !a) return showToast("أدخل كلمات السؤال والإجابة أولاً");
+            state.data.aiConfig = state.data.aiConfig || {};
+            state.data.aiConfig.knowledge = Array.isArray(state.data.aiConfig.knowledge) ? state.data.aiConfig.knowledge : [];
+            if (editIdx >= 0 && state.data.aiConfig.knowledge[editIdx]) {
+                state.data.aiConfig.knowledge[editIdx] = { q, a };
+                showToast("تم تحديث السؤال والإجابة ✓");
+            } else {
+                state.data.aiConfig.knowledge.unshift({ q, a });
+                showToast("تمت إضافة الرد المخصص بنجاح 🤖✓");
+            }
+            window.cancelEditAiKnowledgeRule();
+            await persistSiteConfig(true);
+            renderAdminAiKbAndTelegram();
+        };
+
+        window.testAdminAiReply = () => {
+            const qRaw = (document.getElementById("adm-ai-test-input")?.value || "").trim();
+            const out = document.getElementById("adm-ai-test-output");
+            if (!qRaw || !out) return;
+            const norm = (s) => String(s || "").trim().toLowerCase().replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").replace(/\s+/g, " ");
+            const q = norm(qRaw);
+            const slotTxt = state.data.availabilityAr || "متاح لحجوزات هذا الشهر";
+            let reply = "";
+            const customKb = state.data.aiConfig?.knowledge || [];
+            for (const item of customKb) {
+                const keys = String(item.q || "").split("|").map(norm).filter(Boolean);
+                if (keys.some((k) => q.includes(k))) { reply = String(item.a || "").replace(/\{slot\}/g, slotTxt); break; }
+            }
+            if (!reply) {
+                for (const item of getResolvedAiCoreReplies()) {
+                    const keys = String(item.keywords || "").split("|").map(norm).filter(Boolean);
+                    if (keys.some((k) => q.includes(k))) { reply = String(item.reply || "").replace(/\{slot\}/g, slotTxt); break; }
+                }
+            }
+            if (!reply) {
+                for (const f of (state.data.faq || [])) {
+                    const fq = norm(f.qAr || f.qEn || "");
+                    if (q.split(" ").filter((w) => w.length > 3).some((w) => fq.includes(w))) { reply = f.aAr || f.aEn; break; }
+                }
+            }
+            if (!reply) reply = (document.getElementById("adm-ai-fallback")?.value || state.data.aiConfig?.fallbackReply || "رد افتراضي").trim();
+            out.classList.remove("hidden");
+            out.textContent = `🤖 الرد المتوقع للعميل:\n${reply}`;
+        };
+
+        // Sync tab switch auto-refresh for EVERY admin tab
+        const __origSwitchTabV20 = window.switchAdminTab;
+        window.switchAdminTab = (tabName) => {
+            __origSwitchTabV20(tabName);
+            if (tabName === "home") renderAdminHomeTab();
+            else if (tabName === "calendar") renderAdminStudioCalendar();
+            else if (tabName === "clients") window.renderAdminClientsDirectory();
+            else if (tabName === "finance") renderAdminFinanceTab();
+            else if (tabName === "deliveries") renderAdminDeliveriesTab();
+            else if (tabName === "briefs") renderAdminBriefsTab();
+            else if (tabName === "analytics") renderAdminAnalyticsTab();
+            else if (tabName === "aikb") renderAdminAiKbAndTelegram();
+            else if (tabName === "archive") renderAdminArchiveAndTrash();
+            else if (tabName === "daily") renderDailyStudioHub();
+            else if (tabName === "pitches") renderAdminPitchesList();
+            else if (tabName === "callsheets") renderAdminCallSheetsList();
+            else if (tabName === "storyboards") renderAdminStoryboardsList();
+            else if (tabName === "referrals") renderAdminReferralsList();
+            else if (tabName === "episodes" && typeof window.renderAdminEpisodesList === "function") window.renderAdminEpisodesList();
+            else if (tabName === "general") populateAdminInputs();
+            else if (tabName === "portfolio" || tabName === "reviews" || tabName === "bookings" || tabName === "contracts") populateAdminLists();
+        };
+
+        // Sync ALL window.* pointers to their latest wrapped versions!
+        window.populateAdminLists = populateAdminLists;
+        window.populateAdminInputs = populateAdminInputs;
+        window.renderAdminHomeTab = renderAdminHomeTab;
+        window.renderAdminFinanceTab = renderAdminFinanceTab;
+        window.renderAdminDeliveriesTab = renderAdminDeliveriesTab;
+        window.renderAdminCallSheetsList = renderAdminCallSheetsList;
+        window.renderAdminPitchesList = renderAdminPitchesList;
+        window.renderAdminAiKbAndTelegram = renderAdminAiKbAndTelegram;
 
         function bootApp() {
             initPwaManifestAndPrompt();
