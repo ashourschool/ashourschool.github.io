@@ -1147,6 +1147,40 @@
             min-width: 102px !important;
         }
 
+    
+        /* V21: Lights-Out Theater Mode + Vertical Reels Feed + AI Assistant */
+        #media-modal.theater-mode {
+            background: rgba(0, 0, 0, 0.99) !important;
+        }
+        #media-modal.theater-mode > div {
+            border-color: rgba(255, 255, 255, 0.08) !important;
+            background: rgba(5, 3, 10, 0.96) !important;
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.95) !important;
+        }
+        #reels-feed-container {
+            scroll-snap-type: y mandatory;
+            overflow-y: auto;
+            height: 100dvh;
+            scroll-behavior: smooth;
+        }
+        .reel-feed-slide {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: 100dvh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        @keyframes aiPulseRing {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
+            50% { box-shadow: 0 0 0 10px rgba(150, 56, 255, 0); }
+        }
+        #ai-assistant-fab {
+            animation: aiPulseRing 3s ease-in-out infinite;
+        }
+
     </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
@@ -1466,8 +1500,17 @@
                                 </div>
                             </div>
                         </div>
+                        <!-- Showreel Chapters Bar -->
+                        <div id="hero-showreel-chapters" class="mt-3 flex flex-wrap items-center justify-center gap-1.5"></div>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- FEATURED WORK SPECIALTY STRIP -->
+        <section id="featured-work-strip" class="pb-6 px-4 sm:px-6">
+            <div class="max-w-7xl mx-auto reveal-item">
+                <div id="featured-work-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
             </div>
         </section>
 
@@ -2214,6 +2257,9 @@
                     <button type="button" onclick="copyCurrentMediaDirectLink()" title="نسخ رابط العنصر" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-white/15 text-slate-200 hover:border-cyan-400 flex items-center gap-1">
                         <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-300"></i>
                     </button>
+                    <button type="button" id="lb-theater-btn" onclick="toggleTheaterMode()" title="وضع السينما المظلمة" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-white/15 text-amber-300 hover:border-amber-400 flex items-center gap-1">
+                        <span>🎬 سينما</span>
+                    </button>
                     <button type="button" id="director-monitor-toggle" onclick="toggleDirectorMonitor()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/15 flex items-center gap-1.5">
                         <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
                         <span>شاشة المخرج</span>
@@ -2230,7 +2276,9 @@
                 <span id="media-modal-counter" class="text-xs font-mono text-slate-400"></span>
                 <button onclick="navigateMediaModal(1)" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-cyan-400 flex items-center gap-1.5"><span>التالي</span><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
             </div>
+            <div id="media-modal-chapters" class="hidden flex flex-wrap items-center justify-center gap-1.5 pt-1"></div>
             <div id="media-modal-thumbs" class="hidden flex items-center gap-2 overflow-x-auto pb-1 pt-1"></div>
+            <div id="media-modal-related" class="hidden pt-3 border-t border-white/10 space-y-2"></div>
         </div>
     </div>
 
@@ -2593,6 +2641,110 @@
         </div>
     </div>
 
+    
+    <!-- Client Delivery & Proofing Portal Modal (?deliver=ID) -->
+    <div id="client-delivery-modal" class="hidden fixed inset-0 z-[97] bg-[#07050e]/97 backdrop-blur-xl overflow-y-auto p-4 sm:p-6">
+        <div class="max-w-4xl mx-auto glass-panel rounded-3xl p-5 sm:p-8 border border-cyan-400/45 shadow-2xl space-y-6 my-4 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-ashour-600 via-cyan-400 to-emerald-400"></div>
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-white/10 pb-4">
+                <div class="space-y-1">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/35 text-[11px] font-black text-cyan-300">✦ CLIENT DELIVERY &amp; PROOFING</span>
+                        <span id="del-view-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300">⏳ قيد المراجعة</span>
+                    </div>
+                    <h2 id="del-view-title" class="text-lg sm:text-2xl font-black text-white">تسليم ومراجعة المشروع</h2>
+                    <p id="del-view-sub" class="text-xs text-slate-300"></p>
+                </div>
+                <button type="button" onclick="closeClientDeliveryModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div id="del-view-notes" class="hidden p-3.5 rounded-2xl bg-ashour-500/15 border border-ashour-400/35 text-xs text-ashour-100 leading-relaxed"></div>
+
+            <!-- Video Proofing & Timestamped Comments (Mini Frame.io) -->
+            <div id="del-video-section" class="hidden space-y-4">
+                <div id="del-video-player" class="rounded-2xl overflow-hidden bg-black border border-white/15"></div>
+                <div class="p-4 rounded-2xl bg-black/30 border border-cyan-400/30 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-black text-cyan-300">💬 ملاحظات بالتوقيت على الفيديو (Timestamped Feedback)</span>
+                        <button type="button" onclick="captureDeliveryVideoTime()" class="px-3 py-1 rounded-lg text-[11px] font-black bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-200">⏱️ التقاط التوقيت الحالي</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <input id="del-cmt-time" type="text" dir="ltr" class="sm:col-span-3 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs font-mono text-cyan-200" placeholder="00:24" />
+                        <input id="del-cmt-text" type="text" class="sm:col-span-7 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white" placeholder="اكتب ملاحظتك عند هذه الثانية (مثال: تعديل اللون أو الموسيقى)..." />
+                        <button type="button" onclick="addDeliveryCommentFromClient()" class="sm:col-span-2 py-2 px-3 rounded-xl text-xs font-black bg-ashour-600 hover:bg-ashour-500 text-white">إرسال +</button>
+                    </div>
+                    <div id="del-comments-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+
+            <!-- Photo Selection Proofing -->
+            <div id="del-photos-section" class="hidden space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-sm font-black text-ashour-200">📷 اختيار الصور للتعديل (اضغط ❤️ على الصور المختارة)</h3>
+                        <p class="text-[11px] text-slate-400">المختار حالياً: <span id="del-selected-photos-cnt" class="text-cyan-300 font-black">0</span> صورة</p>
+                    </div>
+                    <button type="button" onclick="saveDeliveryPhotoSelection()" class="px-4 py-2 rounded-xl text-xs font-black bg-ashour-600 hover:bg-ashour-500 text-white">حفظ اختيار الصور ✓</button>
+                </div>
+                <div id="del-photos-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            </div>
+
+            <!-- Final Approval & Download Unlock -->
+            <div class="p-5 rounded-2xl bg-gradient-to-l from-emerald-950/60 via-black/40 to-cyan-950/50 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <h3 id="del-approve-heading" class="text-sm sm:text-base font-black text-white">هل النسخة جاهزة ومناسبة؟</h3>
+                    <p id="del-approve-sub" class="text-xs text-slate-300">بمجرد اعتماد النسخة النهائية بيتفتحلك رابط تحميل الملفات بأعلى جودة</p>
+                </div>
+                <div id="del-approve-actions" class="flex flex-wrap items-center gap-2"></div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Full-Screen Vertical Reels Swipe Feed Modal -->
+    <div id="reels-feed-modal" class="hidden fixed inset-0 z-[105] bg-black text-white">
+        <div class="fixed top-4 left-4 right-4 z-[110] flex items-center justify-between pointer-events-none">
+            <div class="pointer-events-auto inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-xs font-black">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                <span>ASHOUR REELS</span>
+                <span id="reels-feed-counter" class="text-cyan-300 font-mono text-[11px]">1/1</span>
+            </div>
+            <button type="button" onclick="closeReelsFeedModal()" class="pointer-events-auto px-3.5 py-2 rounded-full bg-black/75 hover:bg-rose-600 border border-white/20 text-xs font-black text-white">إغلاق ✕</button>
+        </div>
+        <div id="reels-feed-container"></div>
+    </div>
+
+    <!-- Floating AI Studio Assistant Button & Chat Drawer -->
+    <button id="ai-assistant-fab" type="button" onclick="toggleAiAssistant(true)" aria-label="AI Studio Assistant" class="fixed bottom-20 right-5 z-[88] flex items-center gap-2 px-3.5 py-3 rounded-full bg-gradient-to-tr from-ashour-700 via-ashour-500 to-cyan-500 text-white shadow-2xl border border-white/25 hover:scale-105 transition-all">
+        <i data-lucide="sparkles" class="w-5 h-5 shrink-0"></i>
+        <span class="hidden sm:inline text-xs font-black">مساعد ASHOUR الذكي</span>
+    </button>
+
+    <div id="ai-assistant-drawer" class="hidden fixed bottom-20 right-4 left-4 sm:left-auto sm:right-5 sm:w-[390px] z-[112] glass-panel rounded-3xl border border-cyan-400/45 shadow-2xl overflow-hidden flex flex-col max-h-[75vh] bg-[#0b0716]/96">
+        <div class="px-4 py-3.5 bg-gradient-to-l from-ashour-700/80 to-cyan-700/60 border-b border-white/15 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-5 h-5 text-cyan-200"></i></div>
+                <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-black text-white truncate">مساعد ASHOUR الذكي</div>
+                    <div class="text-[10px] text-cyan-200 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>يرد فوراً على استفساراتك 24/7</span></div>
+                </div>
+            </div>
+            <button type="button" onclick="toggleAiAssistant(false)" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div id="ai-chat-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 min-h-[240px] max-h-[46vh]"></div>
+        <div id="ai-quick-chips" class="px-3.5 pb-2 flex flex-wrap gap-1.5">
+            <button type="button" onclick="sendAiQuickPrompt('عايز أعرف الأسعار والتكلفة')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-ashour-600/40 border border-white/10 text-cyan-200">💰 الأسعار</button>
+            <button type="button" onclick="sendAiQuickPrompt('ورّيني أعمال مدارس وإيفنتات')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-ashour-600/40 border border-white/10 text-cyan-200">🎬 أعمالنا</button>
+            <button type="button" onclick="sendAiQuickPrompt('إيه المواعيد المتاحة للحجز؟')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-ashour-600/40 border border-white/10 text-cyan-200">📅 المواعيد</button>
+            <button type="button" onclick="sendAiQuickPrompt('عايز تفاصيل التدريب والورش')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-ashour-600/40 border border-white/10 text-cyan-200">🎓 التدريب</button>
+            <button type="button" onclick="sendAiQuickPrompt('إيه المعدات اللي بتصوروا بيها؟')" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/5 hover:bg-ashour-600/40 border border-white/10 text-cyan-200">🎥 المعدات</button>
+        </div>
+        <form onsubmit="submitAiChatMessage(event)" class="p-3 border-t border-white/10 bg-black/35 flex items-center gap-2">
+            <input id="ai-chat-input" type="text" class="flex-1 px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400" placeholder="اسأل عن أي حاجة (عقارات، مدارس، سعر، حجز)..." autocomplete="off" />
+            <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-ashour-600 to-cyan-600 text-white text-xs font-black shrink-0">إرسال</button>
+        </form>
+    </div>
+
     <!-- Main Application Script -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -2624,6 +2776,7 @@
         let cloudStoryboardsDocs = [], legacyConfigStoryboards = [], hasCloudStoryboardsLoaded = false;
         let cloudBriefsDocs = [], legacyConfigBriefs = [], hasCloudBriefsLoaded = false;
         let cloudReferralsDocs = [], legacyConfigReferrals = [], hasCloudReferralsLoaded = false;
+        let cloudDeliveriesDocs = [], legacyConfigDeliveries = [], hasCloudDeliveriesLoaded = false;
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
@@ -2672,6 +2825,16 @@
             storyboards: [],
             referrals: [],
             briefRequests: [],
+            deliveries: [],
+            financeEntries: [],
+            showreelChapters: [
+                { time: "00:00", sec: 0, labelAr: "عقارات ومشروعات", labelEn: "Real Estate" },
+                { time: "00:15", sec: 15, labelAr: "إيفنتات ومؤتمرات", labelEn: "Events" },
+                { time: "00:32", sec: 32, labelAr: "مدارس وجامعات", labelEn: "Schools" },
+                { time: "00:48", sec: 48, labelAr: "ريلز ولقطات درون", labelEn: "Reels & Drone" }
+            ],
+            dailyTasks: [],
+            aiConfig: { apiKey: "", welcomeAr: "أهلاً بك في ASHOUR SCHOOL 👋 أنا مساعدك الذكي — اسألني عن الأسعار، أعمالنا في مجالك، المواعيد المتاحة، أو التدريب!", welcomeEn: "Welcome to ASHOUR SCHOOL 👋 Ask me about pricing, portfolio works, availability, or training!" },
             showEpisodesSection: true,
             episodes: [
                 {
@@ -2937,18 +3100,21 @@
                         canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
 
+                        const supportsWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
+                        const mime = supportsWebp ? "image/webp" : "image/jpeg";
+                        const ext = supportsWebp ? "webp" : "jpg";
                         if (isFirebaseReady && storage) {
                             canvas.toBlob(async (blob) => {
                                 try {
-                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`);
-                                    await uploadBytes(fileRef, blob, { contentType: "image/jpeg" });
+                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
+                                    await uploadBytes(fileRef, blob, { contentType: mime });
                                     resolve(await getDownloadURL(fileRef));
                                 } catch (err) {
-                                    resolve(canvas.toDataURL("image/jpeg", quality));
+                                    resolve(canvas.toDataURL(mime, quality));
                                 }
-                            }, "image/jpeg", quality);
+                            }, mime, quality);
                         } else {
-                            resolve(canvas.toDataURL("image/jpeg", quality));
+                            resolve(canvas.toDataURL(mime, quality));
                         }
                     };
                     img.onerror = reject;
@@ -3212,6 +3378,7 @@
                     if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
                     if (Array.isArray(remote.briefRequests) && remote.briefRequests.length) legacyConfigBriefs = remote.briefRequests;
                     if (Array.isArray(remote.referrals) && remote.referrals.length) legacyConfigReferrals = remote.referrals;
+                    if (Array.isArray(remote.deliveries) && remote.deliveries.length) legacyConfigDeliveries = remote.deliveries;
 
                     const merged = {
                         ...DEFAULT_DATA,
@@ -3231,7 +3398,8 @@
                         callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets),
                         storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards),
                         briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests),
-                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals)
+                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals),
+                        deliveries: mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries)
                     };
                     hasCloudConfigLoaded = true;
                     state.data = merged;
@@ -3328,6 +3496,15 @@
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
                 }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_deliveries"), (snap) => {
+                    hasCloudDeliveriesLoaded = true;
+                    cloudDeliveriesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudDeliveriesLoaded = true; console.warn("Deliveries listener:", err?.message || err); });
             } catch (err) {
                 console.error("Firebase init failed:", err);
                 setSyncBadge(false);
@@ -3502,9 +3679,19 @@
             return [...(state.data.portfolio || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
         }
 
+        const ALL_UNIFIED_SUBCATS = [
+            { id: "events", ar: "إيفنتات", en: "Events" },
+            { id: "schools", ar: "مدارس", en: "Schools" },
+            { id: "realestate", ar: "عقارات", en: "Real Estate" },
+            { id: "reels", ar: "ريلز", en: "Reels" },
+            { id: "companies", ar: "شركات", en: "Companies" },
+            { id: "parties", ar: "حفلات ومهرجانات", en: "Parties & Festivals" },
+            { id: "ministries", ar: "وزارات مصرية", en: "Egyptian Ministries" }
+        ];
+
         function getFilteredItems() {
             return getSortedPortfolio().filter((item) => {
-                if (item.type !== state.pfType) return false;
+                if (state.pfType !== "all" && item.type !== state.pfType) return false;
                 if (state.pfSubcat !== "all" && item.subcat !== state.pfSubcat) return false;
                 return true;
             });
@@ -3576,20 +3763,25 @@
             const mount = document.getElementById(mountId);
             if (!mount) return;
             const isAr = state.lang === "ar";
-            const subcats = state.pfType === "photo" ? PHOTO_SUBCATS : VIDEO_SUBCATS;
+            const subcats = state.pfType === "all" ? ALL_UNIFIED_SUBCATS : (state.pfType === "photo" ? PHOTO_SUBCATS : VIDEO_SUBCATS);
             const filtered = getFilteredItems();
             const folders = groupItemsByFolder(filtered);
+            const reelsCount = getSortedPortfolio().filter((x) => x.type === "video" && (x.subcat === "reels" || String(x.url || "").includes("/shorts/"))).length;
 
             let html = `<div class="space-y-6 pf-drill-stage">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div class="inline-flex p-1 rounded-2xl glass-panel border border-ashour-400/30">
-                        <button type="button" onclick="setPortfolioType('photo')" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${state.pfType === 'photo' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg' : 'text-slate-300'}">${isAr ? "📷 الصور" : "📷 Photos"}</button>
-                        <button type="button" onclick="setPortfolioType('video')" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${state.pfType === 'video' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg' : 'text-slate-300'}">${isAr ? "🎬 الفيديوهات" : "🎬 Videos"}</button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex p-1 rounded-2xl glass-panel border border-ashour-400/30">
+                            <button type="button" onclick="setPortfolioType('all')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${state.pfType === 'all' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg' : 'text-slate-300'}">${isAr ? "✦ الكل" : "✦ All"}</button>
+                            <button type="button" onclick="setPortfolioType('photo')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${state.pfType === 'photo' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg' : 'text-slate-300'}">${isAr ? "📷 الصور" : "📷 Photos"}</button>
+                            <button type="button" onclick="setPortfolioType('video')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-black transition-all ${state.pfType === 'video' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg' : 'text-slate-300'}">${isAr ? "🎬 الفيديوهات" : "🎬 Videos"}</button>
+                        </div>
+                        ${reelsCount > 0 ? `<button type="button" onclick="openReelsFeedModal()" class="px-3.5 py-2 rounded-2xl text-xs font-black bg-gradient-to-r from-rose-600/85 to-ashour-600/85 hover:opacity-95 text-white border border-white/15 shadow-lg flex items-center gap-1.5"><span>📱 ${isAr ? "وضع الريلز" : "Reels Feed"} (${reelsCount})</span></button>` : ""}
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
                         <button type="button" onclick="copyCurrentPortfolioLink()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/35 text-cyan-300 hover:bg-cyan-500/15 flex items-center gap-1.5" title="${isAr ? 'نسخ رابط مباشر لهذا القسم' : 'Copy direct link'}"><i data-lucide="share-2" class="w-3.5 h-3.5"></i><span>${isAr ? "نسخ رابط القسم" : "Share Link"}</span></button>
-                        <button type="button" onclick="setPortfolioSubcat('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.pfSubcat === 'all' ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50' : 'glass-panel text-slate-300'}">${isAr ? "الكل" : "All"}</button>
-                        ${subcats.map((sc) => { const cnt = getSortedPortfolio().filter((x) => x.type === state.pfType && x.subcat === sc.id).length; return `<button type="button" onclick="setPortfolioSubcat('${sc.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.pfSubcat === sc.id ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50' : 'glass-panel text-slate-300'}">${isAr ? sc.ar : sc.en}${cnt > 0 ? ` <span class="opacity-70 text-[10px]">(${cnt})</span>` : ""}</button>`; }).join("")}
+                        <button type="button" onclick="setPortfolioSubcat('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.pfSubcat === 'all' ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50' : 'glass-panel text-slate-300'}">${isAr ? "كل المجالات" : "All Fields"}</button>
+                        ${subcats.map((sc) => { const cnt = getSortedPortfolio().filter((x) => (state.pfType === "all" || x.type === state.pfType) && x.subcat === sc.id).length; return `<button type="button" onclick="setPortfolioSubcat('${sc.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold ${state.pfSubcat === sc.id ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50' : 'glass-panel text-slate-300'}">${isAr ? sc.ar : sc.en}${cnt > 0 ? ` <span class="opacity-70 text-[10px]">(${cnt})</span>` : ""}</button>`; }).join("")}
                     </div>
                 </div>`;
 
@@ -3666,8 +3858,9 @@
                                     : `<button type="button" onclick="backToPortfolioFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${isAr ? "العودة للفولدرات" : "All Folders"}</button><span class="text-white">${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</span>`
                                 }
                             </div>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 flex-wrap">
                                 <button type="button" onclick="setPortfolioViewMode('grid')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'grid' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">${isAr ? "شبكة" : "Grid"}</button>
+                                <button type="button" onclick="setPortfolioViewMode('editorial')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'editorial' ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white' : 'glass-panel text-slate-300'}">${isAr ? "✨ قصة إخراجية" : "✨ Editorial"}</button>
                                 <button type="button" onclick="setPortfolioViewMode('coverflow')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold ${state.pfViewMode === 'coverflow' ? 'bg-ashour-600 text-white' : 'glass-panel text-slate-300'}">3D Flow</button>
                             </div>
                         </div>`;
@@ -3691,6 +3884,50 @@
                                 <button type="button" onclick="stepCoverflow(-1)" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">‹</button>
                                 <button type="button" onclick="stepCoverflow(1)" class="absolute left-3 top-1/2 -translate-y-1/2 z-30 p-2.5 rounded-full glass-panel">›</button>
                             </div>`;
+                        } else if (state.pfViewMode === "editorial") {
+                            const heroItem = itemsToShow.find((x) => x.type === "video") || itemsToShow[0];
+                            const restItems = itemsToShow.filter((x) => x.id !== heroItem?.id);
+                            const fTitle = escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn);
+                            const pCntEd = itemsToShow.filter((x) => x.type !== "video").length;
+                            const vCntEd = itemsToShow.filter((x) => x.type === "video").length;
+                            const firstTech = itemsToShow.find((x) => x.techCamera || x.techLens);
+                            html += `<div class="space-y-6">
+                                ${heroItem ? `
+                                <div onclick="openMediaFromPortfolio('${escHtml(heroItem.id)}')" onmouseenter="startCardHoverVideo(this, '${escHtml(heroItem.url || '')}', '${heroItem.type}')" onmouseleave="stopCardHoverVideo(this)" data-cursor="${heroItem.type === 'video' ? 'PLAY' : 'ZOOM'}" class="cursor-pointer relative aspect-video rounded-3xl overflow-hidden border border-cyan-400/35 bg-black shadow-2xl group">
+                                    <img src="${escHtml(getItemCover(heroItem))}" alt="${escHtml(buildAutoAltText(heroItem))}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <div class="hover-vid-mount absolute inset-0 pointer-events-none"></div>
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent flex flex-col justify-end p-5 sm:p-8">
+                                        <span class="inline-flex w-fit items-center gap-1.5 px-3 py-1 rounded-full bg-ashour-600/90 text-[11px] font-black text-white mb-2">✦ EDITORIAL SHOWCASE</span>
+                                        <h3 class="text-xl sm:text-3xl font-black text-white">${fTitle}</h3>
+                                        <div class="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-300 font-bold">
+                                            ${vCntEd ? `<span>🎬 ${vCntEd} ${isAr ? "فيديو" : "Videos"}</span>` : ""}
+                                            ${pCntEd ? `<span>📷 ${pCntEd} ${isAr ? "صورة" : "Photos"}</span>` : ""}
+                                            ${firstTech?.techCamera ? `<span>🎥 ${escHtml(firstTech.techCamera)}</span>` : ""}
+                                        </div>
+                                    </div>
+                                </div>` : ""}
+                                ${restItems.length ? `
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    ${restItems.map((item, rIdx) => {
+                                        const isWide = rIdx % 3 === 2;
+                                        const thumb = getItemCover(item);
+                                        const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
+                                        return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" onmouseenter="startCardHoverVideo(this, '${escHtml(item.url || '')}', '${item.type}')" onmouseleave="stopCardHoverVideo(this)" class="${isWide ? 'md:col-span-2 aspect-video' : 'aspect-[4/3]'} cursor-pointer relative rounded-2xl overflow-hidden border border-white/10 hover:border-cyan-400/50 bg-black/50 group">
+                                            <img src="${escHtml(thumb)}" alt="${escHtml(buildAutoAltText(item))}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                            <div class="hover-vid-mount absolute inset-0 pointer-events-none"></div>
+                                            ${item.type === "video" ? `<div class="absolute inset-0 bg-black/25 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-ashour-600/90 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
+                                            <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/80 to-transparent text-xs font-black text-white truncate">${escHtml(title)}</div>
+                                        </div>`;
+                                    }).join("")}
+                                </div>` : ""}
+                                <div class="glass-panel rounded-2xl p-5 border border-emerald-400/35 flex flex-wrap items-center justify-between gap-3">
+                                    <div>
+                                        <div class="text-sm sm:text-base font-black text-white">${isAr ? "عايز مشروع بنفس المستوى السينمائي؟" : "Want a project at this cinema level?"}</div>
+                                        <div class="text-xs text-slate-300">${isAr ? "تواصل معنا ونجهزلك خطة تصوير وتنفيذ كاملة لبراندك" : "Book a shoot and we'll craft the full production"}</div>
+                                    </div>
+                                    <button type="button" onclick="requestSimilarProjectFromEditorial('${escHtml(activeFolder.folderAr)}')" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg">${isAr ? "احجز مشروع مشابه ✓" : "Book Similar ✓"}</button>
+                                </div>
+                            </div>`;
                         } else {
                             html += `<div class="editorial-masonry columns-1 sm:columns-2 lg:columns-3">
                                 ${itemsToShow.map((item) => {
@@ -3703,10 +3940,11 @@
                                     const imgCls = item.type === "video"
                                         ? "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         : "w-full h-auto block object-cover group-hover:scale-[1.03] transition-transform duration-500";
-                                    return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" data-cursor="${item.type === "video" ? "PLAY" : "ZOOM"}" class="cursor-pointer glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-ashour-400/50 transition-all group">
+                                    return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" onmouseenter="startCardHoverVideo(this, '${escHtml(item.url || '')}', '${item.type}')" onmouseleave="stopCardHoverVideo(this)" data-cursor="${item.type === "video" ? "PLAY" : "ZOOM"}" class="cursor-pointer glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-ashour-400/50 transition-all group">
                                         <div class="relative ${mediaBoxCls} bg-black/50 overflow-hidden">
                                             <img src="${escHtml(thumb)}" alt="${escHtml(buildAutoAltText(item))}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/900x600/20053b/67e8f9?text=ASHOUR+SCHOOL'" class="${imgCls}" />
-                                            ${item.type === "video" ? `<div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-ashour-600/90 border border-white/25 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
+                                            <div class="hover-vid-mount absolute inset-0 pointer-events-none"></div>
+                                            ${item.type === "video" ? `<div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-ashour-600/90 border border-white/25 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
                                         </div>
                                         <div class="p-3.5 flex items-center justify-between gap-2">
                                             <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escHtml(title)}</span>
@@ -3983,6 +4221,8 @@
             applyTranslations();
             renderAllLogos();
             renderHeroAndContact();
+            renderHeroShowreelChapters();
+            renderFeaturedWorkStrip();
             renderStats();
             renderPortfolio();
             renderReviews();
@@ -4049,7 +4289,7 @@
                     phoneBtn.classList.toggle("bg-ashour-600/50", Boolean(state.reelPhoneFrame));
                 }
                 const mediaEl = yt
-                    ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                    ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1${item._startSec ? `&start=${item._startSec}` : ""}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
                     : `<video controls autoplay playsinline class="w-full h-full object-cover"><source src="${escHtml(item.url)}" /></video>`;
                 if (isReel && state.reelPhoneFrame) {
                     const rTitle = isAr ? (item.titleAr || item.folderAr || "ASHOUR REEL") : (item.titleEn || item.folderEn || "ASHOUR REEL");
@@ -4074,7 +4314,7 @@
                 } else {
                     const frameCls = isReel ? "w-full max-w-[360px] aspect-[9/16] max-h-[78vh] mx-auto rounded-xl" : "w-full aspect-video max-h-[80vh]";
                     body.innerHTML = yt
-                        ? `<iframe class="${frameCls}" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                        ? `<iframe class="${frameCls}" src="https://www.youtube.com/embed/${yt}?autoplay=1${item._startSec ? `&start=${item._startSec}` : ""}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
                         : `<video controls autoplay class="${isReel ? 'max-w-[360px] aspect-[9/16] max-h-[78vh] mx-auto rounded-xl' : 'w-full max-h-[80vh]'}"><source src="${escHtml(item.url)}" /></video>`;
                 }
             } else if (item.type === "quote") {
@@ -4106,8 +4346,12 @@
                 }
             }
             document.getElementById("lb-pip-btn")?.classList.toggle("hidden", item.type !== "video");
+            const mmEl = document.getElementById("media-modal");
+            if (mmEl) mmEl.classList.toggle("theater-mode", item.type === "video");
+            renderLightboxShowreelChapters(item);
+            renderLightboxRelatedWorks(item);
             renderDirectorMonitorBar(item);
-            document.getElementById("media-modal").classList.remove("hidden");
+            mmEl?.classList.remove("hidden");
             document.body.classList.add("modal-open");
             if (window.lucide) lucide.createIcons();
         }
@@ -4758,7 +5002,7 @@
             } catch (e) {}
         }
 
-        const appliedDeepLinks = { card: false, item: false, contract: false, pitch: false, callsheet: false, storyboard: false, episode: false, portfolio: false, ref: false, brief: false };
+        const appliedDeepLinks = { card: false, item: false, contract: false, pitch: false, callsheet: false, storyboard: false, episode: false, portfolio: false, ref: false, brief: false, deliver: false };
         let hasCloudConfigLoaded = false;
         let deepLinkLoaderTimer = null;
 
@@ -4831,6 +5075,7 @@
                 else if (params.get("storyboard")) showDeepLinkLoader("جاري فتح الستوري بورد...");
                 else if (params.get("contract")) showDeepLinkLoader("جاري فتح الاتفاقية الإلكترونية...");
                 else if (params.get("brief")) showDeepLinkLoader("جاري فتح نموذج بيانات وهوية المشروع...");
+                else if (params.get("deliver")) showDeepLinkLoader("جاري فتح بوابة تسليم ومراجعة الأعمال...");
                 else if (params.get("folder") || params.get("item")) showDeepLinkLoader("جاري فتح العمل المطلوب...");
             } catch (e) {}
         }
@@ -4852,6 +5097,12 @@
                 if (briefParam && !appliedDeepLinks.brief && isFirebaseReady) {
                     appliedDeepLinks.brief = true;
                     window.openCreativeBriefModal(briefParam);
+                }
+
+                const delId = params.get("deliver");
+                if (delId && !appliedDeepLinks.deliver && isFirebaseReady) {
+                    appliedDeepLinks.deliver = true;
+                    window.openClientDeliveryById(delId);
                 }
 
                 const pitchId = params.get("pitch");
@@ -5002,9 +5253,9 @@
             }
             renderMediaModalCurrent();
         };
-        window.openShowreelModal = () => {
+        window.openShowreelModal = (startSec = 0) => {
             trackAnalyticsEvent("showreel_open");
-            state.lightboxList = [{ type: "video", titleAr: "الشوريل الرسمي — ASHOUR SCHOOL", url: state.data.showreelUrl || "https://www.youtube.com/watch?v=aqz-KE-bpKQ" }];
+            state.lightboxList = [{ _isShowreel: true, _startSec: Number(startSec) || 0, type: "video", titleAr: "الشوريل الرسمي — ASHOUR SCHOOL", url: state.data.showreelUrl || "https://www.youtube.com/watch?v=aqz-KE-bpKQ" }];
             state.lightboxIdx = 0;
             renderMediaModalCurrent();
         };
@@ -6327,6 +6578,7 @@
             if (!c) return showToast("عذراً، لم يتم العثور على هذه الاتفاقية");
 
             activeContractDoc = c;
+            trackShareableLinkView("ashour_contracts", c.id, c.views || 0);
             document.getElementById("ct-view-id").textContent = `Contract #${c.id}`;
             document.getElementById("ct-view-body").innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
@@ -7155,7 +7407,7 @@
             const body = document.getElementById("mini-floating-body");
             if (!body) return;
             body.innerHTML = yt
-                ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?autoplay=1${item._startSec ? `&start=${item._startSec}` : ""}" allow="autoplay; fullscreen" allowfullscreen></iframe>`
                 : `<video controls autoplay class="w-full h-full"><source src="${escHtml(item.url)}" /></video>`;
             window.closeMediaModal();
             document.getElementById("mini-floating-player")?.classList.remove("hidden");
@@ -8088,6 +8340,7 @@ ${url.toString()}`;
             hideDeepLinkLoader();
             if (!p) return showToast("عذراً، لم يتم العثور على هذا العرض المخصص");
             activePitchDoc = p;
+            trackShareableLinkView("ashour_pitches", p.id, p.views || 0);
             const allPf = state.data.portfolio || [];
             const items = (p.itemIds || []).map((pid) => allPf.find((x) => x.id === pid)).filter(Boolean);
             const isAr = state.lang === "ar";
@@ -8321,6 +8574,7 @@ ${url.toString()}`;
             hideDeepLinkLoader();
             if (!cs) return showToast("عذراً، لم يتم العثور على هذا الكول شيت");
             activeCallSheetDoc = cs;
+            trackShareableLinkView("ashour_callsheets", cs.id, cs.views || 0);
             document.getElementById("cs-view-id").textContent = cs.id;
             document.getElementById("cs-view-date").textContent = `📅 التاريخ: ${cs.date}`;
             document.getElementById("cs-view-body").innerHTML = `
@@ -8671,7 +8925,7 @@ ${url.toString()}`;
             const intro = document.getElementById("cinema-aperture-intro");
             if (!intro) return;
             const params = new URLSearchParams(window.location.search);
-            const skip = params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || params.has("storyboard") || params.has("episode") || params.has("item") || params.has("folder") || params.has("brief") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+            const skip = params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || params.has("storyboard") || params.has("episode") || params.has("item") || params.has("folder") || params.has("brief") || params.has("deliver") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
             if (skip) {
                 intro.remove();
                 return;
@@ -9215,6 +9469,7 @@ ${url.toString()}`;
             hideDeepLinkLoader();
             if (!sb) return showToast("لم يتم العثور على هذا الستوري بورد");
             activeStoryboardDoc = sb;
+            trackShareableLinkView("ashour_storyboards", sb.id, sb.views || 0);
             document.getElementById("sb-view-id").textContent = sb.id;
             document.getElementById("sb-view-total").textContent = `⏱️ المدة الإجمالية: ${formatSecToMinSec(sb.totalDuration)} (${sb.totalDuration || 0}s)`;
             let runningSec = 0;
@@ -10806,6 +11061,571 @@ ${url.toString()}`;
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = "إرسال البيانات واللوجو ✓"; }
             }
+        };
+
+
+        // =========================================================
+        // LINK VIEW TRACKER + CLIENT DELIVERY & PROOFING PORTAL
+        // =========================================================
+        const trackedViewsSession = new Set();
+        async function trackShareableLinkView(collectionName, docId, currentViews = 0) {
+            const key = `${collectionName}:${docId}`;
+            if (!docId || trackedViewsSession.has(key) || !isFirebaseReady || !db) return;
+            trackedViewsSession.add(key);
+            try {
+                await setDoc(doc(db, collectionName, docId), {
+                    views: (Number(currentViews) || 0) + 1,
+                    lastViewedAt: Date.now()
+                }, { merge: true });
+            } catch (e) {
+                // Silent if rules restrict unauthenticated view increments
+            }
+        }
+
+        let activeDeliveryDoc = null;
+        let activeDeliverySelectedPhotos = [];
+
+        window.openClientDeliveryById = async (id) => {
+            let d = (state.data.deliveries || []).find((x) => x.id === id);
+            if (!d) d = await fetchShareableDocById("ashour_deliveries", "deliveries", id);
+            hideDeepLinkLoader();
+            if (!d) return showToast("عذراً، لم يتم العثور على رابط التسليم هذا");
+            activeDeliveryDoc = d;
+            activeDeliverySelectedPhotos = Array.isArray(d.selectedPhotos) ? [...d.selectedPhotos] : [];
+            trackShareableLinkView("ashour_deliveries", d.id, d.views || 0);
+            renderClientDeliveryModal();
+            document.getElementById("client-delivery-modal")?.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeClientDeliveryModal = () => {
+            document.getElementById("client-delivery-modal")?.classList.add("hidden");
+            document.body.classList.remove("modal-open");
+            const vp = document.getElementById("del-video-player");
+            if (vp) vp.innerHTML = "";
+        };
+
+        function renderClientDeliveryModal() {
+            const d = activeDeliveryDoc;
+            if (!d) return;
+            const isApproved = d.status === "approved";
+            document.getElementById("del-view-title").textContent = `${d.projectTitle || "تسليم مشروع"} — ${d.clientName || ""}`;
+            document.getElementById("del-view-sub").textContent = `رقم التسليم: ${d.id}`;
+            const stBadge = document.getElementById("del-view-status-badge");
+            if (stBadge) {
+                stBadge.textContent = isApproved ? "✅ تم اعتماد النسخة النهائية" : "⏳ قيد المراجعة";
+                stBadge.className = isApproved
+                    ? "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                    : "px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-400/40";
+            }
+
+            const notesEl = document.getElementById("del-view-notes");
+            if (notesEl) {
+                if (d.notes) {
+                    notesEl.textContent = `📌 ملاحظة من ASHOUR SCHOOL: ${d.notes}`;
+                    notesEl.classList.remove("hidden");
+                } else {
+                    notesEl.classList.add("hidden");
+                }
+            }
+
+            // Video section
+            const vidSec = document.getElementById("del-video-section");
+            const vidPlayer = document.getElementById("del-video-player");
+            if (d.videoUrl && vidSec && vidPlayer) {
+                vidSec.classList.remove("hidden");
+                const yt = getYouTubeId(d.videoUrl);
+                vidPlayer.innerHTML = yt
+                    ? `<iframe class="w-full aspect-video" src="https://www.youtube.com/embed/${yt}" allowfullscreen></iframe>`
+                    : `<video id="del-html5-video" controls playsinline class="w-full aspect-video bg-black"><source src="${escHtml(d.videoUrl)}" /></video>`;
+                renderDeliveryCommentsList();
+            } else if (vidSec) {
+                vidSec.classList.add("hidden");
+            }
+
+            // Photos section
+            const phSec = document.getElementById("del-photos-section");
+            const phGrid = document.getElementById("del-photos-grid");
+            const photos = Array.isArray(d.photos) ? d.photos : [];
+            if (photos.length && phSec && phGrid) {
+                phSec.classList.remove("hidden");
+                document.getElementById("del-selected-photos-cnt").textContent = String(activeDeliverySelectedPhotos.length);
+                phGrid.innerHTML = photos.map((src, idx) => {
+                    const isSel = activeDeliverySelectedPhotos.includes(idx);
+                    return `
+                    <div onclick="toggleDeliveryPhotoSelect(${idx})" class="relative cursor-pointer rounded-2xl overflow-hidden border-2 transition-all ${isSel ? 'border-rose-400 ring-2 ring-rose-400/40' : 'border-white/10 hover:border-cyan-400/50'}">
+                        <img src="${escHtml(src)}" loading="lazy" class="w-full aspect-square object-cover" />
+                        <span class="absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${isSel ? 'bg-rose-500 text-white' : 'bg-black/65 text-slate-300'}">${isSel ? '❤️' : '🤍'}</span>
+                        <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/70 text-[10px] font-mono text-white">#${idx + 1}</span>
+                    </div>`;
+                }).join("");
+            } else if (phSec) {
+                phSec.classList.add("hidden");
+            }
+
+            // Approval & Final Download Box
+            const appHead = document.getElementById("del-approve-heading");
+            const appSub = document.getElementById("del-approve-sub");
+            const appActs = document.getElementById("del-approve-actions");
+            if (isApproved) {
+                if (appHead) appHead.textContent = "✅ تم اعتماد النسخة النهائية بنجاح!";
+                if (appSub) appSub.textContent = d.downloadUrl ? "يمكنك الآن تحميل ملفاتك النهائية بأعلى جودة من الرابط بالأسفل:" : "شكراً لك! تم إبلاغ فريق ASHOUR SCHOOL باعتمادك.";
+                if (appActs) {
+                    appActs.innerHTML = d.downloadUrl
+                        ? `<a href="${escHtml(d.downloadUrl)}" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-2xl text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg">⬇️ تحميل الملفات النهائية (Drive)</a>`
+                        : `<span class="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-black">تم الاعتماد ✓</span>`;
+                }
+            } else {
+                if (appHead) appHead.textContent = "هل النسخة جاهزة ومناسبة؟";
+                if (appSub) appSub.textContent = d.downloadUrl ? "بمجرد اعتماد النسخة النهائية بيتفتحلك رابط تحميل الملفات بأعلى جودة فوراً" : "اضغط اعتماد لإبلاغ الفريق بانتهاء المراجعة";
+                if (appActs) {
+                    appActs.innerHTML = `<button type="button" onclick="approveClientDelivery()" class="px-6 py-3 rounded-2xl text-sm font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white shadow-lg hover:opacity-95">اعتماد النسخة النهائية ✓</button>`;
+                }
+            }
+        }
+
+        function renderDeliveryCommentsList() {
+            const listEl = document.getElementById("del-comments-list");
+            if (!listEl || !activeDeliveryDoc) return;
+            const cmts = Array.isArray(activeDeliveryDoc.comments) ? activeDeliveryDoc.comments : [];
+            listEl.innerHTML = cmts.length === 0
+                ? `<p class="text-[11px] text-slate-400 text-center py-2">لا توجد ملاحظات مسجلة بعد.</p>`
+                : cmts.map((c) => `
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-start justify-between gap-2 text-xs">
+                    <div class="space-y-0.5">
+                        <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono font-black text-[10px]" dir="ltr">⏱️ ${escHtml(c.time || "عام")}</span>
+                        <p class="text-slate-200 mt-1">${escHtml(c.text)}</p>
+                    </div>
+                    <span class="text-[10px] text-slate-400 shrink-0">${c.at ? new Date(c.at).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }) : ""}</span>
+                </div>`).join("");
+        }
+
+        window.captureDeliveryVideoTime = () => {
+            const vid = document.getElementById("del-html5-video");
+            const inp = document.getElementById("del-cmt-time");
+            if (!inp) return;
+            if (vid && !isNaN(vid.currentTime)) {
+                const s = Math.floor(vid.currentTime);
+                const mm = String(Math.floor(s / 60)).padStart(2, "0");
+                const ss = String(s % 60).padStart(2, "0");
+                inp.value = `${mm}:${ss}`;
+                showToast(`تم التقاط التوقيت ${mm}:${ss}`);
+            } else {
+                inp.focus();
+                showToast("اكتب الدقيقة والثانية (مثال: 00:35)");
+            }
+        };
+
+        window.addDeliveryCommentFromClient = async () => {
+            if (!activeDeliveryDoc) return;
+            const time = (document.getElementById("del-cmt-time")?.value || "").trim() || "عام";
+            const text = (document.getElementById("del-cmt-text")?.value || "").trim();
+            if (!text) return showToast("اكتب ملاحظتك أولاً");
+            const cmts = [...(activeDeliveryDoc.comments || []), { time, text, at: Date.now() }];
+            activeDeliveryDoc.comments = cmts;
+            document.getElementById("del-cmt-text").value = "";
+            renderDeliveryCommentsList();
+            try {
+                if (isFirebaseReady && db) {
+                    await setDoc(doc(db, "ashour_deliveries", activeDeliveryDoc.id), { comments: cmts }, { merge: true });
+                }
+                showToast("تم إرسال الملاحظة للفريق ✓");
+            } catch (e) {
+                showToast("تم تسجيل الملاحظة محلياً — تأكد من تحديث قواعد Firebase");
+            }
+        };
+
+        window.toggleDeliveryPhotoSelect = (idx) => {
+            const i = activeDeliverySelectedPhotos.indexOf(idx);
+            if (i >= 0) activeDeliverySelectedPhotos.splice(i, 1);
+            else activeDeliverySelectedPhotos.push(idx);
+            renderClientDeliveryModal();
+        };
+
+        window.saveDeliveryPhotoSelection = async () => {
+            if (!activeDeliveryDoc) return;
+            activeDeliveryDoc.selectedPhotos = [...activeDeliverySelectedPhotos];
+            try {
+                if (isFirebaseReady && db) {
+                    await setDoc(doc(db, "ashour_deliveries", activeDeliveryDoc.id), { selectedPhotos: activeDeliveryDoc.selectedPhotos }, { merge: true });
+                }
+                showToast(`تم حفظ اختيار (${activeDeliverySelectedPhotos.length}) صورة وإرسالها للفريق ✓`);
+            } catch (e) {
+                showToast("تم حفظ الاختيار محلياً");
+            }
+        };
+
+        window.approveClientDelivery = async () => {
+            if (!activeDeliveryDoc) return;
+            if (!confirm("هل أنت متأكد من اعتماد النسخة النهائية؟")) return;
+            activeDeliveryDoc.status = "approved";
+            activeDeliveryDoc.approvedAt = Date.now();
+            try {
+                if (isFirebaseReady && db) {
+                    await setDoc(doc(db, "ashour_deliveries", activeDeliveryDoc.id), {
+                        status: "approved",
+                        approvedAt: activeDeliveryDoc.approvedAt,
+                        selectedPhotos: activeDeliverySelectedPhotos
+                    }, { merge: true });
+                }
+                renderClientDeliveryModal();
+                showToast("تم اعتماد النسخة النهائية بنجاح ✓");
+            } catch (e) {
+                renderClientDeliveryModal();
+                showToast("تم الاعتماد ✓");
+            }
+        };
+
+
+        // =========================================================
+        // V21: CINEMA DISPLAY UPGRADES + AI STUDIO ASSISTANT
+        // =========================================================
+        function renderHeroShowreelChapters() {
+            const box = document.getElementById("hero-showreel-chapters");
+            if (!box) return;
+            const isAr = state.lang === "ar";
+            const chapters = (state.data.showreelChapters && state.data.showreelChapters.length) ? state.data.showreelChapters : DEFAULT_DATA.showreelChapters;
+            box.innerHTML = chapters.map((ch) => `
+                <button type="button" onclick="openShowreelModal(${Number(ch.sec) || 0})" class="px-2.5 py-1 rounded-full glass-panel border border-white/10 hover:border-cyan-400/60 text-[11px] font-bold text-slate-200 hover:text-cyan-200 transition-all flex items-center gap-1.5">
+                    <span class="font-mono text-cyan-300 text-[10px]" dir="ltr">${escHtml(ch.time || "00:00")}</span>
+                    <span>${escHtml(isAr ? (ch.labelAr || ch.labelEn) : (ch.labelEn || ch.labelAr))}</span>
+                </button>
+            `).join("");
+        }
+
+        function renderLightboxShowreelChapters(item) {
+            const box = document.getElementById("media-modal-chapters");
+            if (!box) return;
+            if (!item || !item._isShowreel) {
+                box.classList.add("hidden");
+                box.innerHTML = "";
+                return;
+            }
+            const isAr = state.lang === "ar";
+            const chapters = (state.data.showreelChapters && state.data.showreelChapters.length) ? state.data.showreelChapters : DEFAULT_DATA.showreelChapters;
+            box.classList.remove("hidden");
+            box.innerHTML = `<span class="text-[11px] font-black text-slate-400 ml-1">${isAr ? "فصول الشوريل:" : "Chapters:"}</span>` + chapters.map((ch) => `
+                <button type="button" onclick="openShowreelModal(${Number(ch.sec) || 0})" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${Number(item._startSec) === Number(ch.sec) ? 'bg-cyan-500 text-black' : 'bg-white/10 hover:bg-white/20 text-cyan-200'}">
+                    <span class="font-mono" dir="ltr">${escHtml(ch.time)}</span> • ${escHtml(isAr ? (ch.labelAr || ch.labelEn) : (ch.labelEn || ch.labelAr))}
+                </button>
+            `).join("");
+        }
+
+        function renderFeaturedWorkStrip() {
+            const grid = document.getElementById("featured-work-grid");
+            if (!grid) return;
+            const isAr = state.lang === "ar";
+            const allPf = getSortedPortfolio();
+            const specs = [
+                { subcat: "realestate", ar: "إعلانات العقارات", en: "Real Estate", icon: "🏢", fallback: "https://placehold.co/600x360/1a0b2e/67e8f9?text=REAL+ESTATE" },
+                { subcat: "schools", ar: "المدارس والجامعات", en: "Schools & Graduations", icon: "🎓", fallback: "https://placehold.co/600x360/2b1254/d6adff?text=SCHOOLS" },
+                { subcat: "events", ar: "تغطية الإيفنتات", en: "Events & Summits", icon: "🎤", fallback: "https://placehold.co/600x360/0f172a/22d3ee?text=EVENTS" },
+                { subcat: "reels", ar: "الريلز والدرون", en: "Reels & Drone", icon: "📱", fallback: "https://placehold.co/600x360/20053b/34d399?text=REELS" }
+            ];
+            grid.innerHTML = specs.map((sp) => {
+                const matches = allPf.filter((x) => x.subcat === sp.subcat);
+                const cover = matches[0] ? getItemCover(matches[0]) : sp.fallback;
+                return `
+                <button type="button" onclick="jumpToFeaturedSpecialty('${sp.subcat}')" class="spotlight-card keep-dark-surface relative aspect-[16/9] rounded-2xl overflow-hidden border border-white/15 hover:border-cyan-400/60 text-right group shadow-lg">
+                    <img src="${escHtml(cover)}" alt="${escHtml(sp.ar)}" loading="lazy" class="w-full h-full object-cover opacity-75 group-hover:scale-110 transition-transform duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent p-3.5 flex flex-col justify-end">
+                        <div class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5"><span>${sp.icon}</span><span class="truncate">${escHtml(isAr ? sp.ar : sp.en)}</span></div>
+                        <div class="text-[10px] font-bold text-cyan-300 mt-0.5">${matches.length ? `${matches.length} ${isAr ? "عمل" : "works"} • ` : ""}${isAr ? "استكشف ←" : "Explore →"}</div>
+                    </div>
+                </button>`;
+            }).join("");
+        }
+
+        window.jumpToFeaturedSpecialty = (subcat) => {
+            if (subcat === "reels") {
+                const reels = getSortedPortfolio().filter((x) => x.type === "video" && (x.subcat === "reels" || String(x.url || "").includes("/shorts/")));
+                if (reels.length) return window.openReelsFeedModal();
+            }
+            state.pfType = "all";
+            state.pfSubcat = subcat;
+            state.pfOpenFolder = null;
+            state.pfOpenSubfolder = null;
+            renderPortfolio();
+            document.getElementById("portfolio")?.scrollIntoView({ behavior: "smooth" });
+        };
+
+        // Hover Video Preview (MP4 inline muted preview + YouTube subtle badge)
+        window.startCardHoverVideo = (cardEl, url, type) => {
+            if (type !== "video" || !url) return;
+            const mount = cardEl.querySelector(".hover-vid-mount");
+            if (!mount || mount.dataset.playing === "1") return;
+            if (/\.(mp4|webm|mov)(\?|$)/i.test(url)) {
+                mount.dataset.playing = "1";
+                mount.innerHTML = `<video autoplay muted loop playsinline class="w-full h-full object-cover"><source src="${escHtml(url)}" /></video>`;
+            }
+        };
+
+        window.stopCardHoverVideo = (cardEl) => {
+            const mount = cardEl.querySelector(".hover-vid-mount");
+            if (!mount) return;
+            mount.dataset.playing = "0";
+            mount.innerHTML = "";
+        };
+
+        window.requestSimilarProjectFromEditorial = (folderName) => {
+            const notesEl = document.getElementById("bk-notes");
+            if (notesEl) notesEl.value = `أرغب في تنفيذ مشروع تصوير وإنتاج بنفس مستوى مشروع: (${folderName})`;
+            window.switchContactHubTab("booking");
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            showToast("تم تجهيز طلب مشروع مشابه في فورم الحجز ✓");
+        };
+
+        window.toggleTheaterMode = () => {
+            const mm = document.getElementById("media-modal");
+            if (!mm) return;
+            const active = mm.classList.toggle("theater-mode");
+            showToast(active ? "🎬 تم تفعيل وضع السينما المظلمة" : "تم إلغاء وضع السينما");
+        };
+
+        function renderLightboxRelatedWorks(item) {
+            const box = document.getElementById("media-modal-related");
+            if (!box) return;
+            if (!item || !item.id) {
+                box.classList.add("hidden");
+                return;
+            }
+            const allPf = getSortedPortfolio().filter((x) => x.id !== item.id);
+            let rel = allPf.filter((x) => item.subcat && x.subcat === item.subcat).slice(0, 3);
+            if (rel.length < 3) {
+                const extras = allPf.filter((x) => !rel.some((r) => r.id === x.id) && x.type === item.type).slice(0, 3 - rel.length);
+                rel = [...rel, ...extras];
+            }
+            if (!rel.length) {
+                box.classList.add("hidden");
+                return;
+            }
+            const isAr = state.lang === "ar";
+            box.classList.remove("hidden");
+            box.innerHTML = `
+                <div class="text-[11px] font-black text-slate-400">${isAr ? "✨ أعمال مشابهة قد تعجبك:" : "✨ Related Works:"}</div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    ${rel.map((r) => `
+                        <button type="button" onclick="openMediaFromPortfolio('${escHtml(r.id)}')" class="flex items-center gap-2 p-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-cyan-400/50 text-right transition-all min-w-0">
+                            <img src="${escHtml(getItemCover(r))}" class="w-12 h-9 rounded-lg object-cover shrink-0" />
+                            <div class="min-w-0">
+                                <div class="text-[11px] font-black text-white truncate">${escHtml(isAr ? (r.titleAr || r.folderAr) : (r.titleEn || r.folderEn))}</div>
+                                <div class="text-[9px] text-cyan-300 truncate">${r.type === "video" ? "🎬 فيديو" : "📷 صورة"}</div>
+                            </div>
+                        </button>`).join("")}
+                </div>`;
+        }
+
+        // Full-Screen Vertical Reels Swipe Feed
+        window.openReelsFeedModal = (startId = "") => {
+            const reels = getSortedPortfolio().filter((x) => x.type === "video" && (x.subcat === "reels" || String(x.url || "").includes("/shorts/")));
+            if (!reels.length) return showToast("لا توجد ريلز متاحة حالياً");
+            const modal = document.getElementById("reels-feed-modal");
+            const container = document.getElementById("reels-feed-container");
+            if (!modal || !container) return;
+            const isAr = state.lang === "ar";
+
+            container.innerHTML = reels.map((r, idx) => {
+                const yt = getYouTubeId(r.url);
+                const title = isAr ? (r.titleAr || r.folderAr || "ASHOUR REEL") : (r.titleEn || r.folderEn || "ASHOUR REEL");
+                const player = yt
+                    ? `<iframe class="w-full h-full" src="https://www.youtube.com/embed/${yt}?rel=0&playsinline=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+                    : `<video controls playsinline loop class="w-full h-full object-cover"><source src="${escHtml(r.url)}" /></video>`;
+                return `
+                <div class="reel-feed-slide bg-black" data-reel-idx="${idx}">
+                    <div class="relative w-full max-w-[420px] h-[88dvh] rounded-3xl overflow-hidden border border-white/15 bg-black shadow-2xl">
+                        ${player}
+                        <div class="absolute inset-x-0 bottom-0 p-4 pt-12 bg-gradient-to-t from-black/95 via-black/45 to-transparent pointer-events-none">
+                            <div class="text-xs font-black text-cyan-300">@ASHOUR.SCHOOL</div>
+                            <div class="text-sm font-black text-white mt-0.5">${escHtml(title)}</div>
+                            <div class="text-[11px] text-slate-300">${escHtml(r.folderAr || "")}</div>
+                        </div>
+                        <div class="absolute left-3 bottom-24 flex flex-col gap-2.5 z-20">
+                            <button type="button" onclick="closeReelsFeedModal(); requestSimilarProjectFromEditorial('${escHtml(title)}')" class="px-3 py-2 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white text-[11px] font-black shadow-lg">اطلب ريل مشابه</button>
+                            <button type="button" onclick="copyTextSafe(window.location.origin + window.location.pathname + '?item=${escHtml(r.id)}', 'تم نسخ رابط الريل ✓')" class="px-3 py-2 rounded-2xl bg-black/75 border border-white/20 text-white text-[11px] font-black">🔗 مشاركة</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join("");
+
+            const counterEl = document.getElementById("reels-feed-counter");
+            if (counterEl) counterEl.textContent = `1 / ${reels.length}`;
+            container.onscroll = () => {
+                const idx = Math.round(container.scrollTop / window.innerHeight);
+                if (counterEl) counterEl.textContent = `${Math.min(reels.length, Math.max(1, idx + 1))} / ${reels.length}`;
+            };
+
+            modal.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+            if (startId) {
+                const sIdx = reels.findIndex((r) => r.id === startId);
+                if (sIdx > 0) setTimeout(() => { container.scrollTop = sIdx * window.innerHeight; }, 80);
+            }
+        };
+
+        window.closeReelsFeedModal = () => {
+            document.getElementById("reels-feed-modal")?.classList.add("hidden");
+            document.body.classList.remove("modal-open");
+            const c = document.getElementById("reels-feed-container");
+            if (c) c.innerHTML = "";
+        };
+
+        // =========================================================
+        // AI STUDIO ASSISTANT ENGINE (Smart Local Brain + Optional Gemini API)
+        // =========================================================
+        let aiChatHistory = [];
+
+        window.toggleAiAssistant = (open) => {
+            const drawer = document.getElementById("ai-assistant-drawer");
+            if (!drawer) return;
+            const shouldOpen = open !== undefined ? open : drawer.classList.contains("hidden");
+            drawer.classList.toggle("hidden", !shouldOpen);
+            if (shouldOpen && aiChatHistory.length === 0) {
+                const cfg = state.data.aiConfig || DEFAULT_DATA.aiConfig;
+                const welcome = state.lang === "ar" ? (cfg.welcomeAr || DEFAULT_DATA.aiConfig.welcomeAr) : (cfg.welcomeEn || DEFAULT_DATA.aiConfig.welcomeEn);
+                appendAiMessage("bot", welcome);
+            }
+            if (shouldOpen) {
+                setTimeout(() => document.getElementById("ai-chat-input")?.focus(), 120);
+                if (window.lucide) lucide.createIcons();
+            }
+        };
+
+        function appendAiMessage(role, text, extraHtml = "") {
+            aiChatHistory.push({ role, text });
+            const box = document.getElementById("ai-chat-messages");
+            if (!box) return;
+            const isUser = role === "user";
+            const div = document.createElement("div");
+            div.className = `flex flex-col ${isUser ? "items-start" : "items-end"} gap-1.5`;
+            div.innerHTML = `
+                <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed whitespace-pre-line ${isUser ? 'bg-ashour-600 text-white rounded-tr-sm font-bold' : 'bg-white/10 border border-white/10 text-slate-100 rounded-tl-sm'}">${escHtml(text)}</div>
+                ${extraHtml ? `<div class="max-w-[92%] w-full">${extraHtml}</div>` : ""}
+            `;
+            box.appendChild(div);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function buildLocalSmartAiReply(q) {
+            const t = normalizeArabicText(q);
+            const allPf = getSortedPortfolio();
+            const qc = { ...DEFAULT_DATA.quoteConfig, ...(state.data.quoteConfig || {}) };
+            const wa = (state.data.whatsapp || "201000000000").replace(/[^0-9]/g, "");
+
+            // 1. Portfolio / Works inquiry
+            const catMap = [
+                { keys: ["عقار", "فيل", "شقق", "كمبوند", "real estate"], subcat: "realestate", label: "العقارات" },
+                { keys: ["مدرس", "جامع", "تخرج", "school", "طلاب"], subcat: "schools", label: "المدارس والجامعات" },
+                { keys: ["ايفنت", "مؤتمر", "معرض", "بطول", "event"], subcat: "events", label: "الإيفنتات والمؤتمرات" },
+                { keys: ["ريل", "تيك توك", "سوشيال", "reel", "درون", "drone"], subcat: "reels", label: "الريلز والسوشيال ميديا" },
+                { keys: ["شرك", "مصنع", "براند", "اعلان", "company"], subcat: "companies", label: "الشركات والبراندات" },
+                { keys: ["وزار", "حكوم"], subcat: "ministries", label: "الوزارات والجهات الرسمية" }
+            ];
+            const matchedCat = catMap.find((c) => c.keys.some((k) => t.includes(normalizeArabicText(k))));
+            if (matchedCat || t.includes("اعمال") || t.includes("شغل") || t.includes("وريني") || t.includes("معرض")) {
+                const works = matchedCat
+                    ? allPf.filter((x) => x.subcat === matchedCat.subcat).slice(0, 3)
+                    : allPf.slice(0, 3);
+                const cardsHtml = works.length ? `<div class="grid grid-cols-3 gap-1.5">${works.map((w) => `
+                    <button type="button" onclick="toggleAiAssistant(false); openMediaFromPortfolio('${escHtml(w.id)}')" class="rounded-xl overflow-hidden border border-cyan-400/35 bg-black/50 text-right hover:scale-[1.03] transition-transform">
+                        <img src="${escHtml(getItemCover(w))}" class="w-full aspect-video object-cover" />
+                        <div class="p-1 text-[9px] font-black text-white truncate">${escHtml(w.titleAr || w.folderAr)}</div>
+                    </button>`).join("")}</div>` : "";
+                return {
+                    text: matchedCat
+                        ? `أكيد! دي أبرز أعمالنا في مجال (${matchedCat.label}) — اضغط على أي عمل لمشاهدته فوراً:`
+                        : `دي أحدث وأقوى مختاراتنا في ASHOUR SCHOOL — اضغط على أي لقطة أو فيديو لفتحه مباشرة:`,
+                    extraHtml: cardsHtml
+                };
+            }
+
+            // 2. Pricing / Quote inquiry
+            if (t.includes("سعر") || t.includes("تكلف") || t.includes("بكام") || t.includes("اسعار") || t.includes("عرض") || t.includes("price")) {
+                const startEst = Math.round((qc.baseHour || 1200) * 3);
+                return {
+                    text: `التسعير في ASHOUR SCHOOL بيعتمد على عدد ساعات التصوير والمخرج المطلوب (صور / فيديو / ريلز) والإضافات زي الدرون.\n• البداية التقريبية للتغطيات تبدأ من حوالي ${startEst.toLocaleString("en-US")} ج.م.\n• الدرون: +${(qc.drone || 3500).toLocaleString("en-US")} ج.م | المونتاج السريع 24 ساعة: +${(qc.express || 2000).toLocaleString("en-US")} ج.م.`,
+                    extraHtml: `<button type="button" onclick="toggleAiAssistant(false); switchContactHubTab('quote'); document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})" class="w-full py-2 rounded-xl text-[11px] font-black bg-cyan-600/35 hover:bg-cyan-600/55 text-cyan-100 border border-cyan-400/40">🧮 افتح حاسبة التكلفة التفاعلية الآن</button>`
+                };
+            }
+
+            // 3. Availability / Busy Dates
+            if (t.includes("ميعاد") || t.includes("موعد") || t.includes("متاح") || t.includes("فاضي") || t.includes("تاريخ") || t.includes("حجز") || t.includes("book")) {
+                const todayIso = new Date().toISOString().slice(0, 10);
+                const busy = getNormalizedBusyDates().filter((d) => d.date >= todayIso).slice(0, 5);
+                const busyText = busy.length
+                    ? `\n📅 الأيام المحجوزة قريباً: ${busy.map((b) => b.date).join(" ، ")}.\nباقي الأيام متاحة للحجز فوراً!`
+                    : `\n✅ جدولنا متاح حالياً لتحديد الموعد اللي يناسبك!`;
+                return {
+                    text: `حالة الحجوزات الحالية: (${state.data.availabilityAr || "متاح لحجوزات هذا الشهر"}).${busyText}`,
+                    extraHtml: `<div class="flex gap-1.5"><button type="button" onclick="toggleAiAssistant(false); switchContactHubTab('booking'); document.getElementById('contact')?.scrollIntoView({behavior:'smooth'})" class="flex-1 py-2 rounded-xl text-[11px] font-black bg-ashour-600 text-white">📅 احجز موعدك الآن</button><a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl text-[11px] font-black bg-emerald-600 text-white">💬 واتساب</a></div>`
+                };
+            }
+
+            // 4. Training / Workshops
+            if (t.includes("تدريب") || t.includes("كورس") || t.includes("ورش") || t.includes("اتعلم") || t.includes("train")) {
+                const ws = state.data.upcomingWorkshop || {};
+                const wsMsg = ws.enabled
+                    ? `🎓 متاح حالياً التسجيل في: (${ws.titleAr}) — ${ws.dateAr || ""} في ${ws.locationAr || ""}.`
+                    : `🎓 بنقدّم ورش وتدريبات عملية 100% على التصوير والمونتاج للمؤسسات والمدارس والفرق في موقعكم.`;
+                return {
+                    text: wsMsg,
+                    extraHtml: `<button type="button" onclick="toggleAiAssistant(false); document.getElementById('training')?.scrollIntoView({behavior:'smooth'})" class="w-full py-2 rounded-xl text-[11px] font-black bg-emerald-600/35 text-emerald-200 border border-emerald-400/40">🎓 استكشف قسم التدريب والورش</button>`
+                };
+            }
+
+            // 5. Gear
+            if (t.includes("معدات") || t.includes("كاميرا") || t.includes("عدس") || t.includes("اضاء") || t.includes("gear")) {
+                const gNames = (state.data.gear || []).slice(0, 4).map((g) => `• ${g.nameAr}`).join("\n");
+                return {
+                    text: `بنصور بأحدث معدات الإنتاج السينمائي 4K:\n${gNames || "• كاميرات 4K Full-Frame وعدسات برايم وإضاءة سينمائية ودرون"}`,
+                    extraHtml: `<button type="button" onclick="toggleAiAssistant(false); document.getElementById('gear')?.scrollIntoView({behavior:'smooth'})" class="w-full py-2 rounded-xl text-[11px] font-black bg-ashour-600/40 text-ashour-100">🎥 عرض كل المعدات</button>`
+                };
+            }
+
+            // 6. Default helpful studio reply
+            return {
+                text: `أهلاً بك في ASHOUR SCHOOL 🎬\nتقدر تسألني عن:\n• الأسعار وحاسبة التكلفة\n• أعمالنا في (العقارات، المدارس، الإيفنتات، الشركات، الريلز)\n• المواعيد المتاحة والحجز\n• ورش التدريب العملي\nأو تتواصل معانا مباشرة على واتساب!`,
+                extraHtml: `<a href="https://wa.me/${wa}?text=${encodeURIComponent("أهلاً ASHOUR SCHOOL، عندي استفسار: " + q)}" target="_blank" rel="noopener" class="block text-center py-2 rounded-xl text-[11px] font-black bg-emerald-600 text-white">💬 إرسال سؤالك مباشرة على واتساب</a>`
+            };
+        }
+
+        async function askGeminiIfConfigured(userPrompt) {
+            const apiKey = (state.data.aiConfig?.apiKey || "").trim();
+            if (!apiKey) return null;
+            try {
+                const sysCtx = `أنت مساعد استوديو ASHOUR SCHOOL للتصوير والإنتاج السينمائي في مصر (بقيادة محمد عاشور). أجب باختصار ولطف بالعامية المصرية المهذبة (2-4 سطور). خدماتنا: تصوير إيفنتات، مدارس وجامعات، شركات، عقارات، ريلز، درون، وتدريب عملي. التوفر الحالي: ${state.data.availabilityAr}. رقم التواصل: ${state.data.phone}.`;
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [{ role: "user", parts: [{ text: `${sysCtx}\n\nسؤال العميل: ${userPrompt}` }] }]
+                    })
+                });
+                if (!res.ok) return null;
+                const json = await res.json();
+                return json?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        window.sendAiQuickPrompt = (text) => {
+            const inp = document.getElementById("ai-chat-input");
+            if (inp) inp.value = text;
+            window.submitAiChatMessage({ preventDefault: () => {} });
+        };
+
+        window.submitAiChatMessage = async (e) => {
+            if (e && e.preventDefault) e.preventDefault();
+            const inp = document.getElementById("ai-chat-input");
+            const q = (inp?.value || "").trim();
+            if (!q) return;
+            inp.value = "";
+            appendAiMessage("user", q);
+
+            const localAns = buildLocalSmartAiReply(q);
+            const llmText = await askGeminiIfConfigured(q);
+            appendAiMessage("bot", llmText || localAns.text, localAns.extraHtml);
         };
 
         function bootApp() {
