@@ -1290,6 +1290,13 @@
                         <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">بيانات ولوجو العميل (Brief)</span></span>
                         <span id="admin-tab-briefs-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-500 text-black shrink-0">0</span>
                     </button>
+                    <button type="button" onclick="switchAdminTab('deliveries')" data-admintab="deliveries" title="بوابة تسليم ومراجعة الأعمال" class="admin-tab-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
+                        <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="package-check" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">تسليم الأعمال (Delivery)</span></span>
+                        <span id="admin-tab-deliveries-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500 text-white shrink-0">0</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('finance')" data-admintab="finance" title="المالية ومتابعة العربون" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
+                        <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">المالية والتحصيل (Finance)</span>
+                    </button>
                 </div>
 
                 <!-- Group 3: Production & Training -->
@@ -1303,6 +1310,9 @@
                     </button>
                     <button type="button" onclick="switchAdminTab('lighting')" data-admintab="lighting" title="رسّام مخطط الإضاءة" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
                         <i data-lucide="sun" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">مخطط الإضاءة (Lighting)</span>
+                    </button>
+                    <button type="button" onclick="switchAdminTab('daily')" data-admintab="daily" title="أدوات الشغل اليومي" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
+                        <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">أدوات الشغل اليومي (Daily)</span>
                     </button>
                     <button type="button" onclick="switchAdminTab('sections')" data-admintab="sections" title="التدريب والمعدات والأسئلة" class="admin-tab-btn w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
                         <span class="flex items-center gap-2.5 min-w-0"><i data-lucide="graduation-cap" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">التدريب، الورش و Q&A</span></span>
@@ -1485,6 +1495,18 @@
                                 <label class="block text-[10px] font-bold text-slate-400 mb-1">كاميرا تانية / إضاءة</label>
                                 <input id="adm-quote-addon" type="number" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 text-xs font-bold text-white" placeholder="2500" />
                             </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 space-y-3">
+                        <h3 class="text-sm font-black text-cyan-300">🎬 فصول الشوريل بالتوقيت (Showreel Chapters — سطر لكل فصل: التوقيت | الاسم)</h3>
+                        <textarea id="adm-showreel-chapters" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono text-white" placeholder="00:00 | عقارات ومشروعات&#10;00:15 | إيفنتات ومؤتمرات&#10;00:32 | مدارس وجامعات&#10;00:48 | ريلز ولقطات درون"></textarea>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 space-y-3">
+                        <h3 class="text-sm font-black text-ashour-300">🤖 إعدادات مساعد ASHOUR الذكي (يعمل تلقائياً بدون مفتاح، ويمكن ربط Gemini API اختيارياً)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <input id="adm-ai-welcome" type="text" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رسالة الترحيب في الشات الذكي" />
+                            <input id="adm-ai-apikey" type="password" dir="ltr" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="Gemini API Key (اختياري)" />
                         </div>
                     </div>
                     <button type="button" onclick="saveGeneralFromAdmin()" class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ الإعدادات العامة</button>
@@ -2461,6 +2483,90 @@
                 </div>
             </div>
 
+
+            <!-- TAB 17: Client Delivery & Proofing Portal -->
+            <div id="admin-panel-deliveries" class="admin-panel hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-6 space-y-4 border border-cyan-400/35">
+                    <div>
+                        <h2 class="text-lg font-black text-cyan-300">📦 إنشاء رابط تسليم ومراجعة للعميل (Client Delivery &amp; Proofing)</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">ارفع رابط الفيديو المبدئي أو صور الألبوم ورابط التحميل النهائي (Google Drive) — العميل يكتب ملاحظاته بالتوقيت أو يختار الصور ويعتمد النسخة النهائية</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <input id="adm-del-client" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم العميل / البراند *" />
+                        <input id="adm-del-project" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="اسم المشروع *" />
+                        <input id="adm-del-phone" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="رقم واتساب العميل (اختياري)" />
+                        <input id="adm-del-video" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-cyan-400/30 text-xs" placeholder="رابط فيديو المراجعة (YouTube / MP4)" />
+                        <input id="adm-del-download" type="text" dir="ltr" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-emerald-400/30 text-xs" placeholder="رابط التحميل النهائي (Google Drive — يفتح بعد الاعتماد)" />
+                        <input id="adm-del-notes" type="text" class="px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/15 text-sm" placeholder="ملاحظة للعميل (اختياري)" />
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                        <label class="block text-xs font-extrabold text-ashour-200">📷 صور للمراجعة والاختيار (اختياري — WebP مضغوط تلقائياً)</label>
+                        <input id="adm-del-photos" type="file" accept="image/*" multiple class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-ashour-600 file:text-white" />
+                    </div>
+                    <button type="button" onclick="createDeliveryFromAdmin()" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg">إنشاء رابط التسليم ونسخه ✓</button>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-6 space-y-4">
+                    <h3 class="text-base font-black text-white">تسليمات المشاريع وملاحظات العملاء (<span id="adm-del-count">0</span>)</h3>
+                    <div id="adm-del-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+            <!-- TAB 18: Mini Finance & Deposits Tracker -->
+            <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="glass-panel rounded-2xl p-4 border border-white/10">
+                        <div class="text-[11px] text-slate-400 font-bold">إجمالي المتفق عليه</div>
+                        <div id="fin-kpi-total" class="text-xl font-black text-white mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-emerald-400/30">
+                        <div class="text-[11px] text-emerald-300 font-bold">المحصّل (العربون والمدفوع)</div>
+                        <div id="fin-kpi-paid" class="text-xl font-black text-emerald-300 mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-amber-400/30">
+                        <div class="text-[11px] text-amber-300 font-bold">المتبقي عند التسليم</div>
+                        <div id="fin-kpi-rem" class="text-xl font-black text-amber-300 mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-cyan-400/30">
+                        <div class="text-[11px] text-cyan-300 font-bold">دخل الشهر الحالي</div>
+                        <div id="fin-kpi-month" class="text-xl font-black text-cyan-300 mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-3 border border-ashour-400/30">
+                    <h3 class="text-sm sm:text-base font-black text-ashour-200">➕ تسجيل عملية مالية / مشروع سريع</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                        <input id="adm-fin-client" type="text" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="العميل / المشروع *" />
+                        <input id="adm-fin-total" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="الإجمالي (ج.م) *" />
+                        <input id="adm-fin-paid" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="المدفوع / العربون (ج.م)" />
+                        <input id="adm-fin-date" type="date" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" />
+                        <button type="button" onclick="addManualFinanceEntry()" class="py-2 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white">إضافة ✓</button>
+                    </div>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-sm sm:text-base font-black text-white">📊 سجل التحصيل (العقود + العمليات المسجلة)</h3>
+                        <span class="text-[11px] text-slate-400">يتم حساب العقود تلقائياً</span>
+                    </div>
+                    <div class="overflow-x-auto rounded-2xl border border-white/10">
+                        <table class="w-full text-xs text-right">
+                            <thead class="bg-white/5 text-slate-300 font-black">
+                                <tr>
+                                    <th class="py-2.5 px-3">العميل / المشروع</th>
+                                    <th class="py-2.5 px-3">الإجمالي</th>
+                                    <th class="py-2.5 px-3">المدفوع</th>
+                                    <th class="py-2.5 px-3">المتبقي</th>
+                                    <th class="py-2.5 px-3">الحالة</th>
+                                    <th class="py-2.5 px-3">إجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adm-fin-tbody" class="divide-y divide-white/10 bg-black/20"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
             <!-- TAB 12: Quick Storyboard Builder -->
             <div id="admin-panel-storyboards" class="admin-panel hidden space-y-6">
                 <div class="glass-panel rounded-2xl p-4 border border-white/10 flex flex-wrap items-center justify-between gap-3">
@@ -2502,6 +2608,89 @@
                 <div class="glass-panel rounded-2xl p-6 space-y-4">
                     <h3 class="text-base font-black text-white">الستوري بورد المحفوظة (<span id="adm-sb-count">0</span>)</h3>
                     <div id="adm-sb-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                </div>
+            </div>
+
+
+            <!-- TAB 19: Daily Studio Hub (Gear Bag, WA Templates, Scratchpad, Pricing) -->
+            <div id="admin-panel-daily" class="admin-panel hidden space-y-6">
+                <!-- 1. Pre-Shoot Gear Bag Checklist -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-cyan-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-black text-cyan-300">🎒 قائمة تجهيز الشنطة قبل النزول (Pre-Shoot Gear Checklist)</h2>
+                            <p class="text-xs text-slate-400">اختر نوع الأوردر وعلّم على كل قطعة وأنت بتحطها في الشنطة</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="loadGearBagPreset('event')" class="px-3 py-1.5 rounded-xl text-xs font-black bg-ashour-600/40 hover:bg-ashour-600 text-white">🎤 إيفنت</button>
+                            <button type="button" onclick="loadGearBagPreset('realestate')" class="px-3 py-1.5 rounded-xl text-xs font-black bg-cyan-600/35 hover:bg-cyan-600 text-white">🏢 عقارات/درون</button>
+                            <button type="button" onclick="loadGearBagPreset('studio')" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/35 hover:bg-emerald-600 text-white">🎬 ستوديو وحلقات</button>
+                            <button type="button" onclick="resetGearBagChecks()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/20 text-slate-200">إعادة تصفير</button>
+                        </div>
+                    </div>
+                    <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden"><div id="daily-bag-progress" class="h-full w-0 bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all"></div></div>
+                    <div id="daily-bag-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
+                    <div class="flex gap-2">
+                        <input id="daily-bag-custom" type="text" class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="+ إضافة قطعة مخصصة للشنطة..." />
+                        <button type="button" onclick="addCustomGearBagItem()" class="px-4 py-2 rounded-xl text-xs font-black bg-cyan-600 text-white">إضافة</button>
+                    </div>
+                </div>
+
+                <!-- 2. Quick WhatsApp Templates -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-emerald-400/30">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-black text-emerald-300">💬 قوالب رسايل واتساب الجاهزة بضغطة واحدة</h3>
+                        <p class="text-xs text-slate-400">اكتب اسم العميل ورقمه مرة واحدة وابعت أي رسالة جاهزة فوراً</p>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input id="wa-tpl-name" type="text" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="اسم العميل (مثال: أ. كريم)" />
+                        <input id="wa-tpl-phone" type="text" dir="ltr" class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-xs sm:text-sm" placeholder="رقم واتساب العميل (اختياري)" />
+                    </div>
+                    <div id="daily-wa-templates-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+
+                <!-- 3. Daily Shoot & Edit Scratchpad (3-Column Kanban) -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-ashour-400/35">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-black text-ashour-200">📋 نوتة ومهام الشغل اليومي (Shoot &amp; Edit Board)</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <input id="daily-task-title" type="text" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs w-52" placeholder="اسم المهمة / المشروع..." />
+                            <select id="daily-task-col" class="px-3 py-1.5 rounded-xl bg-[#130d24] border border-white/15 text-xs font-bold">
+                                <option value="shoot">📅 تصوير الأسبوع</option>
+                                <option value="edit">✂️ جاري المونتاج</option>
+                                <option value="wait">⏳ مستني رد العميل</option>
+                            </select>
+                            <button type="button" onclick="addDailyTaskFromAdmin()" class="px-4 py-1.5 rounded-xl text-xs font-black bg-ashour-600 text-white">+ إضافة</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="p-3.5 rounded-2xl bg-black/30 border border-cyan-400/25 space-y-2.5">
+                            <div class="text-xs font-black text-cyan-300">📅 تصوير الأسبوع</div>
+                            <div id="daily-col-shoot" class="space-y-2"></div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/30 border border-ashour-400/25 space-y-2.5">
+                            <div class="text-xs font-black text-ashour-200">✂️ جاري المونتاج</div>
+                            <div id="daily-col-edit" class="space-y-2"></div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/30 border border-amber-400/25 space-y-2.5">
+                            <div class="text-xs font-black text-amber-300">⏳ مستني رد العميل</div>
+                            <div id="daily-col-wait" class="space-y-2"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Quick Shoot Pricing & Net Margin Calculator -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-4 border border-amber-400/30">
+                    <h3 class="text-base sm:text-lg font-black text-amber-300">🧮 تسعير سريع للأوردر وتكلفة المشوار (خاص بك فقط)</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+                        <div><label class="block text-[10px] text-slate-400 mb-1">ساعات التصوير</label><input id="qp-hours" type="number" value="5" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                        <div><label class="block text-[10px] text-slate-400 mb-1">سعر ساعتك (ج.م)</label><input id="qp-hrate" type="number" value="900" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                        <div><label class="block text-[10px] text-slate-400 mb-1">أيام المونتاج</label><input id="qp-edays" type="number" value="2" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                        <div><label class="block text-[10px] text-slate-400 mb-1">يوم المونتاج (ج.م)</label><input id="qp-erate" type="number" value="1500" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                        <div><label class="block text-[10px] text-slate-400 mb-1">بنزين/مواصلات/إيجار</label><input id="qp-exp" type="number" value="1000" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                        <div><label class="block text-[10px] text-slate-400 mb-1">هامش ربح الاستوديو %</label><input id="qp-margin" type="number" value="25" oninput="recalcQuickShootPrice()" dir="ltr" class="w-full px-3 py-2 rounded-xl bg-black/30 border border-white/15 font-bold" /></div>
+                    </div>
+                    <div id="qp-result-bar" class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2"></div>
                 </div>
             </div>
 
@@ -3316,6 +3505,7 @@
         let cloudStoryboardsDocs = [], legacyConfigStoryboards = [], hasCloudStoryboardsLoaded = false;
         let cloudBriefsDocs = [], legacyConfigBriefs = [], hasCloudBriefsLoaded = false;
         let cloudReferralsDocs = [], legacyConfigReferrals = [], hasCloudReferralsLoaded = false;
+        let cloudDeliveriesDocs = [], legacyConfigDeliveries = [], hasCloudDeliveriesLoaded = false;
 
         const PHOTO_SUBCATS = [
             { id: "events", ar: "إيفنتات", en: "Events" },
@@ -3364,6 +3554,16 @@
             storyboards: [],
             referrals: [],
             briefRequests: [],
+            deliveries: [],
+            financeEntries: [],
+            showreelChapters: [
+                { time: "00:00", sec: 0, labelAr: "عقارات ومشروعات", labelEn: "Real Estate" },
+                { time: "00:15", sec: 15, labelAr: "إيفنتات ومؤتمرات", labelEn: "Events" },
+                { time: "00:32", sec: 32, labelAr: "مدارس وجامعات", labelEn: "Schools" },
+                { time: "00:48", sec: 48, labelAr: "ريلز ولقطات درون", labelEn: "Reels & Drone" }
+            ],
+            dailyTasks: [],
+            aiConfig: { apiKey: "", welcomeAr: "أهلاً بك في ASHOUR SCHOOL 👋 أنا مساعدك الذكي — اسألني عن الأسعار، أعمالنا في مجالك، المواعيد المتاحة، أو التدريب!", welcomeEn: "Welcome to ASHOUR SCHOOL 👋 Ask me about pricing, portfolio works, availability, or training!" },
             showEpisodesSection: true,
             episodes: [
                 {
@@ -3634,18 +3834,21 @@
                         canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
 
+                        const supportsWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
+                        const mime = supportsWebp ? "image/webp" : "image/jpeg";
+                        const ext = supportsWebp ? "webp" : "jpg";
                         if (isFirebaseReady && storage) {
                             canvas.toBlob(async (blob) => {
                                 try {
-                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`);
-                                    await uploadBytes(fileRef, blob, { contentType: "image/jpeg" });
+                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
+                                    await uploadBytes(fileRef, blob, { contentType: mime });
                                     resolve(await getDownloadURL(fileRef));
                                 } catch (err) {
-                                    resolve(canvas.toDataURL("image/jpeg", quality));
+                                    resolve(canvas.toDataURL(mime, quality));
                                 }
-                            }, "image/jpeg", quality);
+                            }, mime, quality);
                         } else {
-                            resolve(canvas.toDataURL("image/jpeg", quality));
+                            resolve(canvas.toDataURL(mime, quality));
                         }
                     };
                     img.onerror = reject;
@@ -3929,6 +4132,7 @@
                     if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
                     if (Array.isArray(remote.briefRequests) && remote.briefRequests.length) legacyConfigBriefs = remote.briefRequests;
                     if (Array.isArray(remote.referrals) && remote.referrals.length) legacyConfigReferrals = remote.referrals;
+                    if (Array.isArray(remote.deliveries) && remote.deliveries.length) legacyConfigDeliveries = remote.deliveries;
 
                     const merged = {
                         ...DEFAULT_DATA,
@@ -3948,7 +4152,8 @@
                         callSheets: mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets),
                         storyboards: mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards),
                         briefRequests: mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests),
-                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals)
+                        referrals: mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals),
+                        deliveries: mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries)
                     };
                     state.data = merged;
                     safeCacheSave(state.data);
@@ -4040,6 +4245,15 @@
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
                     populateAdminLists();
                 }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
+
+                onSnapshot(collection(db, "ashour_deliveries"), (snap) => {
+                    hasCloudDeliveriesLoaded = true;
+                    cloudDeliveriesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries);
+                    safeCacheSave(state.data);
+                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
+                    populateAdminLists();
+                }, (err) => { hasCloudDeliveriesLoaded = true; console.warn("Deliveries listener:", err?.message || err); });
             } catch (err) {
                 console.error("Firebase init failed:", err);
                 setSyncBadge(false);
@@ -4835,6 +5049,11 @@
             setV("adm-quote-drone", qc.drone);
             setV("adm-quote-express", qc.express);
             setV("adm-quote-addon", qc.addon);
+            const chs = (state.data.showreelChapters && state.data.showreelChapters.length) ? state.data.showreelChapters : DEFAULT_DATA.showreelChapters;
+            setV("adm-showreel-chapters", chs.map((c) => `${c.time || "00:00"} | ${c.labelAr || c.labelEn || ""}`).join("\n"));
+            const aic = state.data.aiConfig || DEFAULT_DATA.aiConfig;
+            setV("adm-ai-welcome", aic.welcomeAr || "");
+            setV("adm-ai-apikey", aic.apiKey || "");
             populateWorkshopAdminInputs();
         }
 
@@ -5270,6 +5489,8 @@
                                 </select>
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <button type="button" onclick="openOfficialQuoteModal('${escHtml(b.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">📄 عرض سعر PDF</button>
+                                    <button type="button" onclick="convertRecordToPipeline('booking', '${escHtml(b.id)}', 'contract')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">📝 عقد</button>
+                                    <button type="button" onclick="convertRecordToPipeline('booking', '${escHtml(b.id)}', 'callsheet')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-600/30 text-sky-200 hover:bg-sky-600/50">🎬 كول شيت</button>
                                     ${b.date && /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? `<button type="button" onclick="quickBlockBookingDate('${escHtml(b.date)}', '${escHtml(b.name || b.service || "")}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/20 text-amber-200 hover:bg-amber-500/40" title="تقفيل هذا التاريخ في فورم الحجز">📅 قفل اليوم</button>` : ""}
                                     ${waNum ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">واتساب</a>` : ""}
                                     ${b.phone ? `<a href="tel:${escHtml(b.phone)}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/30 text-ashour-200 hover:bg-ashour-600/50">اتصال</a>` : ""}
@@ -5298,7 +5519,7 @@
                                 <div class="min-w-0">
                                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${isSigned ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border-amber-400/40'}">${isSigned ? '✅ موقّع إلكترونياً' : '⏳ بانتظار توقيع العميل'}</span>
                                     <div class="text-sm font-black text-white mt-1.5 truncate">${escHtml(c.clientName)} — ${escHtml(c.projectTitle)}</div>
-                                    <div class="text-[11px] font-mono text-cyan-300">${escHtml(c.id)} • ${escHtml(dtStr)}</div>
+                                    <div class="text-[11px] font-mono text-cyan-300">${escHtml(c.id)} • ${escHtml(dtStr)}${c.views ? ` • 👁️ ${c.views}` : ""}</div>
                                 </div>
                             </div>
                             <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-black/25 p-2.5 rounded-xl border border-white/5">
@@ -5346,6 +5567,9 @@
             initCallSheetEditorRowsIfEmpty();
             renderAdminReferralsList();
             renderAdminBriefsTab();
+            renderAdminDeliveriesTab();
+            renderAdminFinanceTab();
+            renderDailyStudioHub();
             renderAdminStoryboardsList();
             initStoryboardScenesIfEmpty();
             renderAdminQaManager();
@@ -5848,6 +6072,9 @@
             callsheets: "كول شيت يوم التصوير (Call Sheet)",
             referrals: "ترشيح العملاء (Client Referrals)",
             briefs: "تجميع بيانات ولوجو العميل (Creative Brief)",
+            deliveries: "بوابة تسليم ومراجعة الأعمال (Client Delivery)",
+            finance: "المالية ومتابعة العربون والمتبقي (Finance)",
+            daily: "أدوات الشغل اليومي (شنطة المعدات، قوالب واتساب، مهام، تسعير)",
             storyboards: "منشئ الستوري بورد السريع (Storyboard)",
             lighting: "رسّام مخطط الإضاءة (Lighting Diagram)",
             aboutfaq: "نبذة عن والأسئلة الشائعة"
@@ -5924,6 +6151,20 @@
                 drone: Number(document.getElementById("adm-quote-drone")?.value) || 3500,
                 express: Number(document.getElementById("adm-quote-express")?.value) || 2000,
                 addon: Number(document.getElementById("adm-quote-addon")?.value) || 2500
+            };
+            const chRaw = (document.getElementById("adm-showreel-chapters")?.value || "").trim();
+            if (chRaw) {
+                state.data.showreelChapters = chRaw.split(/\n+/).map((line) => {
+                    const [tm, lbl] = line.split("|").map((s) => (s || "").trim());
+                    const parts = (tm || "00:00").split(":").map(Number);
+                    const sec = parts.length === 2 ? ((parts[0] || 0) * 60 + (parts[1] || 0)) : (Number(parts[0]) || 0);
+                    return { time: tm || "00:00", sec, labelAr: lbl || "لقطة", labelEn: lbl || "Chapter" };
+                }).filter((c) => c.labelAr);
+            }
+            state.data.aiConfig = {
+                ...(state.data.aiConfig || DEFAULT_DATA.aiConfig),
+                welcomeAr: (document.getElementById("adm-ai-welcome")?.value || "").trim() || DEFAULT_DATA.aiConfig.welcomeAr,
+                apiKey: (document.getElementById("adm-ai-apikey")?.value || "").trim()
             };
             await persistSiteConfig();
             renderAllSections();
@@ -11760,6 +12001,8 @@ ${url.toString()}`;
                             </div>
                             <div class="flex items-center gap-1.5 flex-wrap pt-1">
                                 <button type="button" onclick="exportAdminItemAsPdf('brief', '${escHtml(b.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-ashour-600/45 text-white hover:bg-ashour-600">🖨️ تصدير PDF</button>
+                                <button type="button" onclick="convertRecordToPipeline('brief', '${escHtml(b.id)}', 'contract')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">📝 عقد</button>
+                                <button type="button" onclick="convertRecordToPipeline('brief', '${escHtml(b.id)}', 'callsheet')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-sky-600/30 text-sky-200 hover:bg-sky-600/50">🎬 كول شيت</button>
                                 ${b.logoUrl ? `<a href="${escHtml(b.logoUrl)}" download="client-logo.png" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">⬇️ اللوجو</a>` : ""}
                                 <button type="button" onclick="deleteBriefSubmissionFromAdmin('${escHtml(b.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
                             </div>
@@ -11792,6 +12035,392 @@ ${url.toString()}`;
                         </div>`;
                     }).join("");
             }
+        }
+
+
+        // =========================================================
+        // 1-CLICK PIPELINE + CLIENT DELIVERY + MINI FINANCE ENGINE
+        // =========================================================
+        window.convertRecordToPipeline = (sourceType, id, target) => {
+            const rec = (state.data.bookings || []).find((x) => x.id === id);
+            if (!rec) return showToast("لم يتم العثور على السجل");
+            const client = rec.name || "";
+            const phone = rec.phone || "";
+            const project = rec.service || "";
+            const date = rec.date || "";
+            const loc = rec.location || "";
+            const notes = rec.notes || "";
+
+            if (target === "contract") {
+                window.switchAdminTab("contracts");
+                window.openCmsDrawer("contracts");
+                const setV = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v || ""; };
+                setV("adm-ct-client", client);
+                setV("adm-ct-phone", phone);
+                setV("adm-ct-project", project);
+                setV("adm-ct-date", date);
+                setV("adm-ct-price", rec.estimatedQuote || "");
+                showToast("تم تعبئة بيانات العقد تلقائياً ✓");
+            } else if (target === "callsheet") {
+                window.switchAdminTab("callsheets");
+                window.resetCallSheetForm();
+                window.openCmsDrawer("callsheets");
+                const setV = (elId, v) => { const el = document.getElementById(elId); if (el) el.value = v || ""; };
+                setV("adm-cs-project", project || client);
+                setV("adm-cs-client", client);
+                setV("adm-cs-phone", phone);
+                if (/^\d{4}-\d{2}-\d{2}$/.test(date)) setV("adm-cs-date", date);
+                setV("adm-cs-location", loc);
+                setV("adm-cs-notes", notes);
+                showToast("تم تعبئة بيانات الكول شيت تلقائياً ✓");
+            }
+        };
+
+        function buildDeliveryUrl(id) {
+            return `${getPublicSiteBaseUrl()}?deliver=${encodeURIComponent(id)}`;
+        }
+
+        window.createDeliveryFromAdmin = async () => {
+            const clientName = (document.getElementById("adm-del-client")?.value || "").trim();
+            const projectTitle = (document.getElementById("adm-del-project")?.value || "").trim();
+            if (!clientName || !projectTitle) return showToast("أدخل اسم العميل واسم المشروع أولاً");
+            const phone = (document.getElementById("adm-del-phone")?.value || "").trim();
+            const videoUrl = (document.getElementById("adm-del-video")?.value || "").trim();
+            const downloadUrl = (document.getElementById("adm-del-download")?.value || "").trim();
+            const notes = (document.getElementById("adm-del-notes")?.value || "").trim();
+            const files = collectImageFilesFromInputs(["adm-del-photos"]);
+            const photos = [];
+            if (files.length) {
+                for (let i = 0; i < files.length; i++) {
+                    showUploadProgress(i + 1, files.length, "جاري ضغط ورفع صور المراجعة (WebP)...");
+                    photos.push(await compressImageFile(files[i], 1400, 0.84));
+                }
+                hideUploadProgress();
+            }
+            const id = "DEL-" + Math.floor(1000 + Math.random() * 9000);
+            const obj = {
+                id, clientName, projectTitle, phone, videoUrl, downloadUrl, notes, photos,
+                comments: [], selectedPhotos: [], status: "pending", views: 0, createdAt: Date.now()
+            };
+            await saveShareableDoc("ashour_deliveries", "deliveries", obj, true);
+            ["adm-del-client", "adm-del-project", "adm-del-phone", "adm-del-video", "adm-del-download", "adm-del-notes", "adm-del-photos"].forEach((elId) => {
+                const el = document.getElementById(elId);
+                if (el) el.value = "";
+            });
+            renderAdminDeliveriesTab();
+            copyTextSafe(buildDeliveryUrl(id), "تم إنشاء رابط التسليم ونسخه ✓");
+        };
+
+        window.sendDeliveryWhatsApp = (id) => {
+            const d = (state.data.deliveries || []).find((x) => x.id === id);
+            if (!d) return;
+            const url = buildDeliveryUrl(id);
+            const clean = (d.phone || "").replace(/[^0-9]/g, "");
+            const waNum = clean ? (clean.startsWith("0") ? "2" + clean : clean) : "";
+            const msg = `أهلاً ${d.clientName} 👋\nنسخة المراجعة الخاصة بمشروع (${d.projectTitle}) جاهزة الآن! تقدر تشوفها وتكتب ملاحظاتك أو تعتمدها مباشرة من الرابط ده:\n${url}`;
+            window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+        };
+
+        window.deleteDeliveryFromAdmin = async (id) => {
+            if (!confirm("هل تريد حذف رابط التسليم هذا؟")) return;
+            await deleteShareableDoc("ashour_deliveries", "deliveries", id);
+            renderAdminDeliveriesTab();
+            showToast("تم حذف رابط التسليم ✓");
+        };
+
+        function renderAdminDeliveriesTab() {
+            const list = [...(state.data.deliveries || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const badge = document.getElementById("admin-tab-deliveries-badge");
+            const approvedCnt = list.filter((x) => x.status === "approved").length;
+            if (badge) {
+                badge.textContent = String(approvedCnt);
+                badge.classList.toggle("hidden", approvedCnt === 0);
+            }
+            const cntEl = document.getElementById("adm-del-count");
+            const box = document.getElementById("adm-del-list");
+            if (cntEl) cntEl.textContent = String(list.length);
+            if (!box) return;
+            box.innerHTML = list.length === 0
+                ? `<p class="text-xs text-slate-400 col-span-full py-6 text-center">لم تنشئ روابط تسليم بعد.</p>`
+                : list.map((d) => {
+                    const isApp = d.status === "approved";
+                    const cmts = Array.isArray(d.comments) ? d.comments : [];
+                    const selPh = Array.isArray(d.selectedPhotos) ? d.selectedPhotos : [];
+                    return `
+                    <div class="glass-panel rounded-2xl p-4 border ${isApp ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/10'} space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black ${isApp ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${isApp ? '✅ معتمد من العميل' : '⏳ قيد المراجعة'}</span>
+                                <div class="text-sm font-black text-white mt-1 truncate">📦 ${escHtml(d.clientName)} — ${escHtml(d.projectTitle)}</div>
+                                <div class="text-[11px] font-mono text-cyan-300">${escHtml(d.id)}${d.views ? ` • 👁️ ${d.views}` : ""} • 💬 ${cmts.length} ملاحظات${selPh.length ? ` • ❤️ ${selPh.length} صور` : ""}</div>
+                            </div>
+                        </div>
+                        ${cmts.length ? `<div class="p-2.5 rounded-xl bg-black/30 border border-white/10 space-y-1.5 max-h-32 overflow-y-auto">${cmts.map((c) => `<div class="text-[11px]"><span class="text-cyan-300 font-mono font-black">[${escHtml(c.time || "عام")}]</span> <span class="text-slate-200">${escHtml(c.text)}</span></div>`).join("")}</div>` : ""}
+                        ${selPh.length ? `<div class="text-[11px] text-rose-300 font-bold">❤️ الصور المختارة للتعديل: ${selPh.map((n) => "#" + (n + 1)).join(", ")}</div>` : ""}
+                        <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                            <button type="button" onclick="copyTextSafe('${escHtml(buildDeliveryUrl(d.id))}', 'تم نسخ رابط التسليم ✓')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
+                            <button type="button" onclick="sendDeliveryWhatsApp('${escHtml(d.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">💬 واتساب</button>
+                            <button type="button" onclick="deleteDeliveryFromAdmin('${escHtml(d.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
+                        </div>
+                    </div>`;
+                }).join("");
+        }
+
+        // MINI FINANCE TRACKER
+        function parseAmountNum(val) {
+            const m = String(val || "").replace(/,/g, "").match(/\d+(?:\.\d+)?/);
+            return m ? Number(m[0]) : 0;
+        }
+
+        window.addManualFinanceEntry = async () => {
+            const client = (document.getElementById("adm-fin-client")?.value || "").trim();
+            const total = Number(document.getElementById("adm-fin-total")?.value || 0);
+            const paid = Number(document.getElementById("adm-fin-paid")?.value || 0);
+            const date = (document.getElementById("adm-fin-date")?.value || "").trim() || new Date().toISOString().slice(0, 10);
+            if (!client || total <= 0) return showToast("أدخل اسم المشروع والإجمالي أولاً");
+            const entry = { id: "FIN-" + Date.now(), client, total, paid, date, createdAt: Date.now() };
+            state.data.financeEntries = [entry, ...(state.data.financeEntries || [])];
+            await persistSiteConfig(true);
+            ["adm-fin-client", "adm-fin-total", "adm-fin-paid"].forEach((elId) => {
+                const el = document.getElementById(elId);
+                if (el) el.value = "";
+            });
+            renderAdminFinanceTab();
+            showToast("تم تسجيل العملية المالية ✓");
+        };
+
+        window.markFinanceEntryPaid = async (id, isContract) => {
+            if (isContract) {
+                const c = (state.data.contracts || []).find((x) => x.id === id);
+                if (!c) return;
+                c.fullyPaid = true;
+                await saveCollectionDoc("ashour_contracts", "contracts", c, true);
+            } else {
+                const f = (state.data.financeEntries || []).find((x) => x.id === id);
+                if (!f) return;
+                f.paid = f.total;
+                await persistSiteConfig(true);
+            }
+            renderAdminFinanceTab();
+            showToast("تم تأكيد التحصيل الكامل ✓");
+        };
+
+        window.deleteManualFinanceEntry = async (id) => {
+            if (!confirm("هل تريد حذف هذه العملية؟")) return;
+            state.data.financeEntries = (state.data.financeEntries || []).filter((x) => x.id !== id);
+            await persistSiteConfig(true);
+            renderAdminFinanceTab();
+            showToast("تم الحذف ✓");
+        };
+
+        function renderAdminFinanceTab() {
+            const tbody = document.getElementById("adm-fin-tbody");
+            if (!tbody) return;
+            const nowMonth = new Date().toISOString().slice(0, 7);
+            const rows = [];
+
+            (state.data.contracts || []).forEach((c) => {
+                const total = parseAmountNum(c.price);
+                if (total <= 0) return;
+                const paid = c.fullyPaid ? total : (c.status === "signed" ? parseAmountNum(c.deposit) : 0);
+                const dt = c.createdAt ? new Date(c.createdAt).toISOString().slice(0, 10) : "";
+                rows.push({ id: c.id, client: `${c.clientName} — ${c.projectTitle}`, total, paid, date: dt, isContract: true });
+            });
+            (state.data.financeEntries || []).forEach((f) => {
+                rows.push({ id: f.id, client: f.client, total: Number(f.total) || 0, paid: Number(f.paid) || 0, date: f.date || "", isContract: false });
+            });
+
+            let sumTotal = 0, sumPaid = 0, sumMonth = 0;
+            rows.forEach((r) => {
+                sumTotal += r.total;
+                sumPaid += Math.min(r.paid, r.total);
+                if ((r.date || "").startsWith(nowMonth)) sumMonth += Math.min(r.paid, r.total);
+            });
+            const sumRem = Math.max(0, sumTotal - sumPaid);
+            const fmt = (n) => `${n.toLocaleString("en-US")} EGP`;
+            const setT = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setT("fin-kpi-total", fmt(sumTotal));
+            setT("fin-kpi-paid", fmt(sumPaid));
+            setT("fin-kpi-rem", fmt(sumRem));
+            setT("fin-kpi-month", fmt(sumMonth));
+
+            tbody.innerHTML = rows.length === 0
+                ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">لا توجد عمليات مالية أو عقود مسعّرة بعد.</td></tr>`
+                : rows.map((r) => {
+                    const rem = Math.max(0, r.total - r.paid);
+                    const done = rem === 0;
+                    return `
+                    <tr>
+                        <td class="py-2.5 px-3 font-black text-white">${escHtml(r.client)} ${r.isContract ? `<span class="text-[10px] text-cyan-300">(عقد)</span>` : ""}</td>
+                        <td class="py-2.5 px-3 font-mono text-slate-200" dir="ltr">${fmt(r.total)}</td>
+                        <td class="py-2.5 px-3 font-mono text-emerald-300 font-bold" dir="ltr">${fmt(r.paid)}</td>
+                        <td class="py-2.5 px-3 font-mono text-amber-300 font-bold" dir="ltr">${fmt(rem)}</td>
+                        <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-black ${done ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${done ? '✅ خالص' : '⏳ متبقي'}</span></td>
+                        <td class="py-2.5 px-3 flex items-center gap-1.5">
+                            ${!done ? `<button type="button" onclick="markFinanceEntryPaid('${escHtml(r.id)}', ${r.isContract})" class="px-2.5 py-1 rounded-lg text-[10px] font-black bg-emerald-600/35 text-emerald-200 hover:bg-emerald-600/60">✓ تحصيل</button>` : ""}
+                            ${!r.isContract ? `<button type="button" onclick="deleteManualFinanceEntry('${escHtml(r.id)}')" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-rose-600/25 text-rose-300">حذف</button>` : ""}
+                        </td>
+                    </tr>`;
+                }).join("");
+        }
+
+
+        // =========================================================
+        // V21: DAILY STUDIO HUB (GEAR BAG + WA TEMPLATES + KANBAN + PRICING)
+        // =========================================================
+        const GEAR_BAG_PRESETS = {
+            event: ["Canon EOS R6 Mark II", "Canon EOS R (Backup)", "RF 50mm + 16-35mm", "DJI Ronin RS5 Gimbal", "2x كارت SD (RAW + JPEG)", "4x بطاريات مشحونة + شاحن", "مايك لاسلكي + كابل", "إضاءة LED محمولة + باوربانك"],
+            realestate: ["Canon EOS R6 Mark II", "عدسة 16-35mm Wide", "DJI Ronin RS5 Gimbal", "الدرون + 3 بطاريات + مراوح", "فلتر ND + كروت ذاكرة سريعة", "Insta360 Camera + عصا سيلفي", "ترايبود ثابت"],
+            studio: ["Canon EOS R6 Mark II (Main)", "Canon EOS R (Angle 2)", "عدسة 50mm RF + 16-35mm", "2x هيد إضاءة + Softbox", "2x تيوب إضاءة 120", "مايك لافالير / بوم", "بطاريات وكروت مفرمتة", "سكريبت الحلقة"]
+        };
+        let dailyBagItems = GEAR_BAG_PRESETS.event.map((name) => ({ name, done: false }));
+
+        window.loadGearBagPreset = (key) => {
+            dailyBagItems = (GEAR_BAG_PRESETS[key] || GEAR_BAG_PRESETS.event).map((name) => ({ name, done: false }));
+            renderGearBagChecklist();
+            showToast("تم تحميل قائمة الشنطة ✓");
+        };
+
+        window.toggleGearBagItem = (idx) => {
+            if (!dailyBagItems[idx]) return;
+            dailyBagItems[idx].done = !dailyBagItems[idx].done;
+            renderGearBagChecklist();
+        };
+
+        window.addCustomGearBagItem = () => {
+            const inp = document.getElementById("daily-bag-custom");
+            const val = (inp?.value || "").trim();
+            if (!val) return;
+            dailyBagItems.push({ name: val, done: false });
+            inp.value = "";
+            renderGearBagChecklist();
+        };
+
+        window.resetGearBagChecks = () => {
+            dailyBagItems.forEach((x) => { x.done = false; });
+            renderGearBagChecklist();
+        };
+
+        function renderGearBagChecklist() {
+            const grid = document.getElementById("daily-bag-grid");
+            const bar = document.getElementById("daily-bag-progress");
+            if (!grid) return;
+            const doneCnt = dailyBagItems.filter((x) => x.done).length;
+            const pct = dailyBagItems.length ? Math.round((doneCnt / dailyBagItems.length) * 100) : 0;
+            if (bar) bar.style.width = `${pct}%`;
+            grid.innerHTML = dailyBagItems.map((it, idx) => `
+                <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all text-xs font-bold ${it.done ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200 line-through opacity-80' : 'bg-white/5 border-white/10 text-white hover:border-cyan-400/40'}">
+                    <input type="checkbox" ${it.done ? "checked" : ""} onchange="toggleGearBagItem(${idx})" class="w-4 h-4 accent-emerald-400" />
+                    <span>${escHtml(it.name)}</span>
+                </label>`).join("");
+        }
+
+        const WA_QUICK_TEMPLATES = [
+            { title: "💰 رد على استفسار سعر", body: (n) => `أهلاً ${n} 👋\nشكراً لتواصلك مع ASHOUR SCHOOL! عشان أقدر أجهّزلك أنسب عرض سعر، ممكن تبعتلي تفاصيل بسيطة: نوع التصوير (صور/فيديو/ريلز)، الموعد المقترح، والمكان؟` },
+            { title: "💳 طلب العربون (50%)", body: (n) => `أهلاً ${n} 👋\nتم حجز الموعد مبدئياً لحضرتك في جدول ASHOUR SCHOOL. لتأكيد الحجز وتثبيت اليوم وفريق العمل، يرجى تحويل عربون 50% وإرسال صورة الإيصال.` },
+            { title: "✅ تأكيد قبل التصوير بـ 24 ساعة", body: (n) => `أهلاً ${n} 👋\nتأكيد سريع إننا جاهزين لتصوير بكرة في الميعاد المتفق عليه! لو فيه أي ملاحظات أخيرة أو تفاصيل دخول اللوكيشن بلغني بيها.` },
+            { title: "🔔 متابعة عميل ماردش", body: (n) => `أهلاً ${n} 👋\nبطمن على حضرتك بخصوص عرض التصوير اللي بعتناه — لو محتاج أي تعديل في التفاصيل أو عندك استفسار أنا موجود في أي وقت.` },
+            { title: "📦 إشعار جاهزية التسليم", body: (n) => `أهلاً ${n} 👋\nأخبار حلوة! شغلكم خلص وبقى جاهز للمراجعة والتحميل بأعلى جودة. ابعتلي أوكي وأبعتلك الرابط فوراً 🎬` },
+            { title: "⭐ طلب فيدباك بعد التسليم", body: (n) => `أهلاً ${n} 👋\nتشرّفنا جداً بالشغل معاكم! لو مبسوطين بالنتيجة، يسعدنا جداً تسيبوا لنا كلمة فيدباك سريعة على منصتنا:\n${getPublicSiteBaseUrl()}#reviews` }
+        ];
+
+        window.useQuickWaTemplate = (idx, sendWa) => {
+            const tpl = WA_QUICK_TEMPLATES[idx];
+            if (!tpl) return;
+            const name = (document.getElementById("wa-tpl-name")?.value || "").trim() || "يا فندم";
+            const phone = (document.getElementById("wa-tpl-phone")?.value || "").replace(/[^0-9]/g, "");
+            const waNum = phone ? (phone.startsWith("0") ? "2" + phone : phone) : "";
+            const msg = tpl.body(name);
+            if (sendWa) window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+            else copyTextSafe(msg, "تم نسخ رسالة الواتساب ✓");
+        };
+
+        function renderQuickWaTemplates() {
+            const grid = document.getElementById("daily-wa-templates-grid");
+            if (!grid) return;
+            grid.innerHTML = WA_QUICK_TEMPLATES.map((t, idx) => `
+                <div class="p-3.5 rounded-2xl bg-black/25 border border-white/10 space-y-2.5 flex flex-col justify-between">
+                    <div class="text-xs font-black text-white">${escHtml(t.title)}</div>
+                    <div class="flex gap-1.5">
+                        <button type="button" onclick="useQuickWaTemplate(${idx}, true)" class="flex-1 py-1.5 rounded-lg text-[11px] font-black bg-emerald-600/80 hover:bg-emerald-500 text-white">💬 واتساب</button>
+                        <button type="button" onclick="useQuickWaTemplate(${idx}, false)" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-white/10 hover:bg-white/20 text-slate-200">نسخ</button>
+                    </div>
+                </div>`).join("");
+        }
+
+        window.addDailyTaskFromAdmin = async () => {
+            const title = (document.getElementById("daily-task-title")?.value || "").trim();
+            const col = document.getElementById("daily-task-col")?.value || "shoot";
+            if (!title) return showToast("اكتب اسم المهمة أولاً");
+            state.data.dailyTasks = [{ id: "DT-" + Date.now(), title, col, createdAt: Date.now() }, ...(state.data.dailyTasks || [])];
+            document.getElementById("daily-task-title").value = "";
+            await persistSiteConfig(true);
+            renderDailyKanban();
+            showToast("تمت إضافة المهمة ✓");
+        };
+
+        window.moveDailyTask = async (id, nextCol) => {
+            const t = (state.data.dailyTasks || []).find((x) => x.id === id);
+            if (!t) return;
+            t.col = nextCol;
+            await persistSiteConfig(true);
+            renderDailyKanban();
+        };
+
+        window.deleteDailyTask = async (id) => {
+            state.data.dailyTasks = (state.data.dailyTasks || []).filter((x) => x.id !== id);
+            await persistSiteConfig(true);
+            renderDailyKanban();
+        };
+
+        function renderDailyKanban() {
+            const tasks = state.data.dailyTasks || [];
+            const cols = [
+                { key: "shoot", elId: "daily-col-shoot", next: "edit", nextLbl: "للمونتاج ←" },
+                { key: "edit", elId: "daily-col-edit", next: "wait", nextLbl: "للعميل ←" },
+                { key: "wait", elId: "daily-col-wait", next: null, nextLbl: "" }
+            ];
+            cols.forEach((c) => {
+                const el = document.getElementById(c.elId);
+                if (!el) return;
+                const items = tasks.filter((t) => t.col === c.key);
+                el.innerHTML = items.length === 0
+                    ? `<p class="text-[11px] text-slate-500 text-center py-3">فاضي</p>`
+                    : items.map((t) => `
+                    <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                        <div class="font-bold text-white">${escHtml(t.title)}</div>
+                        <div class="flex items-center justify-between gap-1">
+                            ${c.next ? `<button type="button" onclick="moveDailyTask('${escHtml(t.id)}', '${c.next}')" class="px-2 py-0.5 rounded bg-cyan-600/35 text-cyan-200 text-[10px] font-black">${c.nextLbl}</button>` : `<span class="text-[10px] text-emerald-300 font-bold">جاهز</span>`}
+                            <button type="button" onclick="deleteDailyTask('${escHtml(t.id)}')" class="px-2 py-0.5 rounded bg-rose-600/25 text-rose-300 text-[10px]">✕</button>
+                        </div>
+                    </div>`).join("");
+            });
+        }
+
+        window.recalcQuickShootPrice = () => {
+            const h = Number(document.getElementById("qp-hours")?.value || 0);
+            const hr = Number(document.getElementById("qp-hrate")?.value || 0);
+            const ed = Number(document.getElementById("qp-edays")?.value || 0);
+            const er = Number(document.getElementById("qp-erate")?.value || 0);
+            const exp = Number(document.getElementById("qp-exp")?.value || 0);
+            const m = Number(document.getElementById("qp-margin")?.value || 0);
+            const baseCost = (h * hr) + (ed * er) + exp;
+            const suggested = Math.round((baseCost * (1 + m / 100)) / 100) * 100;
+            const netProfit = Math.max(0, suggested - exp);
+            const bar = document.getElementById("qp-result-bar");
+            if (!bar) return;
+            bar.innerHTML = `
+                <div class="p-3 rounded-xl bg-white/5 border border-white/10"><div class="text-[10px] text-slate-400">التكلفة الأساسية (وقت + مصاريف)</div><div class="text-base font-black text-white mt-0.5" dir="ltr">${baseCost.toLocaleString("en-US")} EGP</div></div>
+                <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-400/35"><div class="text-[10px] text-cyan-200">السعر المقترح للعميل</div><div class="text-lg font-black text-cyan-300 mt-0.5" dir="ltr">${suggested.toLocaleString("en-US")} EGP</div></div>
+                <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/35"><div class="text-[10px] text-emerald-200">صافي دخلك بعد المصاريف</div><div class="text-lg font-black text-emerald-300 mt-0.5" dir="ltr">${netProfit.toLocaleString("en-US")} EGP</div></div>
+            `;
+        };
+
+        function renderDailyStudioHub() {
+            renderGearBagChecklist();
+            renderQuickWaTemplates();
+            renderDailyKanban();
+            window.recalcQuickShootPrice();
         }
 
         function bootApp() {
