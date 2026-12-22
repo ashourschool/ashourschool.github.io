@@ -9,6 +9,7 @@
     <meta name="title" content="ASHOUR SCHOOL | استوديو التصوير والإنتاج السينمائي" />
     <meta name="description" content="ASHOUR SCHOOL — استوديو متخصص في التصوير السينمائي وإنتاج الفيديو والريلز وتغطية الإيفنتات والمدارس والشركات والحفلات والعقارات، مع تدريب عملي في موقعك." />
     <meta name="theme-color" content="#6919b0" />
+    <link rel="canonical" href="https://ashourschool.github.io/" />
 
     <!-- Open Graph / Social Media Preview -->
     <meta property="og:type" content="website" />
@@ -72,7 +73,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
 
     <!-- Lucide Icons & Three.js -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -1196,13 +1197,16 @@
             z-index: 120;
             width: min(370px, calc(100vw - 2rem));
             max-height: 70vh;
-            display: flex;
             flex-direction: column;
             overflow: hidden;
         }
+        #ashour-ai-drawer.hidden { display: none !important; }
+        #ashour-ai-drawer:not(.hidden) { display: flex; }
         @media (max-width: 639px) {
-            #ashour-ai-fab { bottom: 8.5rem; left: 1rem; }
-            #ashour-ai-drawer { bottom: 12.25rem; left: 1rem; }
+            #floating-wa-btn { bottom: 4.35rem !important; left: 0.85rem !important; padding: 0.7rem !important; }
+            #ashour-ai-fab { bottom: 7.75rem; left: 0.85rem; width: 2.85rem; height: 2.85rem; }
+            #ashour-ai-drawer { bottom: 11.15rem; left: 0.85rem; }
+            #back-to-top-btn { bottom: 4.35rem !important; right: 0.85rem !important; padding: 0.65rem !important; }
         }
         .matcher-chip-active {
             background: linear-gradient(135deg, #6919b0, #06b6d4) !important;
@@ -1319,7 +1323,7 @@
         <a href="#portfolio" class="px-2.5 py-1 rounded-full hover:bg-ashour-600/30 text-white whitespace-nowrap" data-i18n="qj_work">الأعمال</a>
         <a href="#episodes" class="px-2.5 py-1 rounded-full hover:bg-ashour-600/30 text-white whitespace-nowrap" data-i18n="qj_eps">الحلقات</a>
         <a href="#training" class="px-2.5 py-1 rounded-full hover:bg-ashour-600/30 text-white whitespace-nowrap" data-i18n="qj_train">التدريب</a>
-        <a href="#booking" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-ashour-600 to-cyan-600 text-white whitespace-nowrap" data-i18n="qj_book">احجز</a>
+        <a href="#contact" onclick="switchContactHubTab('booking')" class="px-2.5 py-1 rounded-full bg-gradient-to-r from-ashour-600 to-cyan-600 text-white whitespace-nowrap" data-i18n="qj_book">احجز</a>
     </div>
 
     <!-- Floating WhatsApp Button -->
@@ -1613,9 +1617,9 @@
                             <div class="text-xs font-black text-cyan-300">🎯 مساعد اختيار المشروع في 3 ضغطات</div>
                             <p class="text-[11px] text-slate-400 mt-0.5">اختر مجالك والمطلوب وهنعرضلك أقرب 3 أعمال من شغلنا لمشروعك فوراً</p>
                         </div>
-                        <button type="button" id="matcher-toggle-btn" onclick="toggleProjectMatcher()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-ashour-600/35 hover:bg-ashour-600/60 border border-ashour-400/40 text-ashour-100">افتح المساعد ✨</button>
+                        <button type="button" id="matcher-toggle-btn" onclick="toggleProjectMatcher()" class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-ashour-600/35 hover:bg-ashour-600/60 border border-ashour-400/40 text-ashour-100">إخفاء المساعد ✕</button>
                     </div>
-                    <div id="project-matcher-body" class="hidden space-y-4 pt-2 border-t border-white/10">
+                    <div id="project-matcher-body" class="space-y-4 pt-2 border-t border-white/10">
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                             <div class="space-y-2">
                                 <div class="text-[11px] font-black text-slate-300">1. مجالك إيه؟</div>
@@ -2109,7 +2113,10 @@
                 <!-- Referral Welcome Banner -->
                 <div id="referral-welcome-banner" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
                     <span id="referral-welcome-text" class="font-black text-emerald-200"></span>
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-600/40 text-emerald-100 text-[11px] font-black">VIP REFERRAL</span>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-600/40 text-emerald-100 text-[11px] font-black">VIP REFERRAL</span>
+                        <button type="button" onclick="clearActiveReferralBanner()" title="إخفاء" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-slate-200">✕</button>
+                    </div>
                 </div>
 
                 <!-- Unified Calm Action Hub Switcher -->
@@ -2794,7 +2801,7 @@
     <button type="button" id="ashour-ai-fab" onclick="toggleAshourAiWidget()" title="مساعد ASHOUR الذكي" aria-label="ASHOUR AI Assistant">
         <i data-lucide="bot" class="w-6 h-6"></i>
     </button>
-    <div id="ashour-ai-drawer" class="hidden glass-panel rounded-3xl border border-cyan-400/45 shadow-2xl bg-[#0d0919]/95">
+    <div id="ashour-ai-drawer" style="display:none" class="hidden glass-panel rounded-3xl border border-cyan-400/45 shadow-2xl bg-[#0d0919]/95">
         <div class="px-4 py-3 bg-gradient-to-r from-ashour-700/80 to-cyan-700/60 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -3160,18 +3167,21 @@
                         canvas.height = h;
                         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
 
+                        const supportsWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
+                        const mime = supportsWebp ? "image/webp" : "image/jpeg";
+                        const ext = supportsWebp ? "webp" : "jpg";
                         if (isFirebaseReady && storage) {
                             canvas.toBlob(async (blob) => {
                                 try {
-                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.jpg`);
-                                    await uploadBytes(fileRef, blob, { contentType: "image/jpeg" });
+                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
+                                    await uploadBytes(fileRef, blob, { contentType: mime });
                                     resolve(await getDownloadURL(fileRef));
                                 } catch (err) {
-                                    resolve(canvas.toDataURL("image/jpeg", quality));
+                                    resolve(canvas.toDataURL(mime, quality));
                                 }
-                            }, "image/jpeg", quality);
+                            }, mime, quality);
                         } else {
-                            resolve(canvas.toDataURL("image/jpeg", quality));
+                            resolve(canvas.toDataURL(mime, quality));
                         }
                     };
                     img.onerror = reject;
@@ -3400,25 +3410,7 @@
                     currentAdminUser = user;
                     const emailEl = document.getElementById("admin-user-email");
                     if (emailEl) emailEl.textContent = user ? `مسجل الدخول: ${user.email}` : "مرتبط بـ Firebase Firestore";
-                    if (bookingsUnsubscribe) { bookingsUnsubscribe(); bookingsUnsubscribe = null; }
-                    if (contractsUnsubscribe) { contractsUnsubscribe(); contractsUnsubscribe = null; }
-                    if (user && db) {
-                        bookingsUnsubscribe = onSnapshot(collection(db, "ashour_bookings"), (snap) => {
-                            cloudBookingsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            state.data.bookings = cloudBookingsDocs;
-                            safeCacheSave(state.data);
-                            populateAdminLists();
-                            updateBookingsBadge();
-            renderAdminBusyDates();
-                        }, (err) => console.warn("Bookings listener:", err));
-                        contractsUnsubscribe = onSnapshot(collection(db, "ashour_contracts"), (snap) => {
-                            cloudContractsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                            state.data.contracts = cloudContractsDocs;
-                            safeCacheSave(state.data);
-                            populateAdminLists();
-                            updateContractsBadge();
-                        }, (err) => console.warn("Contracts listener:", err));
-                    }
+                    // Public site does not subscribe to private bookings/contracts collections
                     updatePendingReviewBadges();
                     updateBookingsBadge();
                 });
@@ -3508,59 +3500,15 @@
                     populateAdminLists();
                 }, (err) => console.warn("Training listener:", err));
 
-                onSnapshot(collection(db, "ashour_pitches"), (snap) => {
-                    hasCloudPitchesLoaded = true;
-                    cloudPitchesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches);
-                    safeCacheSave(state.data);
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
-                }, (err) => { hasCloudPitchesLoaded = true; console.warn("Pitches listener:", err?.message || err); });
-
-                onSnapshot(collection(db, "ashour_callsheets"), (snap) => {
-                    hasCloudCallSheetsLoaded = true;
-                    cloudCallSheetsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets);
-                    safeCacheSave(state.data);
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
-                }, (err) => { hasCloudCallSheetsLoaded = true; console.warn("CallSheets listener:", err?.message || err); });
-
-                onSnapshot(collection(db, "ashour_storyboards"), (snap) => {
-                    hasCloudStoryboardsLoaded = true;
-                    cloudStoryboardsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards);
-                    safeCacheSave(state.data);
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
-                }, (err) => { hasCloudStoryboardsLoaded = true; console.warn("Storyboards listener:", err?.message || err); });
-
-                onSnapshot(collection(db, "ashour_briefs"), (snap) => {
-                    hasCloudBriefsLoaded = true;
-                    cloudBriefsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests);
-                    safeCacheSave(state.data);
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
-                }, (err) => { hasCloudBriefsLoaded = true; console.warn("Briefs listener:", err?.message || err); });
-
-                onSnapshot(collection(db, "ashour_referrals"), (snap) => {
-                    hasCloudReferralsLoaded = true;
-                    cloudReferralsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.referrals = mergeCloudAndLegacy(cloudReferralsDocs, legacyConfigReferrals, state.data.referrals);
-                    safeCacheSave(state.data);
-                    if (typeof renderReferralWelcomeBanner === "function") renderReferralWelcomeBanner();
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
-                }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
-
-                onSnapshot(collection(db, "ashour_deliveries"), (snap) => {
-                    hasCloudDeliveriesLoaded = true;
-                    cloudDeliveriesDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries);
-                    safeCacheSave(state.data);
-                    if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                }, (err) => { hasCloudDeliveriesLoaded = true; console.warn("Deliveries listener:", err?.message || err); });
+                // Private shareable collections (pitches, callsheets, storyboards, briefs, referrals, deliveries)
+                // are fetched on-demand per document ID via fetchShareableDocById() for maximum speed & privacy!
+                hasCloudPitchesLoaded = true;
+                hasCloudCallSheetsLoaded = true;
+                hasCloudStoryboardsLoaded = true;
+                hasCloudBriefsLoaded = true;
+                hasCloudReferralsLoaded = true;
+                hasCloudDeliveriesLoaded = true;
+                applyDeepLinkFromUrl();
             } catch (err) {
                 console.error("Firebase init failed:", err);
                 setSyncBadge(false);
@@ -4345,570 +4293,9 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // Admin CMS Helpers
-        function populateAdminInputs() {
-            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
-            setV("adm-marquee-ar", state.data.marqueeAr);
-            setV("adm-marquee-en", state.data.marqueeEn);
-            setV("adm-hero-title-ar", state.data.heroTitleAr);
-            setV("adm-hero-title-en", state.data.heroTitleEn);
-            setV("adm-hero-sub-ar", state.data.heroSubAr);
-            setV("adm-hero-sub-en", state.data.heroSubEn);
-            setV("adm-showreel-url", state.data.showreelUrl);
-            setV("adm-whatsapp", state.data.whatsapp);
-            setV("adm-phone", state.data.phone);
-            setV("adm-facebook", state.data.facebook); setV("adm-avail-ar", state.data.availabilityAr); setV("adm-avail-en", state.data.availabilityEn);
-            setV("adm-showreel-poster-url", state.data.showreelPosterUrl || "");
-            setV("adm-instagram", state.data.instagram || "");
-            setV("adm-tiktok", state.data.tiktok || "");
-            setV("adm-youtube", state.data.youtube || "");
-            setV("adm-behance", state.data.behance || "");
-            const sts = (state.data.stats && state.data.stats.length === 4) ? state.data.stats : DEFAULT_DATA.stats;
-            sts.forEach((st, idx) => {
-                const n = idx + 1;
-                setV(`adm-stat-${n}-val`, st.val);
-                setV(`adm-stat-${n}-ar`, st.labelAr);
-                setV(`adm-stat-${n}-en`, st.labelEn);
-            });
-            setV("adm-about-name-ar", state.data.aboutNameAr);
-            setV("adm-about-name-en", state.data.aboutNameEn);
-            setV("adm-about-bio-ar", state.data.aboutBioAr);
-            setV("adm-about-bio-en", state.data.aboutBioEn);
-            setV("adm-about-avatar-url", state.data.aboutAvatar);
-            setV("adm-profile-pdf-url", state.data.companyProfileUrl || "");
-            const qc = { ...DEFAULT_DATA.quoteConfig, ...(state.data.quoteConfig || {}) };
-            setV("adm-quote-hour", qc.baseHour);
-            setV("adm-quote-drone", qc.drone);
-            setV("adm-quote-express", qc.express);
-            setV("adm-quote-addon", qc.addon);
-            populateWorkshopAdminInputs();
-        }
-
-        function populateAdminLists() {
-            const selType = document.getElementById("adm-pf-type")?.value || "photo";
-            const selSubcat = document.getElementById("adm-pf-subcat")?.value || "";
-            const allPfSorted = getSortedPortfolio();
-            const searchQ = (state.adminPfSearch || "").trim().toLowerCase();
-
-            let basePf = state.adminPfShowAll
-                ? allPfSorted
-                : allPfSorted.filter((it) => it.type === selType && (!selSubcat || it.subcat === selSubcat));
-
-            if (state.adminPfMissingEn) { basePf = basePf.filter((it) => !it.titleEn || it.titleEn === it.titleAr || !it.folderEn || it.folderEn === it.folderAr); }
-            if (searchQ) {
-                basePf = basePf.filter((it) =>
-                    (it.folderAr || "").toLowerCase().includes(searchQ) ||
-                    (it.folderEn || "").toLowerCase().includes(searchQ) ||
-                    (it.subfolderAr || "").toLowerCase().includes(searchQ) ||
-                    (it.subfolderEn || "").toLowerCase().includes(searchQ) ||
-                    (it.titleAr || "").toLowerCase().includes(searchQ) ||
-                    (it.titleEn || "").toLowerCase().includes(searchQ)
-                );
-            }
-
-            const pfShowAllBtn = document.getElementById("adm-pf-show-all-btn");
-            if (pfShowAllBtn) pfShowAllBtn.textContent = state.adminPfShowAll ? "فلترة حسب المختار" : "عرض كل المعرض";
-
-            const groupedAdmin = groupItemsByFolder(basePf);
-            state._adminFolderMap = groupedAdmin;
-
-            // Validate open folder/subfolder
-            let activeAdmFolder = state.adminPfOpenFolder ? groupedAdmin.find((f) => f.key === state.adminPfOpenFolder) : null;
-            if (state.adminPfOpenFolder && !activeAdmFolder) {
-                state.adminPfOpenFolder = null;
-                state.adminPfOpenSubfolder = null;
-            }
-            let activeAdmSub = (activeAdmFolder && state.adminPfOpenSubfolder)
-                ? activeAdmFolder.subfoldersList.find((sf) => sf.key === state.adminPfOpenSubfolder)
-                : null;
-            if (state.adminPfOpenSubfolder && !activeAdmSub) {
-                state.adminPfOpenSubfolder = null;
-            }
-
-            const activeFIdx = activeAdmFolder ? groupedAdmin.indexOf(activeAdmFolder) : -1;
-            const activeSfIdx = (activeAdmFolder && activeAdmSub) ? activeAdmFolder.subfoldersList.indexOf(activeAdmSub) : -1;
-
-            // Render Breadcrumb & Context Actions
-            const bcEl = document.getElementById("adm-pf-breadcrumb");
-            if (bcEl) {
-                if (!activeAdmFolder) {
-                    bcEl.innerHTML = `
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-white">
-                            <span>📁 كل الفولدرات الرئيسية (${groupedAdmin.length})</span>
-                        </div>
-                        <span class="text-[11px] text-slate-400">اختر أي فولدر للدخول وتعديل الساب فولدرات والعناصر بداخله</span>
-                    `;
-                } else if (!activeAdmSub) {
-                    bcEl.innerHTML = `
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black flex-wrap">
-                            <button type="button" onclick="adminBackToRootFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← كل الفولدرات</button>
-                            <span class="text-white">📁 ${escHtml(activeAdmFolder.folderAr)}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, false)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/80 hover:bg-emerald-500 text-white">+ إضافة صور/فيديو هنا</button>
-                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, true)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-cyan-600/80 hover:bg-cyan-500 text-white">+ ساب فولدر جديد</button>
-                            <button type="button" onclick="openEditFolderModal('main', ${activeFIdx}, -1)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-ashour-600/40 text-ashour-200 hover:bg-ashour-600/60">✏️ تعديل الفولدر</button>
-                            <button type="button" onclick="deleteEntireFolder('main', ${activeFIdx}, -1)" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600/30 text-rose-300 hover:bg-rose-600/50">🗑️ حذف الفولدر</button>
-                        </div>
-                    `;
-                } else {
-                    bcEl.innerHTML = `
-                        <div class="flex items-center gap-2 text-xs sm:text-sm font-black flex-wrap">
-                            <button type="button" onclick="adminBackToRootFolders()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300">كل الفولدرات</button>
-                            <button type="button" onclick="adminBackToMainFolder()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← 📁 ${escHtml(activeAdmFolder.folderAr)}</button>
-                            <span class="text-white">📂 ${escHtml(activeAdmSub.subfolderAr)}</span>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <button type="button" onclick="openQuickAddModal(${activeFIdx}, ${activeSfIdx}, false)" class="px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-600/80 hover:bg-emerald-500 text-white">+ إضافة صور/فيديو هنا</button>
-                            <button type="button" onclick="openEditFolderModal('sub', ${activeFIdx}, ${activeSfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-600/35 text-cyan-200 hover:bg-cyan-600/55">✏️ تعديل الساب فولدر</button>
-                            <button type="button" onclick="deleteEntireFolder('sub', ${activeFIdx}, ${activeSfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-rose-600/30 text-rose-300 hover:bg-rose-600/50">🗑️ حذف الساب فولدر</button>
-                        </div>
-                    `;
-                }
-            }
-
-            // Render Explorer Folders / Subfolders Grid
-            const foldersMgr = document.getElementById("adm-folders-manager");
-            const foldersCount = document.getElementById("adm-folders-count");
-            if (!activeAdmFolder) {
-                if (foldersCount) foldersCount.textContent = String(groupedAdmin.length);
-                if (foldersMgr) {
-                    foldersMgr.innerHTML = groupedAdmin.length === 0
-                        ? `<p class="text-xs text-slate-400 col-span-full">لا توجد فولدرات في هذا القسم حالياً.</p>`
-                        : groupedAdmin.map((f, fIdx) => {
-                            const thumb = f.cover || getItemCover(f.items[0]);
-                            return `
-                            <div class="glass-panel rounded-2xl p-4 border border-cyan-400/25 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
-                                    <div class="min-w-0 flex-1">
-                                        <div class="text-sm font-black text-white truncate">📁 ${escHtml(f.folderAr)}</div>
-                                        <div class="text-[11px] text-slate-400">${f.items.length} عناصر ${f.subfoldersList.length ? `• ${f.subfoldersList.length} ساب فولدر` : ""}</div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
-                                    <button type="button" onclick="adminOpenMainFolder(${fIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 فتح وإدارة</button>
-                                    <button type="button" onclick="copyFolderWhatsAppPitch(${fIdx})" title="نسخ رسالة واتساب للفولدر" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/25 text-emerald-200 hover:bg-emerald-600/45">💬 رسالة</button>
-                                    <button type="button" onclick="openQuickAddModal(${fIdx}, -1, false)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">+ إضافة</button>
-                                    <button type="button" onclick="openEditFolderModal('main', ${fIdx}, -1)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">✏️ تعديل</button>
-                                    <button type="button" onclick="deleteEntireFolder('main', ${fIdx}, -1)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
-                                </div>
-                            </div>`;
-                        }).join("");
-                }
-            } else if (!activeAdmSub) {
-                const sfs = activeAdmFolder.subfoldersList;
-                if (foldersCount) foldersCount.textContent = String(sfs.length);
-                if (foldersMgr) {
-                    foldersMgr.innerHTML = sfs.length === 0
-                        ? `<div class="col-span-full flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white/5 text-xs text-slate-400"><span>لا توجد ساب فولدرات داخل "${escHtml(activeAdmFolder.folderAr)}" حالياً — كل العناصر معروضة بالأسفل.</span><button type="button" onclick="openQuickAddModal(${activeFIdx}, -1, true)" class="px-3 py-1.5 rounded-xl font-black bg-cyan-600 text-white">+ إنشاء أول ساب فولدر</button></div>`
-                        : sfs.map((sf, sfIdx) => {
-                            const thumb = sf.cover || getItemCover(sf.items[0]);
-                            return `
-                            <div class="glass-panel rounded-2xl p-4 border border-ashour-400/30 space-y-3">
-                                <div class="flex items-center gap-3">
-                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
-                                    <div class="min-w-0 flex-1">
-                                        <div class="text-sm font-black text-cyan-200 truncate">📂 ${escHtml(sf.subfolderAr)}</div>
-                                        <div class="text-[11px] text-slate-400 truncate">${sf.items.length} عناصر ${sf.descAr ? `• ${escHtml(sf.descAr)}` : ""}</div>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1.5 flex-wrap pt-1 border-t border-white/10">
-                                    <button type="button" onclick="adminOpenSubfolder(${activeFIdx}, ${sfIdx})" class="px-3 py-1.5 rounded-xl text-xs font-black bg-gradient-to-r from-cyan-600 to-ashour-600 text-white">📂 دخول وتعديل</button>
-                                    <button type="button" onclick="openQuickAddModal(${activeFIdx}, ${sfIdx}, false)" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">+ إضافة هنا</button>
-                                    <button type="button" onclick="openEditFolderModal('sub', ${activeFIdx}, ${sfIdx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">✏️ تعديل</button>
-                                    <button type="button" onclick="deleteEntireFolder('sub', ${activeFIdx}, ${sfIdx})" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
-                                </div>
-                            </div>`;
-                        }).join("");
-                }
-            } else {
-                if (foldersCount) foldersCount.textContent = String(activeAdmSub.items.length);
-                if (foldersMgr) {
-                    foldersMgr.innerHTML = `<div class="col-span-full p-3.5 rounded-xl bg-cyan-500/10 border border-cyan-400/25 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div>
-                            <span class="font-black text-cyan-200">أنت الآن داخل الساب فولدر: 📂 ${escHtml(activeAdmSub.subfolderAr)}</span>
-                            ${activeAdmSub.descAr ? `<p class="text-slate-300 mt-0.5">${escHtml(activeAdmSub.descAr)}</p>` : ""}
-                        </div>
-                        <span class="text-slate-300 font-bold">${activeAdmSub.items.length} عناصر بالأسفل</span>
-                    </div>`;
-                }
-            }
-
-            // Determine displayed items based on current Explorer location
-            const pfSorted = activeAdmSub
-                ? activeAdmSub.items
-                : activeAdmFolder
-                    ? activeAdmFolder.items
-                    : basePf;
-            state._adminDisplayedPf = pfSorted;
-
-            const pfFilterLbl = document.getElementById("adm-pf-filter-label");
-            if (pfFilterLbl) {
-                const subObj = [...PHOTO_SUBCATS, ...VIDEO_SUBCATS].find((s) => s.id === selSubcat);
-                if (activeAdmSub) pfFilterLbl.textContent = `داخل: ${activeAdmFolder.folderAr} ← ${activeAdmSub.subfolderAr}`;
-                else if (activeAdmFolder) pfFilterLbl.textContent = `داخل الفولدر: ${activeAdmFolder.folderAr}`;
-                else pfFilterLbl.textContent = state.adminPfShowAll ? "عرض الكل" : `معروض: ${selType === "video" ? "فيديوهات" : "صور"} ← ${subObj ? subObj.ar : selSubcat}`;
-            }
-
-            const pfCount = document.getElementById("adm-pf-count");
-            const pfList = document.getElementById("adm-portfolio-list");
-            if (pfCount) pfCount.textContent = String(pfSorted.length);
-            if (pfList) {
-                pfList.innerHTML = pfSorted.length === 0
-                    ? `<p class="text-xs text-slate-400 col-span-full">لا توجد عناصر هنا حالياً.</p>`
-                    : pfSorted.map((item, idx) => `
-                    <div draggable="true" ondragstart="onCmsCardDragStart(event, 'portfolio', '${escHtml(item.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'portfolio', '${escHtml(item.id)}')" class="cms-draggable glass-panel rounded-2xl p-3 border border-white/10 space-y-2.5">
-                        <div class="relative">
-                            <img src="${escHtml(getItemCover(item))}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
-                            <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-black/75 text-[10px] font-black text-cyan-300">${item.type === "video" ? "🎬 فيديو" : "📷 صورة"}</span>
-                            <label class="absolute top-2 left-2 w-6 h-6 rounded-lg bg-black/75 flex items-center justify-center cursor-pointer"><input type="checkbox" ${state.selectedPfIds.includes(item.id) ? "checked" : ""} onchange="togglePortfolioBulkSelect('${escHtml(item.id)}', this.checked)" class="w-3.5 h-3.5 accent-cyan-400" /></label>
-                        </div>
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <div ondblclick="inlineQuickEditPfTitle('${escHtml(item.id)}')" title="اضغط مرتين لتعديل العنوان سريعاً" class="text-xs font-black text-white truncate cursor-text hover:text-cyan-300">${item.pinned ? "📌 " : ""}${escHtml(item.titleAr || item.folderAr)}</div>
-                                <div class="text-[11px] text-cyan-300 truncate">📁 ${escHtml(item.folderAr || "")}${item.subfolderAr ? ` / 📂 ${escHtml(item.subfolderAr)}` : ""}</div>
-                            </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="movePortfolioOrder('${escHtml(item.id)}', 1)" ${idx === pfSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs font-black bg-white/10 hover:bg-white/20 disabled:opacity-30">▼</button>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 pt-1 border-t border-white/10">
-                            <button type="button" onclick="openEditPortfolioItemModal('${escHtml(item.id)}')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/45">✏️ تعديل العنصر</button>
-                            <button type="button" onclick="togglePinPortfolioItem('${escHtml(item.id)}')" title="تثبيت في الأول" class="px-2 py-1.5 rounded-lg text-[11px] bg-amber-500/20 text-amber-300">📌</button>
-                            <button type="button" onclick="copyTextSafe('${escHtml(item.url || "")}', 'تم نسخ رابط الوسيط ✓')" title="نسخ الرابط" class="px-2 py-1.5 rounded-lg text-[11px] bg-white/10 text-slate-200">🔗</button>
-                            <button type="button" onclick="deletePortfolioItem('${escHtml(item.id)}')" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            // Reviews Admin with Full Control
-            const allRevs = [...(state.data.reviews || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-            const pendingRevs = allRevs.filter((r) => r.status === "pending");
-            const approvedRevs = allRevs.filter((r) => (r.status || "approved") === "approved");
-            updatePendingReviewBadges();
-
-            const pendSec = document.getElementById("adm-pending-reviews-section");
-            const pendCount = document.getElementById("adm-pending-count");
-            const pendList = document.getElementById("adm-pending-reviews-list");
-            if (pendSec && pendCount && pendList) {
-                pendCount.textContent = String(pendingRevs.length);
-                pendSec.classList.toggle("hidden", pendingRevs.length === 0);
-                pendList.innerHTML = pendingRevs.map((r) => `
-                    <div class="glass-panel rounded-2xl p-4 border border-amber-400/40 space-y-3">
-                        <div class="text-xs font-black text-amber-300">بانتظار الموافقة — ${escHtml(r.nameAr || "بدون اسم")}</div>
-                        ${r.quoteAr ? `<p class="text-xs text-slate-300">${escHtml(r.quoteAr)}</p>` : ""}
-                        ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-40 object-contain rounded-xl bg-black/40" />` : ""}
-                        ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
-                        ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
-                        <div class="flex gap-2">
-                            <button type="button" onclick="approveReviewFromAdmin('${escHtml(r.id)}')" class="flex-1 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white">✓ موافقة ونشر</button>
-                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-cyan-600/25 text-cyan-200">✏️ تعديل</button>
-                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-rose-600/25 text-rose-300">✕ رفض</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            const selRevCat = document.getElementById("adm-rev-category")?.value || "clients";
-            const revQ = (state.adminRevSearch || "").trim().toLowerCase();
-            const revMedia = state.adminRevMediaFilter || "all";
-            let filteredApprovedRevs = state.adminRevShowAll
-                ? approvedRevs
-                : approvedRevs.filter((r) => (r.category || "clients") === selRevCat);
-            if (revMedia === "image") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.feedbackImage || r.workPhoto));
-            else if (revMedia === "video") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.videoUrl));
-            else if (revMedia === "audio") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.audioUrl || r.voiceUrl));
-            else if (revMedia === "text") filteredApprovedRevs = filteredApprovedRevs.filter((r) => Boolean(r.quoteAr || r.quoteEn) && !r.feedbackImage && !r.videoUrl && !r.audioUrl);
-            if (revQ) {
-                filteredApprovedRevs = filteredApprovedRevs.filter((r) =>
-                    (r.nameAr || "").toLowerCase().includes(revQ) ||
-                    (r.nameEn || "").toLowerCase().includes(revQ) ||
-                    (r.roleAr || "").toLowerCase().includes(revQ) ||
-                    (r.quoteAr || "").toLowerCase().includes(revQ)
-                );
-            }
-            state._adminDisplayedRevs = filteredApprovedRevs;
-
-            const revShowAllBtn = document.getElementById("adm-rev-show-all-btn");
-            if (revShowAllBtn) revShowAllBtn.textContent = state.adminRevShowAll ? "فلترة حسب المختار" : "عرض كل الفيدباك";
-            const revFilterLbl = document.getElementById("adm-rev-filter-label");
-            if (revFilterLbl) revFilterLbl.textContent = state.adminRevShowAll ? "(الكل)" : `(${selRevCat === "training" ? "فيدباك التدريب" : "فيدباك العملاء"})`;
-
-            const revCountEl = document.getElementById("adm-rev-count");
-            if (revCountEl) revCountEl.textContent = String(filteredApprovedRevs.length);
-            const revList = document.getElementById("adm-reviews-list");
-            if (revList) {
-                revList.innerHTML = filteredApprovedRevs.length === 0
-                    ? `<p class="text-xs text-slate-400 col-span-full">لا يوجد فيدباك مطابق للفلتر حالياً.</p>`
-                    : filteredApprovedRevs.map((r, idx) => `
-                    <div draggable="true" ondragstart="onCmsCardDragStart(event, 'reviews', '${escHtml(r.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'reviews', '${escHtml(r.id)}')" class="cms-draggable glass-panel rounded-2xl p-4 border border-white/10 space-y-2.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${(r.category || 'clients') === 'training' ? 'bg-cyan-500/20 text-cyan-300' : 'bg-ashour-500/25 text-ashour-200'}">${(r.category || 'clients') === 'training' ? 'فيدباك التدريب' : 'فيدباك العملاء'}</span>
-                                    ${r.feedbackImage ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-white/10 text-slate-300">🖼️ صورة</span>` : ""}
-                                    ${r.videoUrl ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-cyan-500/15 text-cyan-200">🎬 فيديو</span>` : ""}
-                                    ${(r.audioUrl || r.voiceUrl) ? `<span class="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/15 text-emerald-200">🎙 صوت</span>` : ""}
-                                </div>
-                                <div class="text-sm font-black text-white truncate mt-1">${escHtml(r.nameAr || r.nameEn || ((r.audioUrl || r.voiceUrl) ? "فيدباك صوتي" : r.videoUrl ? "فيدباك فيديو" : "فيدباك صورة"))}</div>
-                                ${r.quoteAr ? `<p class="text-xs text-slate-300 line-clamp-2">${escHtml(r.quoteAr)}</p>` : ""}
-                            </div>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', -1)" ${idx === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveReviewOrder('${escHtml(r.id)}', 1)" ${idx === filteredApprovedRevs.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
-                        </div>
-                        ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
-                        ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
-                        ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
-                        <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
-                            <button type="button" onclick="openEditReviewModal('${escHtml(r.id)}')" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/45">✏️ تعديل كامل</button>
-                            <button type="button" onclick="toggleReviewPublishStatus('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500/20 text-amber-300 hover:bg-amber-500/35" title="إخفاء الفيدباك مؤقتاً">👁️ إخفاء</button>
-                            <button type="button" onclick="deleteReviewFromAdmin('${escHtml(r.id)}')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">🗑️ حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-            const partnersSorted = getSortedPartners();
-            const pList = document.getElementById("adm-partners-list");
-            if (pList) {
-                pList.innerHTML = partnersSorted.map((p, idx) => `
-                    <div draggable="true" ondragstart="onCmsCardDragStart(event, 'partners', '${escHtml(p.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'partners', '${escHtml(p.id)}')" class="cms-draggable glass-panel rounded-2xl p-3.5 border border-white/10 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-black text-white truncate">${escHtml(p.nameAr || p.nameEn)}</span>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="movePartnerOrder('${escHtml(p.id)}', 1)" ${idx === partnersSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <button type="button" onclick="editPartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/50">تعديل</button>
-                            <button type="button" onclick="openMediaReorderModal('partner', '${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(p.photos || []).length + (p.videos || []).length})</button>
-                            <button type="button" onclick="deletePartnerFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            const trSorted = getSortedTrainingPlaces();
-            const trList = document.getElementById("adm-training-places-list");
-            if (trList) {
-                trList.innerHTML = trSorted.map((t, idx) => `
-                    <div draggable="true" ondragstart="onCmsCardDragStart(event, 'training', '${escHtml(t.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'training', '${escHtml(t.id)}')" class="cms-draggable glass-panel rounded-xl p-3.5 border border-white/10 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-black text-white truncate">${escHtml(t.placeAr || t.placeEn)}</span>
-                            <div class="flex gap-1 shrink-0">
-                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', -1)" ${idx === 0 ? "disabled" : ""} title="تحريك لأعلى" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                                <button type="button" onclick="moveTrainingOrder('${escHtml(t.id)}', 1)" ${idx === trSorted.length - 1 ? "disabled" : ""} title="تحريك لأسفل" class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <button type="button" onclick="openMediaReorderModal('training', '${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-cyan-600/25 text-cyan-200 hover:bg-cyan-600/40">ترتيب الصور/الفيديو (${(t.photos || []).length + (t.videos || []).length})</button>
-                            <button type="button" onclick="deleteTrainingPlaceFromAdmin('${escHtml(t.id)}')" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-600/25 text-rose-300">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-            const gearList = document.getElementById("adm-gear-list");
-            if (gearList) {
-                const gArr = state.data.gear || [];
-                gearList.innerHTML = gArr.map((g, i) => `
-                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-black text-white truncate">${escHtml(g.nameAr || g.nameEn)}</div>
-                            <div class="text-[10px] text-ashour-300 truncate">${escHtml(g.catAr || "")} — ${escHtml(g.specAr || "")}</div>
-                        </div>
-                        <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('gear', ${i}, 1)" ${i === gArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            <button type="button" onclick="deleteConfigArrayItem('gear', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            const polList = document.getElementById("adm-policy-list");
-            if (polList) {
-                const pArr = state.data.policy || [];
-                polList.innerHTML = pArr.map((p, i) => `
-                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-black text-white truncate">${escHtml(p.titleAr || p.titleEn)}</div>
-                            <div class="text-[10px] text-slate-400 truncate">${escHtml(p.descAr || "")}</div>
-                        </div>
-                        <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('policy', ${i}, 1)" ${i === pArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            <button type="button" onclick="deleteConfigArrayItem('policy', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-
-            const faqAdmList = document.getElementById("adm-faq-list");
-            if (faqAdmList) {
-                const fArr = state.data.faq || [];
-                faqAdmList.innerHTML = fArr.map((f, i) => `
-                    <div class="glass-panel rounded-xl p-3 border border-white/10 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <div class="text-xs font-black text-white truncate">${escHtml(f.qAr || f.qEn)}</div>
-                            <div class="text-[10px] text-slate-400 truncate">${escHtml(f.aAr || "")}</div>
-                        </div>
-                        <div class="flex gap-1 shrink-0">
-                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, -1)" ${i === 0 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▲</button>
-                            <button type="button" onclick="moveConfigArrayItem('faq', ${i}, 1)" ${i === fArr.length - 1 ? "disabled" : ""} class="px-2 py-1 rounded-lg text-xs bg-white/10 disabled:opacity-30">▼</button>
-                            <button type="button" onclick="deleteConfigArrayItem('faq', ${i})" class="px-2 py-1 rounded-lg text-xs bg-rose-600/25 text-rose-300">حذف</button>
-                        </div>
-                    </div>
-                `).join("");
-            }
-            const bkListEl = document.getElementById("adm-bookings-list");
-            const bkCountEl = document.getElementById("adm-bookings-count");
-            if (bkListEl) {
-                const bkQ = (state.adminBkSearch || "").trim().toLowerCase();
-                const bkSt = state.adminBkStatusFilter || "all";
-                let bks = [...(state.data.bookings || [])].filter((b) => b.source !== "qa_question").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (bkSt !== "all") bks = bks.filter((b) => (b.status || "new") === bkSt);
-                if (bkQ) {
-                    bks = bks.filter((b) =>
-                        (b.name || "").toLowerCase().includes(bkQ) ||
-                        (b.phone || "").toLowerCase().includes(bkQ) ||
-                        (b.service || "").toLowerCase().includes(bkQ) ||
-                        (b.location || "").toLowerCase().includes(bkQ)
-                    );
-                }
-                if (bkCountEl) bkCountEl.textContent = String(bks.length);
-                const stMeta = {
-                    new: { label: "🆕 جديد", cls: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40" },
-                    contacted: { label: "📞 تم التواصل", cls: "bg-cyan-500/20 text-cyan-300 border-cyan-400/40" },
-                    confirmed: { label: "✅ مؤكد", cls: "bg-ashour-500/25 text-ashour-200 border-ashour-400/40" },
-                    cancelled: { label: "❌ ملغي", cls: "bg-rose-500/20 text-rose-300 border-rose-400/40" }
-                };
-                bkListEl.innerHTML = bks.length === 0
-                    ? `<p class="text-xs text-slate-400 col-span-full py-6 text-center">لا توجد طلبات حجز مطابقة حالياً.</p>`
-                    : bks.map((b) => {
-                        const st = b.status || "new";
-                        const m = stMeta[st] || stMeta.new;
-                        const cleanPhone = (b.phone || "").replace(/[^0-9]/g, "");
-                        const waNum = cleanPhone.startsWith("0") ? "2" + cleanPhone : cleanPhone;
-                        const dtStr = b.createdAt ? new Date(b.createdAt).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" }) : "";
-                        return `
-                        <div class="glass-panel rounded-2xl p-4 border border-white/10 space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${m.cls}">${m.label}</span>
-                                        ${b.source === "quote_calculator" ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300">🧮 حاسبة التكلفة</span>` : ""}
-                                        ${b.source === "concept_drop" ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-200 border border-amber-400/35">💡 فكرة إعلان مجانية</span>` : ""}
-                                        ${b.referredBy ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">🔗 ترشيح: ${escHtml(b.referredBy)}</span>` : ""}
-                                    </div>
-                                    <div class="text-sm font-black text-white mt-1.5 truncate">${escHtml(b.name || "عميل بدون اسم")}</div>
-                                    <div class="text-xs text-cyan-300 font-mono" dir="ltr">${escHtml(b.phone || "")}</div>
-                                </div>
-                                <span class="text-[10px] text-slate-400 shrink-0">${escHtml(dtStr)}</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 text-[11px] bg-black/25 p-2.5 rounded-xl border border-white/5">
-                                <div><span class="text-slate-400">الخدمة:</span> <strong class="text-white">${escHtml(b.service || "-")}</strong></div>
-                                <div><span class="text-slate-400">المخرج:</span> <strong class="text-white">${escHtml(b.deliverable || "-")}</strong></div>
-                                <div><span class="text-slate-400">المدة:</span> <strong class="text-white">${escHtml(b.duration || "-")}</strong></div>
-                                <div><span class="text-slate-400">التاريخ:</span> <strong class="text-white">${escHtml(b.date || "غير محدد")}</strong></div>
-                                <div class="col-span-2"><span class="text-slate-400">المكان:</span> <strong class="text-white">${escHtml(b.location || "غير محدد")}</strong></div>
-                                ${b.estimatedQuote ? `<div class="col-span-2 text-emerald-300 font-black">💰 التقدير: ${escHtml(b.estimatedQuote)}</div>` : ""}
-                                ${b.notes ? `<div class="col-span-2 text-slate-300 border-t border-white/10 pt-1.5">${escHtml(b.notes)}</div>` : ""}
-                            </div>
-                            <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
-                                <select onchange="updateBookingStatus('${escHtml(b.id)}', this.value)" class="px-2.5 py-1.5 rounded-xl bg-[#130d24] border border-white/15 text-xs font-bold text-slate-200">
-                                    <option value="new" ${st === "new" ? "selected" : ""}>🆕 جديد</option>
-                                    <option value="contacted" ${st === "contacted" ? "selected" : ""}>📞 تم التواصل</option>
-                                    <option value="confirmed" ${st === "confirmed" ? "selected" : ""}>✅ مؤكد</option>
-                                    <option value="cancelled" ${st === "cancelled" ? "selected" : ""}>❌ ملغي</option>
-                                </select>
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    <button type="button" onclick="openOfficialQuoteModal('${escHtml(b.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">📄 عرض سعر PDF</button>
-                                    ${b.date && /^\d{4}-\d{2}-\d{2}$/.test(b.date) ? `<button type="button" onclick="quickBlockBookingDate('${escHtml(b.date)}', '${escHtml(b.name || b.service || "")}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/20 text-amber-200 hover:bg-amber-500/40" title="تقفيل هذا التاريخ في فورم الحجز">📅 قفل اليوم</button>` : ""}
-                                    ${waNum ? `<a href="https://wa.me/${waNum}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">واتساب</a>` : ""}
-                                    ${b.phone ? `<a href="tel:${escHtml(b.phone)}" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/30 text-ashour-200 hover:bg-ashour-600/50">اتصال</a>` : ""}
-                                    <button type="button" onclick="deleteBookingFromAdmin('${escHtml(b.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
-                                </div>
-                            </div>
-                        </div>`;
-                    }).join("");
-            }
-            updateBookingsBadge();
-
-            const ctListEl = document.getElementById("adm-contracts-list");
-            const ctCountEl = document.getElementById("adm-contracts-count");
-            if (ctListEl) {
-                let cts = [...(state.data.contracts || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                if (state.adminCtStatusFilter !== "all") cts = cts.filter((c) => (c.status || "pending") === state.adminCtStatusFilter);
-                if (ctCountEl) ctCountEl.textContent = String(cts.length);
-                ctListEl.innerHTML = cts.length === 0
-                    ? `<p class="text-xs text-slate-400 col-span-full py-6 text-center">لا توجد عقود منشأة حالياً.</p>`
-                    : cts.map((c) => {
-                        const isSigned = c.status === "signed";
-                        const dtStr = c.createdAt ? new Date(c.createdAt).toLocaleDateString("ar-EG") : "";
-                        return `
-                        <div class="glass-panel rounded-2xl p-4 border ${isSigned ? 'border-emerald-400/40 bg-emerald-500/5' : 'border-white/10'} space-y-3">
-                            <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black border ${isSigned ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border-amber-400/40'}">${isSigned ? '✅ موقّع إلكترونياً' : '⏳ بانتظار توقيع العميل'}</span>
-                                    <div class="text-sm font-black text-white mt-1.5 truncate">${escHtml(c.clientName)} — ${escHtml(c.projectTitle)}</div>
-                                    <div class="text-[11px] font-mono text-cyan-300">${escHtml(c.id)} • ${escHtml(dtStr)}</div>
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-black/25 p-2.5 rounded-xl border border-white/5">
-                                <div><span class="text-slate-400">الموعد:</span> <strong class="text-white">${escHtml(c.shootDate || "-")}</strong></div>
-                                <div><span class="text-slate-400">السعر:</span> <strong class="text-cyan-300">${escHtml(c.price || "-")}</strong></div>
-                                <div><span class="text-slate-400">العربون:</span> <strong class="text-white">${escHtml(c.deposit || "-")}</strong></div>
-                                <div><span class="text-slate-400">التسليم:</span> <strong class="text-white truncate">${escHtml(c.delivery || "-")}</strong></div>
-                            </div>
-                            ${isSigned && c.signatureImg ? `<div class="p-2 rounded-xl bg-white flex items-center justify-between gap-2"><img src="${escHtml(c.signatureImg)}" class="h-10 object-contain" /><span class="text-[10px] font-bold text-slate-700">${escHtml(c.signerName || "")}</span></div>` : ""}
-                            <div class="flex items-center gap-1.5 flex-wrap pt-1">
-                                <button type="button" onclick="copyContractLink('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
-                                <button type="button" onclick="sendContractWhatsApp('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">واتساب</button>${!isSigned ? ` <button type="button" onclick="sendContractReminderWhatsApp('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/25 text-amber-200 hover:bg-amber-500/40">🔔 تذكير</button>` : ""}
-                                <button type="button" onclick="openDigitalContractById('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-ashour-600/35 text-ashour-200 hover:bg-ashour-600/55">👁️ عرض</button>
-                                <button type="button" onclick="duplicateContractFromAdmin('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-white/10 text-slate-200 hover:bg-white/20">📄 تكرار</button>
-                                <button type="button" onclick="deleteContractFromAdmin('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-rose-600/25 text-rose-300 hover:bg-rose-600/45">حذف</button>
-                            </div>
-                        </div>`;
-                    }).join("");
-            }
-            updateContractsBadge();
-            const setK = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
-            setK("cms-kpi-portfolio", (state.data.portfolio || []).length);
-            setK("cms-kpi-bookings", (state.data.bookings || []).filter((b) => (b.status || "new") === "new").length);
-            setK("cms-kpi-contracts", (state.data.contracts || []).filter((c) => c.status === "signed").length);
-            setK("cms-kpi-pending", (state.data.reviews || []).filter((r) => r.status === "pending").length);
-            const fDl = document.getElementById("adm-folders-datalist");
-            const sfDl = document.getElementById("adm-subfolders-datalist");
-            if (fDl) fDl.innerHTML = Array.from(new Set((state.data.portfolio || []).map((x) => x.folderAr).filter(Boolean))).map((v) => `<option value="${escHtml(v)}"></option>`).join("");
-            if (sfDl) sfDl.innerHTML = Array.from(new Set((state.data.portfolio || []).map((x) => x.subfolderAr).filter(Boolean))).map((v) => `<option value="${escHtml(v)}"></option>`).join("");
-            const bkSrcEl = document.getElementById("adm-bk-source-stats");
-            if (bkSrcEl) {
-                const allBks = state.data.bookings || [];
-                const fromCalc = allBks.filter((b) => b.source === "quote_calculator").length;
-                const fromForm = allBks.length - fromCalc;
-                bkSrcEl.innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">🧮 من حاسبة التكلفة: ${fromCalc}</span><span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">📝 من فورم الحجز: ${fromForm}</span>`;
-            }
-            renderAdminEgyptMapManager();
-            renderAdminWorkshopRegs();
-            renderAdminPitchesList();
-            renderAdminPitchPicker();
-            renderAdminCallSheetsList();
-            initCallSheetEditorRowsIfEmpty();
-            renderAdminReferralsList();
-            renderAdminStoryboardsList();
-            initStoryboardScenesIfEmpty();
-            renderAdminQaManager();
-            initLightingPadIfEmpty();
-            window.renderAdminDeckPicker();
-            window.recalcMediaBatteryPlan();
-            window.renderAdminEpisodesList();
-            updateCmsCacheHealth();
-        }
+        // Admin helpers live in admin.html (lightweight no-op stubs here)
+        function populateAdminInputs() {}
+        function populateAdminLists() {}
 
         function syncAdminSubcategories() {
             const type = document.getElementById("adm-pf-type")?.value || "photo";
@@ -5147,20 +4534,31 @@
                 }
 
                 const refCode = params.get("ref");
-                if (refCode) {
+                if (refCode && !appliedDeepLinks.ref && isFirebaseReady) {
+                    appliedDeepLinks.ref = true;
                     const cleanCode = refCode.trim().toUpperCase();
-                    try { localStorage.setItem("ashour_ref_code", cleanCode); } catch (e) {}
-                    renderReferralWelcomeBanner();
-                    if (!appliedDeepLinks.ref && (hasCloudConfigLoaded || hasCloudReferralsLoaded)) {
-                        const info = getActiveReferralInfo();
-                        if (info) {
-                            appliedDeepLinks.ref = true;
-                            showToast(`✨ أهلاً بك بترشيح خاص من (${info.name}) — لك أولوية VIP عند الحجز`);
+                    fetchShareableDocById("ashour_referrals", "referrals", cleanCode).then((found) => {
+                        if (found && (found.name || "").trim()) {
+                            try { localStorage.setItem("ashour_ref_code", cleanCode); } catch (e) {}
+                            renderReferralWelcomeBanner();
+                            showToast(`✨ أهلاً بك بترشيح خاص من (${found.name}) — لك أولوية VIP عند الحجز`);
                             setTimeout(() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }), 300);
+                        } else {
+                            try { localStorage.removeItem("ashour_ref_code"); } catch (e) {}
+                            renderReferralWelcomeBanner();
                         }
+                    });
+                } else if (!refCode) {
+                    const cachedRef = (() => { try { return (localStorage.getItem("ashour_ref_code") || "").trim().toUpperCase(); } catch { return ""; } })();
+                    if (cachedRef && isFirebaseReady && !window.__verifiedCachedRef) {
+                        window.__verifiedCachedRef = true;
+                        fetchShareableDocById("ashour_referrals", "referrals", cachedRef).then((found) => {
+                            if (!found) { try { localStorage.removeItem("ashour_ref_code"); } catch {} }
+                            renderReferralWelcomeBanner();
+                        });
+                    } else {
+                        renderReferralWelcomeBanner();
                     }
-                } else {
-                    renderReferralWelcomeBanner();
                 }
 
                 // Portfolio Folder / Subfolder / Type deep-link
@@ -8918,11 +8316,13 @@ ${url.toString()}`;
             const intro = document.getElementById("cinema-aperture-intro");
             if (!intro) return;
             const params = new URLSearchParams(window.location.search);
-            const skip = params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || params.has("storyboard") || params.has("episode") || params.has("item") || params.has("folder") || params.has("brief") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+            const seenIntro = (() => { try { return sessionStorage.getItem("ashour_intro_seen") === "1"; } catch { return false; } })();
+            const skip = seenIntro || params.has("pitch") || params.has("callsheet") || params.has("contract") || params.has("card") || params.has("storyboard") || params.has("episode") || params.has("item") || params.has("folder") || params.has("brief") || params.has("deliver") || params.has("crew") || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
             if (skip) {
                 intro.remove();
                 return;
             }
+            try { sessionStorage.setItem("ashour_intro_seen", "1"); } catch {}
             setTimeout(() => {
                 intro.classList.add("intro-opening");
                 setTimeout(() => intro.remove(), 700);
@@ -9271,11 +8671,19 @@ ${url.toString()}`;
         // 4. WHY CINEMA MATTERS INTERACTIVE COMPARISON
         function renderWhyCinemaComparison() {
             const photos = getSortedPortfolio().filter((it) => it.type !== "video" && it.url);
-            const sample = photos.length ? getItemCover(photos[0]) : "https://placehold.co/960x540/20053b/67e8f9?text=ASHOUR+4K+CINEMA";
+            const fallback = photos.length ? getItemCover(photos[0]) : "https://placehold.co/960x540/20053b/67e8f9?text=ASHOUR+4K+CINEMA";
+            const customAfter = (state.data.wcmAfterImg || "").trim();
+            const customBefore = (state.data.wcmBeforeImg || "").trim();
             const aImg = document.getElementById("wcm-after-img");
             const bImg = document.getElementById("wcm-before-img");
-            if (aImg) aImg.src = sample;
-            if (bImg) bImg.src = sample;
+            if (aImg) {
+                aImg.src = customAfter || fallback;
+                aImg.classList.toggle("cinema-compare-grade-filter", !customAfter);
+            }
+            if (bImg) {
+                bImg.src = customBefore || customAfter || fallback;
+                bImg.classList.toggle("cinema-compare-raw-filter", !customBefore);
+            }
         }
 
         window.updateCinemaCompareSlider = (val) => {
@@ -9855,11 +9263,25 @@ ${url.toString()}`;
         function getActiveReferralInfo() {
             try {
                 const code = (localStorage.getItem("ashour_ref_code") || "").trim().toUpperCase();
-                if (!code) return null;
-                const found = (state.data.referrals || []).find((r) => (r.code || "").toUpperCase() === code);
-                return found ? { code: found.code, name: found.name, reward: found.reward || "" } : { code, name: code, reward: "" };
+                if (!code || code.length < 2 || !/[A-Z0-9؀-ۿ]/i.test(code)) {
+                    localStorage.removeItem("ashour_ref_code");
+                    return null;
+                }
+                const list = Array.isArray(state.data.referrals) ? state.data.referrals : [];
+                const found = list.find((r) => r && (r.code || "").trim().toUpperCase() === code && (r.name || "").trim());
+                if (found) {
+                    return { code: found.code, name: found.name.trim(), reward: found.reward || "" };
+                }
+                if (hasCloudConfigLoaded || hasCloudReferralsLoaded || list.length === 0) {
+                    localStorage.removeItem("ashour_ref_code");
+                }
+                return null;
             } catch (e) { return null; }
         }
+        window.clearActiveReferralBanner = () => {
+            try { localStorage.removeItem("ashour_ref_code"); } catch (e) {}
+            document.getElementById("referral-welcome-banner")?.classList.add("hidden");
+        };
 
         function renderReferralWelcomeBanner() {
             const banner = document.getElementById("referral-welcome-banner");
@@ -11093,14 +10515,12 @@ ${url.toString()}`;
         }
         function sendTelegramAlertPublic(message) {
             try {
-                const tg = state.data.telegramConfig || {};
-                const token = (tg.token || "").trim();
-                const chatId = (tg.chatId || "").trim();
-                if (!token || !chatId) return;
-                fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+                const proxyUrl = (state.data.telegramProxyUrl || "").trim();
+                if (!proxyUrl || !/^https:\/\//i.test(proxyUrl)) return;
+                fetch(proxyUrl, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ chat_id: chatId, text: `🎬 ASHOUR SCHOOL\n${message}` })
+                    body: JSON.stringify({ text: `🎬 ASHOUR SCHOOL\n${message}` })
                 }).catch(() => {});
             } catch {}
         }
@@ -11330,7 +10750,34 @@ ${url.toString()}`;
                     </div>`;
             }
 
+            const stages = [
+                { k: "booked", ar: "تم الحجز", en: "Booked" },
+                { k: "shooting", ar: "تم التصوير", en: "Filmed" },
+                { k: "editing", ar: "جاري المونتاج", en: "Editing" },
+                { k: "review", ar: "جاهز للمراجعة", en: "In Review" },
+                { k: "delivered", ar: "تم التسليم", en: "Delivered" }
+            ];
+            const curStageKey = isApproved ? "delivered" : (d.projectStage || "review");
+            const curStageIdx = Math.max(0, stages.findIndex((s) => s.k === curStageKey));
+            const maxRev = Math.max(1, Number(d.maxRevisions) || 2);
+            const usedRev = cmts.length;
+            const stageTrackerHtml = `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-black text-cyan-300">${state.lang === "ar" ? "📍 متابعة حالة المشروع مباشرة" : "📍 Live Project Status Tracker"}</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black ${usedRev >= maxRev ? 'bg-rose-500/20 text-rose-300 border border-rose-400/35' : 'bg-ashour-500/20 text-ashour-200 border border-ashour-400/35'}">${state.lang === "ar" ? `الملاحظات المستخدمة: ${usedRev} من ${maxRev} جولة مجانية` : `Revisions Used: ${usedRev} / ${maxRev}`}</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5 text-center">
+                        ${stages.map((s, si) => {
+                            const done = si <= curStageIdx;
+                            const isCur = si === curStageIdx;
+                            return `<div class="p-2 rounded-xl border text-[10px] sm:text-xs font-black ${isCur ? 'bg-gradient-to-r from-ashour-600/60 to-cyan-600/50 border-cyan-400 text-white shadow' : done ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300' : 'bg-black/25 border-white/10 text-slate-500'}">${done ? '✓ ' : ''}${escHtml(state.lang === "ar" ? s.ar : s.en)}</div>`;
+                        }).join("")}
+                    </div>
+                </div>`;
+
             body.innerHTML = `
+                ${stageTrackerHtml}
                 ${mediaHtml || `<div class="p-6 rounded-2xl bg-white/5 text-center text-xs text-slate-400">لا توجد معاينات مرفقة حالياً.</div>`}
                 ${showWM ? `<div class="px-4 py-2.5 rounded-xl bg-amber-500/10 border border-amber-400/35 text-xs text-amber-200 font-bold">⚠️ العلامة المائية (ASHOUR PREVIEW) للحماية فقط وتختفي تلقائياً في النسخة النهائية بعد الاعتماد وتأكيد الدفع.</div>` : ""}
 
@@ -11500,6 +10947,7 @@ ${url.toString()}`;
             if (!drawer) return;
             const open = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
             drawer.classList.toggle("hidden", !open);
+            drawer.style.display = open ? "flex" : "none";
             if (open && !__aiGreeted) {
                 __aiGreeted = true;
                 const welcome = state.lang === "ar"
@@ -11629,6 +11077,75 @@ ${url.toString()}`;
         };
         window.trackAnalyticsEvent = trackAnalyticsEvent;
 
+
+        // Showreel Chapters Support inside Media Modal + ESC closes AI Drawer
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") window.toggleAshourAiWidget(false);
+        });
+        window.jumpShowreelChapter = (sec) => {
+            const url = state.data.showreelUrl || "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
+            const yt = getYouTubeId(url);
+            const body = document.getElementById("media-modal-body");
+            if (!body) return;
+            if (yt) {
+                const ifr = body.querySelector("iframe");
+                if (ifr) ifr.src = `https://www.youtube.com/embed/${yt}?autoplay=1&start=${Math.max(0, Number(sec) || 0)}`;
+            } else {
+                const vid = body.querySelector("video");
+                if (vid) { vid.currentTime = Math.max(0, Number(sec) || 0); vid.play().catch(() => {}); }
+            }
+        };
+        const __origOpenShowreel = window.openShowreelModal;
+        window.openShowreelModal = () => {
+            __origOpenShowreel();
+            const chaps = Array.isArray(state.data.showreelChapters) ? state.data.showreelChapters : [];
+            const pal = document.getElementById("media-color-palette");
+            if (pal && chaps.length) {
+                pal.classList.remove("hidden");
+                pal.innerHTML = `<span class="text-cyan-300 font-black">🎬 فصول الشوريل:</span><div class="flex flex-wrap gap-1.5">${chaps.map((c) => `<button type="button" onclick="jumpShowreelChapter(${Number(c.sec) || 0})" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-ashour-600 text-white font-bold transition-colors"><span class="font-mono text-cyan-300 ml-1">${escHtml(c.time || "00:00")}</span>${escHtml(state.lang === "ar" ? (c.labelAr || c.labelEn) : (c.labelEn || c.labelAr))}</button>`).join("")}</div>`;
+            }
+        };
+
+        const __origRenderPortfolio = renderPortfolio;
+        renderPortfolio = function() {
+            __origRenderPortfolio();
+            renderProjectMatcherResults();
+        };
+
+
+        // === V19 FINAL POLISH: Global Error Boundary + Complete EN/AR UI Sync ===
+        window.addEventListener("error", (ev) => {
+            console.warn("ASHOUR Safe Guard:", ev?.message || ev);
+        });
+        window.addEventListener("unhandledrejection", (ev) => {
+            console.warn("ASHOUR Async Guard:", ev?.reason?.message || ev?.reason);
+        });
+
+        function applyV19ExtendedTranslations() {
+            const isAr = state.lang === "ar";
+            const setTxt = (sel, ar, en) => {
+                const el = document.querySelector(sel);
+                if (el) el.textContent = isAr ? ar : en;
+            };
+            setTxt("#chub-btn-booking", "📅 حجز موعد تصوير", "📅 Book a Shoot");
+            setTxt("#chub-btn-quote", "🧮 احسب التكلفة التقديرية", "🧮 Cost Estimator");
+            setTxt("#chub-btn-concept", "💡 فكرة إعلان مجانية", "💡 Free Ad Concept");
+            setTxt("#project-matcher-box .text-cyan-300", "🎯 مساعد اختيار المشروع في 3 ضغطات", "🎯 3-Click Project Matcher");
+            setTxt("#project-matcher-box .text-slate-400", "اختر مجالك والمطلوب وهنعرضلك أقرب 3 أعمال من شغلنا لمشروعك فوراً", "Pick your niche & format to preview our 3 closest matching projects");
+            setTxt("#matcher-result-label", "أقرب 3 أعمال لمشروعك:", "Top 3 matching works:");
+            setTxt("#ashour-ai-drawer .text-white", "مساعد ASHOUR الذكي", "ASHOUR AI Assistant");
+            const aiInp = document.getElementById("ashour-ai-input");
+            if (aiInp) aiInp.placeholder = isAr ? "اسأل عن الأسعار، المواعيد، الدرون..." : "Ask about pricing, slots, drone...";
+            setTxt("#ashour-qa-wall h3", "حائط أسئلة المصورين (ASHOUR Q&A)", "Filmmakers Q&A Wall (ASHOUR Q&A)");
+            setTxt("#ashour-qa-wall p", "عندك سؤال في إعدادات الكاميرا، الإضاءة، المونتاج أو التسعير؟ اسأله هنا وإجابته بتظهر للكل", "Got a question about camera settings, lighting, editing, or pricing? Ask here!");
+            setTxt("#free-concept-drop h3", "لسه بتفكر؟ خد فكرة ريل أو فيديو لمشروعك مجاناً!", "Still planning? Get a free Reel or Video concept for your brand!");
+        }
+        const __origApplyTransV19 = applyTranslations;
+        applyTranslations = function() {
+            __origApplyTransV19();
+            applyV19ExtendedTranslations();
+        };
+
         function bootApp() {
             initPwaManifestAndPrompt();
             initDeepLinkImmediateLoader();
@@ -11652,6 +11169,7 @@ ${url.toString()}`;
                 applyUtmTracking();
                 initAnimatedStatsCounter();
                 updateLiveNextSlotBadge();
+                renderProjectMatcherResults();
                 document.querySelectorAll("img:not([loading])").forEach((im) => { im.setAttribute("loading", "lazy"); im.setAttribute("decoding", "async"); });
                 const obs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } }), { threshold: 0.01, rootMargin: "0px 0px -30px 0px" });
                 document.querySelectorAll(".reveal-item, .reveal-zoom").forEach((el) => obs.observe(el));
