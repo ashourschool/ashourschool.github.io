@@ -72,7 +72,7 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@600;700;800;900&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet" />
 
     <!-- Lucide Icons & Three.js -->
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -1270,9 +1270,10 @@
 </head>
 <body class="selection:bg-ashour-500 selection:text-white">
     <!-- Toast Notification -->
-    <div id="toast-box" class="fixed bottom-5 right-5 z-[140] hidden max-w-sm glass-panel px-4 py-3 rounded-2xl border border-ashour-400/50 shadow-2xl flex items-center gap-3 text-sm font-bold">
+    <div id="toast-box" class="fixed bottom-5 right-5 z-[140] hidden max-w-md glass-panel px-4 py-3 rounded-2xl border border-ashour-400/50 shadow-2xl flex items-center gap-3 text-sm font-bold">
         <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400 shrink-0"></i>
         <span id="toast-text">تم التنفيذ</span>
+        <button type="button" id="toast-undo-btn" onclick="triggerInstantUndoDelete()" class="hidden px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-black shrink-0">↩️ تراجع</button>
     </div>
 
     <!-- Upload Progress Overlay -->
@@ -1530,6 +1531,23 @@
                     </div>
                 </div>
 
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div class="glass-panel rounded-2xl p-5 border border-ashour-400/25 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-black text-ashour-200">📋 مهامك المفتوحة (تصوير ومونتاج)</h3>
+                            <button type="button" onclick="switchAdminTab('daily')" class="text-[11px] font-bold text-slate-400 hover:text-white">فتح اللوحة ←</button>
+                        </div>
+                        <div id="adm-home-open-tasks" class="space-y-2 text-xs"></div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 border border-amber-400/25 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm sm:text-base font-black text-amber-300">⭐ فيدباك منتظر الموافقة</h3>
+                            <button type="button" onclick="switchAdminTab('reviews')" class="text-[11px] font-bold text-slate-400 hover:text-white">إدارة الفيدباك ←</button>
+                        </div>
+                        <div id="adm-home-pending-revs" class="space-y-2 text-xs"></div>
+                    </div>
+                </div>
+
                 <div class="glass-panel rounded-2xl p-5 border border-white/10 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-sm sm:text-base font-black text-white">📝 صندوق الالتقاط السريع (Quick Capture Inbox)</h3>
@@ -1700,11 +1718,24 @@
                         <textarea id="adm-showreel-chapters" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono text-white" placeholder="00:00 | عقارات ومشروعات&#10;00:15 | إيفنتات ومؤتمرات&#10;00:32 | مدارس وجامعات&#10;00:48 | ريلز ولقطات درون"></textarea>
                     </div>
                     <div class="pt-3 border-t border-white/10 space-y-3">
-                        <h3 class="text-sm font-black text-ashour-300">🤖 إعدادات مساعد ASHOUR الذكي (يعمل تلقائياً بدون مفتاح، ويمكن ربط Gemini API اختيارياً)</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <input id="adm-ai-welcome" type="text" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رسالة الترحيب في الشات الذكي" />
-                            <input id="adm-ai-apikey" type="password" dir="ltr" class="px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="Gemini API Key (اختياري)" />
+                        <h3 class="text-sm font-black text-cyan-300">🎞️ صور مقارنة «قبل وبعد التلوين» (Why Cinema Matters — اختياري)</h3>
+                        <p class="text-[11px] text-slate-400">ارفع صورة RAW/Log قبل التلوين وصورة بعد التلوين السينمائي لتظهر حقيقية في المقارنة بدل الفلتر الافتراضي.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                            <div class="space-y-1.5">
+                                <label class="block text-[11px] font-bold text-slate-300">صورة قبل التلوين (RAW / عادي)</label>
+                                <input id="adm-wcm-before-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                                <input id="adm-wcm-before-url" type="text" dir="ltr" class="w-full px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو رابط الصورة قبل التلوين" />
+                            </div>
+                            <div class="space-y-1.5">
+                                <label class="block text-[11px] font-bold text-cyan-300">صورة بعد التلوين (إنتاج ASHOUR 4K)</label>
+                                <input id="adm-wcm-after-file" type="file" accept="image/*" class="block w-full text-xs text-slate-300" />
+                                <input id="adm-wcm-after-url" type="text" dir="ltr" class="w-full px-3 py-1.5 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="أو رابط الصورة بعد التلوين" />
+                            </div>
                         </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 space-y-3">
+                        <h3 class="text-sm font-black text-ashour-300">🤖 رسالة الترحيب في مساعد ASHOUR الذكي</h3>
+                        <input id="adm-ai-welcome" type="text" class="w-full px-3.5 py-2 rounded-xl bg-black/30 border border-white/15 text-xs" placeholder="رسالة الترحيب في الشات الذكي (لتدريب الأسئلة افتح تبويب المساعد الذكي)" />
                     </div>
                     <button type="button" onclick="saveGeneralFromAdmin()" class="px-6 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ الإعدادات العامة</button>
                 </div>
@@ -2723,31 +2754,40 @@
 
             <!-- TAB 18: Mini Finance & Deposits Tracker -->
             <div id="admin-panel-finance" class="admin-panel hidden space-y-6">
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                <div class="grid grid-cols-2 lg:grid-cols-6 gap-3">
                     <div class="glass-panel rounded-2xl p-4 border border-white/10">
                         <div class="text-[11px] text-slate-400 font-bold">إجمالي المتفق عليه</div>
-                        <div id="fin-kpi-total" class="sensitive-val text-xl font-black text-white mt-1" dir="ltr">0 EGP</div>
+                        <div id="fin-kpi-total" class="sensitive-val text-lg font-black text-white mt-1" dir="ltr">0 EGP</div>
                     </div>
                     <div class="glass-panel rounded-2xl p-4 border border-emerald-400/30">
-                        <div class="text-[11px] text-emerald-300 font-bold">المحصّل (العربون والمدفوع)</div>
-                        <div id="fin-kpi-paid" class="sensitive-val text-xl font-black text-emerald-300 mt-1" dir="ltr">0 EGP</div>
+                        <div class="text-[11px] text-emerald-300 font-bold">المحصّل (المدفوع)</div>
+                        <div id="fin-kpi-paid" class="sensitive-val text-lg font-black text-emerald-300 mt-1" dir="ltr">0 EGP</div>
                     </div>
                     <div class="glass-panel rounded-2xl p-4 border border-amber-400/30">
                         <div class="text-[11px] text-amber-300 font-bold">المتبقي عند التسليم</div>
-                        <div id="fin-kpi-rem" class="sensitive-val text-xl font-black text-amber-300 mt-1" dir="ltr">0 EGP</div>
+                        <div id="fin-kpi-rem" class="sensitive-val text-lg font-black text-amber-300 mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-rose-400/30">
+                        <div class="text-[11px] text-rose-300 font-bold">إجمالي المصاريف</div>
+                        <div id="fin-kpi-exp" class="sensitive-val text-lg font-black text-rose-300 mt-1" dir="ltr">0 EGP</div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-4 border border-ashour-400/40 bg-ashour-500/10">
+                        <div class="text-[11px] text-ashour-200 font-bold">💎 صافي الربح الفعلي</div>
+                        <div id="fin-kpi-net" class="sensitive-val text-lg font-black text-ashour-100 mt-1" dir="ltr">0 EGP</div>
                     </div>
                     <div class="glass-panel rounded-2xl p-4 border border-cyan-400/30">
                         <div class="text-[11px] text-cyan-300 font-bold">دخل الشهر الحالي</div>
-                        <div id="fin-kpi-month" class="sensitive-val text-xl font-black text-cyan-300 mt-1" dir="ltr">0 EGP</div>
+                        <div id="fin-kpi-month" class="sensitive-val text-lg font-black text-cyan-300 mt-1" dir="ltr">0 EGP</div>
                     </div>
                 </div>
 
                 <div class="glass-panel rounded-2xl p-5 space-y-3 border border-ashour-400/30">
                     <h3 class="text-sm sm:text-base font-black text-ashour-200">➕ تسجيل عملية مالية / مشروع سريع</h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
                         <input id="adm-fin-client" type="text" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="العميل / المشروع *" />
                         <input id="adm-fin-total" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="الإجمالي (ج.م) *" />
                         <input id="adm-fin-paid" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" placeholder="المدفوع / العربون (ج.م)" />
+                        <input id="adm-fin-exp" type="number" dir="ltr" class="px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-400/25 text-xs" placeholder="المصاريف (بنزين/إيجار)" />
                         <input id="adm-fin-date" type="date" class="px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs" />
                         <button type="button" onclick="addManualFinanceEntry()" class="py-2 px-4 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-600 to-cyan-600 text-white">إضافة ✓</button>
                     </div>
@@ -2770,7 +2810,7 @@
                                     <th class="py-2.5 px-3">إجراء</th>
                                 </tr>
                             </thead>
-                            <tbody id="adm-fin-tbody" class="divide-y divide-white/10 bg-black/20"></tbody>
+                            <tbody id="adm-fin-tbody" class="sensitive-val divide-y divide-white/10 bg-black/20"></tbody>
                         </table>
                     </div>
                 </div>
@@ -3034,21 +3074,15 @@
 
                 <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-400/35 space-y-4">
                     <div>
-                        <h2 class="text-base sm:text-lg font-black text-emerald-300">📲 إشعارات تليجرام الفورية (Telegram Bot)</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">يصلك تنبيه فوري على موبايلك أول ما عميل يبعت حجز، يكتب ملاحظة تسليم، يعتمد فيديو، أو يسيب فيدباك.</p>
+                        <h2 class="text-base sm:text-lg font-black text-emerald-300">📲 إشعارات تليجرام الآمنة (Secure Webhook Proxy)</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">حفاظاً على أمان حسابك، لا يُحفظ توكن البوت الخام في ملف الموقع العام أبداً. الصق رابط Webhook آمن (Cloudflare Worker أو Make.com) لاستلام إشعارات الحجز والفيدباك فورياً.</p>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-400 mb-1">Bot Token (من BotFather)</label>
-                            <input id="adm-tg-token" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono" placeholder="123456789:AAH..." />
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-400 mb-1">Chat ID الخاص بك</label>
-                            <input id="adm-tg-chatid" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono" placeholder="987654321" />
-                        </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-400 mb-1">رابط الـ Webhook الآمن (HTTPS)</label>
+                        <input id="adm-tg-proxy" type="url" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono" placeholder="https://your-worker.workers.dev/notify" />
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="saveTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ بيانات البوت ✓</button>
+                        <button type="button" onclick="saveTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ الرابط الآمن ✓</button>
                         <button type="button" onclick="testTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white">إرسال إشعار تجريبي 📲</button>
                     </div>
                 </div>
@@ -3691,7 +3725,12 @@
             <!-- Line Items Table -->
             <div class="space-y-3">
                 <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-black text-cyan-300">📋 تفاصيل وبنود عرض السعر</h3>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <h3 class="text-sm font-black text-cyan-300">📋 تفاصيل وبنود عرض السعر</h3>
+                        <button type="button" onclick="applyOfficialQuotePreset('school')" class="no-print px-2 py-1 rounded-lg text-[10px] font-black bg-ashour-600/35 text-ashour-100">🎓 مدرسة</button>
+                        <button type="button" onclick="applyOfficialQuotePreset('realestate')" class="no-print px-2 py-1 rounded-lg text-[10px] font-black bg-cyan-600/30 text-cyan-100">🏢 عقارات</button>
+                        <button type="button" onclick="applyOfficialQuotePreset('event')" class="no-print px-2 py-1 rounded-lg text-[10px] font-black bg-emerald-600/30 text-emerald-100">🎤 إيفنت</button>
+                    </div>
                     <button type="button" onclick="addQuoteLineItem()" class="no-print px-3 py-1.5 rounded-xl text-xs font-extrabold bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-200">+ إضافة بند</button>
                 </div>
                 <div class="rounded-2xl overflow-hidden border border-white/15">
@@ -3824,8 +3863,9 @@
         <div class="max-w-md w-full space-y-3">
             <div id="admin-deposit-receipt-card" class="rounded-3xl p-6 bg-gradient-to-br from-[#190d32] via-[#10091f] to-[#081620] border-2 border-cyan-400/55 shadow-2xl space-y-4 text-white"></div>
             <div class="no-print flex gap-2">
-                <button type="button" onclick="printDepositReceipt()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">🖨️ طباعة / حفظ PDF</button>
-                <button type="button" id="rcpt-wa-btn" onclick="shareDepositReceiptWhatsApp()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-emerald-600 text-white">💬 واتساب</button>
+                <button type="button" onclick="printDepositReceipt()" class="flex-1 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">🖨️ PDF</button>
+                <button type="button" onclick="exportDepositReceiptPng()" class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-ashour-600 hover:bg-ashour-500 text-white shadow">🖼️ صورة PNG</button>
+                <button type="button" id="rcpt-wa-btn" onclick="shareDepositReceiptWhatsApp()" class="px-3.5 py-2.5 rounded-xl text-xs font-black bg-emerald-600 text-white">💬 واتساب</button>
                 <button type="button" onclick="closeDepositReceiptModal()" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white/10 text-slate-200">إغلاق</button>
             </div>
         </div>
@@ -4108,6 +4148,7 @@
             const cleanPath = p.endsWith("/") ? p : (p + "/");
             return `${window.location.origin}${cleanPath}`;
         }
+        window.getPublicSiteBaseUrl = getPublicSiteBaseUrl;
         const STORAGE_KEY = "ashour_school_cms_v3";
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
@@ -4359,6 +4400,11 @@
                 const toSave = { ...state.data };
                 delete toSave.portfolio;
                 delete toSave.reviews;
+                delete toSave.telegramConfig;
+                if (toSave.aiConfig && typeof toSave.aiConfig === "object") {
+                    const { apiKey, ...safeAi } = toSave.aiConfig;
+                    toSave.aiConfig = safeAi;
+                }
                 delete toSave.partners;
                 delete toSave.trainingPlaces;
                 delete toSave.bookings;
@@ -5824,7 +5870,7 @@
             if (bkListEl) {
                 const bkQ = (state.adminBkSearch || "").trim().toLowerCase();
                 const bkSt = state.adminBkStatusFilter || "all";
-                let bks = [...(state.data.bookings || [])].filter((b) => b.source !== "qa_question" && b.source !== "creative_brief").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                let bks = [...(state.data.bookings || [])].filter((b) => !b.archived && b.source !== "qa_question" && b.source !== "creative_brief").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 if (bkSt !== "all") bks = bks.filter((b) => (b.status || "new") === bkSt);
                 if (bkQ) {
                     bks = bks.filter((b) =>
@@ -5860,7 +5906,7 @@
                                         ${b.referredBy ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-200 border border-emerald-400/35">🔗 ترشيح: ${escHtml(b.referredBy)}</span>` : ""}
                                     </div>
                                     <div class="text-sm font-black text-white mt-1.5 truncate">${escHtml(b.name || "عميل بدون اسم")}</div>
-                                    <div class="text-xs text-cyan-300 font-mono" dir="ltr">${escHtml(b.phone || "")}</div>
+                                    <div class="sensitive-val text-xs text-cyan-300 font-mono" dir="ltr">${escHtml(b.phone || "")}</div>
                                 </div>
                                 <span class="text-[10px] text-slate-400 shrink-0">${escHtml(dtStr)}</span>
                             </div>
@@ -5870,7 +5916,7 @@
                                 <div><span class="text-slate-400">المدة:</span> <strong class="text-white">${escHtml(b.duration || "-")}</strong></div>
                                 <div><span class="text-slate-400">التاريخ:</span> <strong class="text-white">${escHtml(b.date || "غير محدد")}</strong></div>
                                 <div class="col-span-2"><span class="text-slate-400">المكان:</span> <strong class="text-white">${escHtml(b.location || "غير محدد")}</strong></div>
-                                ${b.estimatedQuote ? `<div class="col-span-2 text-emerald-300 font-black">💰 التقدير: ${escHtml(b.estimatedQuote)}</div>` : ""}
+                                ${b.estimatedQuote ? `<div class="sensitive-val col-span-2 text-emerald-300 font-black">💰 التقدير: ${escHtml(b.estimatedQuote)}</div>` : ""}
                                 ${b.notes ? `<div class="col-span-2 text-slate-300 border-t border-white/10 pt-1.5">${escHtml(b.notes)}</div>` : ""}
                             </div>
                             <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
@@ -5898,7 +5944,7 @@
             const ctListEl = document.getElementById("adm-contracts-list");
             const ctCountEl = document.getElementById("adm-contracts-count");
             if (ctListEl) {
-                let cts = [...(state.data.contracts || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                let cts = [...(state.data.contracts || [])].filter((c) => !c.archived).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 if (state.adminCtStatusFilter !== "all") cts = cts.filter((c) => (c.status || "pending") === state.adminCtStatusFilter);
                 if (ctCountEl) ctCountEl.textContent = String(cts.length);
                 ctListEl.innerHTML = cts.length === 0
@@ -5917,8 +5963,8 @@
                             </div>
                             <div class="grid grid-cols-2 gap-1.5 text-[11px] bg-black/25 p-2.5 rounded-xl border border-white/5">
                                 <div><span class="text-slate-400">الموعد:</span> <strong class="text-white">${escHtml(c.shootDate || "-")}</strong></div>
-                                <div><span class="text-slate-400">السعر:</span> <strong class="text-cyan-300">${escHtml(c.price || "-")}</strong></div>
-                                <div><span class="text-slate-400">العربون:</span> <strong class="text-white">${escHtml(c.deposit || "-")}</strong></div>
+                                <div><span class="text-slate-400">السعر:</span> <strong class="sensitive-val text-cyan-300">${escHtml(c.price || "-")}</strong></div>
+                                <div><span class="text-slate-400">العربون:</span> <strong class="sensitive-val text-white">${escHtml(c.deposit || "-")}</strong></div>
                                 <div><span class="text-slate-400">التسليم:</span> <strong class="text-white truncate">${escHtml(c.delivery || "-")}</strong></div>
                             </div>
                             ${isSigned && c.signatureImg ? `<div class="p-2 rounded-xl bg-white flex items-center justify-between gap-2"><img src="${escHtml(c.signatureImg)}" class="h-10 object-contain" /><span class="text-[10px] font-bold text-slate-700">${escHtml(c.signerName || "")}</span></div>` : ""}
@@ -12532,7 +12578,7 @@ ${url.toString()}`;
         };
 
         function renderAdminDeliveriesTab() {
-            const list = [...(state.data.deliveries || [])].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const list = [...(state.data.deliveries || [])].filter((d) => !d.archived).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
             const badge = document.getElementById("admin-tab-deliveries-badge");
             const approvedCnt = list.filter((x) => x.status === "approved").length;
             if (badge) {
@@ -13609,6 +13655,466 @@ ${url.toString()}`;
         };
 
         // Cloud Listeners for Activity Log & Analytics Counters
+        
+        // === V18.2 ENHANCEMENTS: Auto Recycle-Bin on Deletes, Home Tasks/Reviews, Client Briefs/CallSheets, Quote Presets, Pitch Duplicate ===
+        function showUndoDeleteToast(msg) {
+            const box = document.getElementById("toast-box");
+            const txt = document.getElementById("toast-text");
+            const undoBtn = document.getElementById("toast-undo-btn");
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            if (undoBtn) undoBtn.classList.remove("hidden");
+            box.classList.remove("hidden");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.add("hidden");
+                if (undoBtn) undoBtn.classList.add("hidden");
+            }, 6200);
+        }
+
+        window.triggerInstantUndoDelete = async () => {
+            const undoBtn = document.getElementById("toast-undo-btn");
+            if (undoBtn) undoBtn.classList.add("hidden");
+            await window.restoreFromRecycleBin(0);
+        };
+
+        [
+            ["deletePortfolioItem", "ashour_portfolio_items", "portfolio"],
+            ["deleteReviewFromAdmin", "ashour_reviews", "reviews"],
+            ["deleteBookingFromAdmin", "ashour_bookings", "bookings"],
+            ["deleteContractFromAdmin", "ashour_contracts", "contracts"],
+            ["deleteDeliveryFromAdmin", "ashour_deliveries", "deliveries"],
+            ["deletePartnerFromAdmin", "ashour_partners", "partners"],
+            ["deleteTrainingPlaceFromAdmin", "ashour_training_places", "trainingPlaces"]
+        ].forEach(([fnName, col, key]) => {
+            const origFn = window[fnName];
+            if (typeof origFn === "function") {
+                window[fnName] = async (id) => {
+                    const snapshot = (state.data[key] || []).find((x) => x.id === id);
+                    const res = await origFn(id);
+                    // Only push to Recycle Bin if user confirmed and item was actually removed!
+                    const stillExists = (state.data[key] || []).some((x) => x.id === id);
+                    if (snapshot && !stillExists) {
+                        const bin = getRecycleBinList();
+                        bin.unshift({ ...snapshot, _binCol: col, _binKey: key, deletedAt: Date.now() });
+                        state.data.recycleBin = bin;
+                        await persistSiteConfig(true);
+                        renderAdminArchiveAndTrash();
+                        showUndoDeleteToast("تم الحذف ونقله للسلة (30 يوم)");
+                    }
+                    return res;
+                };
+            }
+        });
+
+        window.applyOfficialQuotePreset = (key) => {
+            const map = {
+                school: { title: "تغطية مدرسة / حفل تخرج متكاملة", items: [{ desc: "تصوير فوتوغرافي وفيديو 4K ليوم كامل", amt: 7000 }, { desc: "مونتاج فيلم التخرج + 3 ريلز سوشيال ميديا", amt: 5000 }] },
+                realestate: { title: "تصوير عقاري سينمائي + درون 4K", items: [{ desc: "تصوير داخلي وخارجي بالجيمبال 4K", amt: 4500 }, { desc: "تصوير جوي بالدرون (Drone)", amt: 3000 }, { desc: "مونتاج وتلوين سينمائي (3 ريلز)", amt: 2000 }] },
+                event: { title: "تغطية إيفنت ومؤتمر رسمي", items: [{ desc: "تصوير فوتوغرافي وفيديو 4K", amt: 6500 }, { desc: "تجهيز صور سريعة نفس اليوم + فيديو Recap", amt: 3500 }] }
+            };
+            const p = map[key];
+            if (!p) return;
+            const pt = document.getElementById("qt-project-title");
+            if (pt) pt.value = p.title;
+            const tb = document.getElementById("qt-items-tbody");
+            if (tb) {
+                tb.innerHTML = "";
+                p.items.forEach((it) => {
+                    if (typeof window.addQuoteLineItem === "function") window.addQuoteLineItem(it.desc, it.amt);
+                });
+                if (typeof window.recalcOfficialQuoteTotals === "function") window.recalcOfficialQuoteTotals();
+            }
+            showToast("تم تطبيق قالب عرض السعر ✓");
+        };
+
+        window.duplicatePitchFromAdmin = async (id) => {
+            const p = (state.data.customPitches || []).find((x) => x.id === id);
+            if (!p) return;
+            const copy = { ...p, id: "PITCH-" + Math.floor(1000 + Math.random() * 9000), clientName: p.clientName + " (نسخة)", createdAt: Date.now() };
+            await saveShareableDoc("ashour_pitches", "customPitches", copy, true);
+            renderAdminPitchesList();
+            showToast("تم نسخ العرض المخصص بضغطة واحدة ✓");
+        };
+
+        const __origRenderPitchesList = renderAdminPitchesList;
+        renderAdminPitchesList = function() {
+            __origRenderPitchesList();
+            const listEl = document.getElementById("adm-pitches-list");
+            const pitches = state.data.customPitches || [];
+            if (!listEl) return;
+            listEl.querySelectorAll(":scope > div").forEach((card, idx) => {
+                const p = pitches[idx];
+                if (!p || card.dataset.v18Pitch) return;
+                card.dataset.v18Pitch = "1";
+                const row = card.querySelector(".flex.flex-wrap, .flex.items-center.gap-1\\.5");
+                if (row) {
+                    row.insertAdjacentHTML("beforeend", `<button type="button" onclick="duplicatePitchFromAdmin('${escHtml(p.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-white/10 hover:bg-white/20 text-slate-200">📋 نسخ</button>`);
+                }
+            });
+        };
+
+        const __origRenderHomeV18 = renderAdminHomeTab;
+        renderAdminHomeTab = function() {
+            __origRenderHomeV18();
+            const tBox = document.getElementById("adm-home-open-tasks");
+            if (tBox) {
+                const tasks = Array.isArray(state.data.dailyTasks) ? state.data.dailyTasks : [];
+                const colLbl = { shoot: "📅 تصوير", edit: "✂️ مونتاج", wait: "⏳ متابعة" };
+                tBox.innerHTML = tasks.length
+                    ? tasks.slice(0, 6).map((t) => `<div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between gap-2"><span class="text-slate-100 font-bold">${escHtml(t.title)}</span><span class="px-2 py-0.5 rounded-lg bg-ashour-600/35 text-ashour-200 text-[10px] font-black shrink-0">${colLbl[t.col] || "مهمة"}</span></div>`).join("")
+                    : `<p class="text-slate-400">لا توجد مهام مفتوحة في لوحة الشغل اليومي.</p>`;
+            }
+            const rBox = document.getElementById("adm-home-pending-revs");
+            if (rBox) {
+                const pend = (state.data.reviews || []).filter((r) => r.status === "pending");
+                rBox.innerHTML = pend.length
+                    ? pend.slice(0, 4).map((r) => `<div class="p-2.5 rounded-xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-black text-white truncate">${escHtml(r.nameAr || "زائر")}</div><div class="text-slate-300 truncate">${escHtml(r.quoteAr || "فيدباك مرفق")}</div></div><button type="button" onclick="approveReviewFromAdmin('${escHtml(r.id)}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black shrink-0">✓ نشر</button></div>`).join("")
+                    : `<div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 font-bold">✅ لا يوجد فيدباك منتظر المراجعة.</div>`;
+            }
+        };
+
+        const __origOpenClientDrawer = window.openUnifiedClientDrawer;
+        window.openUnifiedClientDrawer = (clientName) => {
+            __origOpenClientDrawer(clientName);
+            const body = document.getElementById("ucd-body");
+            if (!body) return;
+            const briefs = (state.data.briefRequests || []).filter((b) => (b.clientName || "").trim() === clientName);
+            const subBriefs = (state.data.bookings || []).filter((b) => b.source === "creative_brief" && (b.name || "").trim() === clientName);
+            const css = (state.data.callSheets || []).filter((c) => (c.client || "").trim() === clientName);
+            body.insertAdjacentHTML("beforeend", `
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                    <div class="font-black text-amber-300">📋 البريف واللوجو (${briefs.length + subBriefs.length})</div>
+                    ${[...briefs.map((x) => `• ${escHtml(x.projectTitle || "بريف")} (${escHtml(x.id)})`), ...subBriefs.map((x) => `• بريف مُستلم: ${escHtml(x.service || "")}`)].join("<br/>") || `<p class="text-slate-500">لا يوجد بريف مسجل</p>`}
+                </div>
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2 text-xs">
+                    <div class="font-black text-cyan-200">🎬 الكول شيت (${css.length})</div>
+                    ${css.map((c) => `<div class="flex items-center justify-between"><span>• ${escHtml(c.project)} — ${escHtml(c.date || "")}</span><button type="button" onclick="openCallSheetById('${escHtml(c.id)}')" class="px-2 py-0.5 rounded bg-cyan-600/30 text-cyan-200 font-bold">فتح</button></div>`).join("") || `<p class="text-slate-500">لا يوجد كول شيت مسجل</p>`}
+                </div>
+            `);
+        };
+
+        
+        // === V19 FINAL PRODUCTION ADMIN ENGINE ===
+        window.addEventListener("error", (ev) => console.warn("ASHOUR CMS Guard:", ev?.message || ev));
+        window.addEventListener("unhandledrejection", (ev) => console.warn("ASHOUR CMS Async Guard:", ev?.reason?.message || ev?.reason));
+
+        // 1. Safe Telegram Webhook Proxy (Zero raw tokens in public DB)
+        window.saveTelegramConfigFromAdmin = async () => {
+            state.data.telegramProxyUrl = (document.getElementById("adm-tg-proxy")?.value || "").trim();
+            delete state.data.telegramConfig;
+            await persistSiteConfig(false);
+            renderAdminHomeTab();
+        };
+        window.testTelegramConfigFromAdmin = async () => {
+            await window.saveTelegramConfigFromAdmin();
+            const url = (state.data.telegramProxyUrl || "").trim();
+            if (!url || !/^https:\/\//i.test(url)) return showToast("أدخل رابط Webhook آمن يبدأ بـ https:// أولاً");
+            fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ text: "🎬 ASHOUR SCHOOL — تجربة إشعار آمن بنجاح ✅" })
+            }).then((r) => showToast(r.ok ? "تم إرسال الإشعار التجريبي بنجاح 📲" : "تأكد من إعداد رابط الـ Webhook"))
+              .catch(() => showToast("تعذر الاتصال برابط الـ Webhook"));
+        };
+
+        // 2. Real Before/After Images (Why Cinema Matters) + Safe AI Welcome Save/Populate
+        const __origPopulateGenV19 = populateAdminInputs;
+        populateAdminInputs = function() {
+            __origPopulateGenV19();
+            const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ""; };
+            setV("adm-wcm-before-url", state.data.wcmBeforeImg || "");
+            setV("adm-wcm-after-url", state.data.wcmAfterImg || "");
+            setV("adm-tg-proxy", state.data.telegramProxyUrl || "");
+        };
+        const __origSaveGenV19 = window.saveGeneralFromAdmin;
+        window.saveGeneralFromAdmin = async () => {
+            const bf = document.getElementById("adm-wcm-before-file")?.files?.[0];
+            const af = document.getElementById("adm-wcm-after-file")?.files?.[0];
+            if (bf) state.data.wcmBeforeImg = await compressImageFile(bf, 1280, 0.85);
+            else state.data.wcmBeforeImg = (document.getElementById("adm-wcm-before-url")?.value || "").trim();
+            if (af) state.data.wcmAfterImg = await compressImageFile(af, 1280, 0.85);
+            else state.data.wcmAfterImg = (document.getElementById("adm-wcm-after-url")?.value || "").trim();
+            await __origSaveGenV19();
+        };
+
+        // 3. 1-Click Add to Google Calendar Helper (Bookings + Call Sheets)
+        window.openGoogleCalendarForEvent = (title, dateStr, details = "", location = "") => {
+            const cleanDate = (dateStr || "").replace(/[^0-9]/g, "");
+            const today = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+            const startD = cleanDate.length === 8 ? cleanDate : today;
+            const dObj = new Date(`${startD.slice(0,4)}-${startD.slice(4,6)}-${startD.slice(6,8)}T09:00:00`);
+            const endD = new Date(dObj.getTime() + 86400000).toISOString().slice(0, 10).replace(/-/g, "");
+            const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent("🎬 ASHOUR: " + title)}&dates=${startD}/${endD}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+        };
+
+        // 4. 1-Click Trainee Attendance Certificate PDF (Workshops)
+        window.exportTraineeCertificatePdf = (traineeName) => {
+            const ws = getWorkshopConfig();
+            const title = ws.titleAr || "ورشة التصوير السينمائي والمونتاج العملي";
+            const dateStr = ws.dateAr || new Date().toLocaleDateString("ar-EG", { dateStyle: "long" });
+            const loc = ws.locationAr || "القاهرة والجيزة — مصر";
+            const modal = document.getElementById("universal-pdf-modal");
+            const body = document.getElementById("universal-pdf-body");
+            document.getElementById("updf-bar-title").textContent = `🎓 شهادة حضور — ${traineeName}`;
+            document.getElementById("updf-doc-badge").textContent = "CERTIFICATE OF COMPLETION";
+            document.getElementById("updf-doc-date").textContent = new Date().toLocaleDateString("ar-EG");
+            document.getElementById("updf-footer-contact").textContent = `${state.data.phone || ""} • ${getPublicSiteBaseUrl()}`;
+            body.innerHTML = `
+                <div style="border: 4px double #6919b0; border-radius: 22px; padding: 36px 28px; text-align: center; background: linear-gradient(160deg, #faf7ff 0%, #ffffff 55%, #f0fdfa 100%);">
+                    <div style="font-size: 12px; letter-spacing: 0.25em; font-weight: 900; color: #0891b2; text-transform: uppercase;">ASHOUR SCHOOL ACADEMY</div>
+                    <h1 style="font-size: 30px; font-weight: 900; color: #20053b; margin: 12px 0 6px;">شهادة إتمام وتقدير</h1>
+                    <p style="font-size: 13px; color: #64748b; margin-bottom: 22px;">تشهد منصة واستوديو <strong>ASHOUR SCHOOL</strong> بأن المتدرب/ـة:</p>
+                    <div style="font-size: 28px; font-weight: 900; color: #6919b0; padding: 10px 24px; display: inline-block; border-bottom: 3px solid #06b6d4; margin-bottom: 20px;">${escHtml(traineeName)}</div>
+                    <p style="font-size: 15px; color: #1e1b4b; line-height: 1.9; max-width: 560px; margin: 0 auto 24px;">
+                        قد أتمّ بنجاح حضور والتطبيق العملي في <strong>«${escHtml(title)}»</strong><br/>
+                        <span style="font-size: 13px; color: #475569;">${escHtml(dateStr)} • ${escHtml(loc)}</span>
+                    </p>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; max-width: 520px; margin: 32px auto 0; padding-top: 18px; border-top: 1px dashed #cbd5e1; font-size: 12px;">
+                        <div style="text-align: right;">
+                            <div style="font-weight: 900; color: #20053b;">محمد عاشور — Mohamed Ashour</div>
+                            <div style="color: #64748b;">المؤسس والمخرج — ASHOUR SCHOOL</div>
+                        </div>
+                        <div style="text-align: left; font-family: monospace; color: #0891b2; font-weight: 700;">
+                            ID: CERT-${Date.now().toString().slice(-6)}
+                        </div>
+                    </div>
+                </div>
+            `;
+            modal.classList.remove("hidden");
+            document.body.classList.add("modal-open");
+        };
+
+        // Inject Certificate Button into Workshop Attendance Table
+        const __origRenderWsRegs = window.renderAdminWorkshopRegs || renderAdminWorkshopRegs;
+        if (typeof __origRenderWsRegs === "function") {
+            const wrappedWs = function() {
+                __origRenderWsRegs();
+                const regs = getWorkshopRegistrations();
+                const rows = document.querySelectorAll("#adm-ws-regs-tbody tr");
+                rows.forEach((tr, idx) => {
+                    const r = regs[idx];
+                    if (!r || tr.dataset.v19Cert) return;
+                    tr.dataset.v19Cert = "1";
+                    const lastTd = tr.querySelector("td:last-child");
+                    if (lastTd) {
+                        lastTd.insertAdjacentHTML("afterbegin", `<button type="button" onclick="exportTraineeCertificatePdf('${escHtml((r.name || "متدرب").replace(/'/g, ""))}')" class="px-2 py-1 rounded-lg bg-ashour-600/40 hover:bg-ashour-600 text-white text-[10px] font-black ml-1">🎓 شهادة</button>`);
+                    }
+                });
+            };
+            renderAdminWorkshopRegs = wrappedWs;
+            window.renderAdminWorkshopRegs = wrappedWs;
+        }
+
+        // 5. Delivery Project Stage Selector & Max Revisions Update
+        window.updateDeliveryProjectStage = async (id, stage) => {
+            const d = (state.data.deliveries || []).find((x) => x.id === id);
+            if (!d) return;
+            d.projectStage = stage;
+            await saveShareableDoc("ashour_deliveries", "deliveries", d, true);
+            showToast("تم تحديث مرحلة المشروع للعميل ✓");
+        };
+
+        const __origRenderDelV19 = renderAdminDeliveriesTab;
+        renderAdminDeliveriesTab = function() {
+            __origRenderDelV19();
+            const list = [...(state.data.deliveries || [])].filter((d) => !d.archived).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const box = document.getElementById("adm-del-list");
+            if (!box) return;
+            box.querySelectorAll(":scope > div").forEach((card, idx) => {
+                const d = list[idx];
+                if (!d || card.dataset.v19Stage) return;
+                card.dataset.v19Stage = "1";
+                const cur = d.status === "approved" ? "delivered" : (d.projectStage || "review");
+                card.insertAdjacentHTML("beforeend", `
+                    <div class="pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                        <span class="text-slate-400 font-bold">📍 مرحلة المشروع للعميل:</span>
+                        <select onchange="updateDeliveryProjectStage('${escHtml(d.id)}', this.value)" class="px-2.5 py-1 rounded-lg bg-[#130d24] border border-cyan-400/35 text-cyan-200 font-bold text-[11px]">
+                            <option value="booked" ${cur === "booked" ? "selected" : ""}>1. تم الحجز</option>
+                            <option value="shooting" ${cur === "shooting" ? "selected" : ""}>2. تم التصوير</option>
+                            <option value="editing" ${cur === "editing" ? "selected" : ""}>3. جاري المونتاج</option>
+                            <option value="review" ${cur === "review" ? "selected" : ""}>4. جاهز للمراجعة</option>
+                            <option value="delivered" ${cur === "delivered" ? "selected" : ""}>5. تم التسليم</option>
+                        </select>
+                    </div>
+                `);
+            });
+        };
+
+        // 6. Google Calendar Button Injection on Bookings & Call Sheets
+        const __origPopListsV19 = populateAdminLists;
+        populateAdminLists = function() {
+            __origPopListsV19();
+            const bkQ = (state.adminBkSearch || "").trim().toLowerCase();
+            const bkSt = state.adminBkStatusFilter || "all";
+            let bks = [...(state.data.bookings || [])].filter((b) => !b.archived && b.source !== "qa_question" && b.source !== "creative_brief").sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            if (bkSt !== "all") bks = bks.filter((b) => (b.status || "new") === bkSt);
+            if (bkQ) bks = bks.filter((b) => (b.name || "").toLowerCase().includes(bkQ) || (b.phone || "").toLowerCase().includes(bkQ) || (b.service || "").toLowerCase().includes(bkQ) || (b.location || "").toLowerCase().includes(bkQ));
+            document.querySelectorAll("#adm-bookings-list > div").forEach((card, idx) => {
+                const b = bks[idx];
+                if (!b || card.dataset.v19Gcal) return;
+                card.dataset.v19Gcal = "1";
+                const row = card.querySelector(".flex.items-center.gap-1\\.5");
+                if (row) {
+                    const safeT = `${b.name || "عميل"} — ${b.service || "تصوير"}`.replace(/'/g, "");
+                    const safeDet = `الهاتف: ${b.phone || ""}\nالمخرج: ${b.deliverable || ""}\nملاحظات: ${b.notes || ""}`.replace(/'/g, "");
+                    row.insertAdjacentHTML("afterbegin", `<button type="button" onclick="openGoogleCalendarForEvent('${escHtml(safeT)}', '${escHtml(b.date || "")}', '${escHtml(safeDet)}', '${escHtml((b.location || "").replace(/'/g, ""))}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-sky-600/30 text-sky-200 hover:bg-sky-600/50">📅 تقويم جوجل</button>`);
+                }
+            });
+        };
+
+        const __origRenderCsV19 = renderAdminCallSheetsList;
+        renderAdminCallSheetsList = function() {
+            __origRenderCsV19();
+            const list = state.data.callSheets || [];
+            document.querySelectorAll("#adm-cs-list > div").forEach((card, idx) => {
+                const cs = list[idx];
+                if (!cs || card.dataset.v19Gcal) return;
+                card.dataset.v19Gcal = "1";
+                const row = card.querySelector(".flex.items-center.gap-1\\.5, .flex.flex-wrap.gap-1\\.5");
+                if (row) {
+                    const safeT = `${cs.project || "يوم تصوير"} (${cs.client || ""})`.replace(/'/g, "");
+                    const safeDet = `Call Time: ${cs.callTime || ""}\nWrap: ${cs.wrapTime || ""}\nMaps: ${cs.mapsUrl || ""}`.replace(/'/g, "");
+                    row.insertAdjacentHTML("afterbegin", `<button type="button" onclick="openGoogleCalendarForEvent('${escHtml(safeT)}', '${escHtml(cs.date || "")}', '${escHtml(safeDet)}', '${escHtml((cs.location || "").replace(/'/g, ""))}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-black bg-sky-600/30 text-sky-200 hover:bg-sky-600/50">📅 تقويم جوجل</button>`);
+                }
+            });
+        };
+
+        // 7. True Net Profit in Finance (Paid - Expenses)
+        const __origAddManualFin = window.addManualFinanceEntry;
+        window.addManualFinanceEntry = async () => {
+            const expVal = Number(document.getElementById("adm-fin-exp")?.value) || 0;
+            const beforeLen = (state.data.financeEntries || []).length;
+            await __origAddManualFin();
+            if ((state.data.financeEntries || []).length > beforeLen) {
+                state.data.financeEntries[0].expense = expVal;
+                const expEl = document.getElementById("adm-fin-exp");
+                if (expEl) expEl.value = "";
+                await persistSiteConfig(true);
+                renderAdminFinanceTab();
+            }
+        };
+
+        const __origRenderFinV19 = renderAdminFinanceTab;
+        renderAdminFinanceTab = function() {
+            __origRenderFinV19();
+            let sumExp = 0;
+            (state.data.financeEntries || []).forEach((f) => { sumExp += Number(f.expense) || 0; });
+            Object.values(state.data.clientMeta || {}).forEach((m) => {
+                (m.expenses || []).forEach((ex) => { sumExp += Number(ex.amount) || 0; });
+            });
+            const paidNum = parseFloat((document.getElementById("fin-kpi-paid")?.textContent || "0").replace(/[^0-9.]/g, "")) || 0;
+            const netProfit = paidNum - sumExp;
+            const fmt = (n) => `${n.toLocaleString("en-US")} EGP`;
+            const eEl = document.getElementById("fin-kpi-exp");
+            const nEl = document.getElementById("fin-kpi-net");
+            if (eEl) eEl.textContent = fmt(sumExp);
+            if (nEl) {
+                nEl.textContent = fmt(netProfit);
+                nEl.className = `sensitive-val text-lg font-black mt-1 ${netProfit >= 0 ? "text-emerald-300" : "text-rose-300"}`;
+            }
+        };
+
+        // 8. Export Deposit Receipt as PNG Image (WhatsApp Ready)
+        window.exportDepositReceiptPng = () => {
+            if (!__activeReceiptContract) return;
+            const c = __activeReceiptContract;
+            const parseNum = (v) => parseFloat(String(v || "0").replace(/[^0-9.]/g, "")) || 0;
+            const tot = parseNum(c.price), dep = parseNum(c.deposit), rem = Math.max(0, tot - dep);
+            const canvas = document.createElement("canvas");
+            canvas.width = 900; canvas.height = 620;
+            const ctx = canvas.getContext("2d");
+            const grad = ctx.createLinearGradient(0, 0, 900, 620);
+            grad.addColorStop(0, "#190d32"); grad.addColorStop(0.55, "#10091f"); grad.addColorStop(1, "#081620");
+            ctx.fillStyle = grad; ctx.fillRect(0, 0, 900, 620);
+            ctx.strokeStyle = "#22d3ee"; ctx.lineWidth = 4; ctx.strokeRect(22, 22, 856, 576);
+
+            ctx.textAlign = "right";
+            ctx.fillStyle = "#ffffff"; ctx.font = "900 36px Arial, sans-serif";
+            ctx.fillText("ASHOUR SCHOOL", 845, 86);
+            ctx.fillStyle = "#67e8f9"; ctx.font = "700 20px Arial, sans-serif";
+            ctx.fillText("إيصال استلام عربون رسمي | DEPOSIT RECEIPT", 845, 120);
+            ctx.textAlign = "left"; ctx.fillStyle = "#cbd5e1"; ctx.font = "700 18px monospace";
+            ctx.fillText(c.id || "", 55, 86);
+            ctx.fillText(new Date().toLocaleDateString("en-GB"), 55, 118);
+
+            ctx.strokeStyle = "rgba(255,255,255,0.18)"; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.moveTo(55, 148); ctx.lineTo(845, 148); ctx.stroke();
+
+            const rows = [
+                ["العميل / الجهة:", c.clientName || "-"],
+                ["المشروع:", c.projectTitle || "-"],
+                ["تاريخ التصوير:", c.shootDate || "غير محدد"],
+                ["إجمالي الاتفاق:", `${tot.toLocaleString("en-US")} EGP`],
+                ["العربون المستلم:", `${dep.toLocaleString("en-US")} EGP`],
+                ["المتبقي عند التسليم:", `${rem.toLocaleString("en-US")} EGP`]
+            ];
+            let y = 210;
+            rows.forEach(([k, v], i) => {
+                ctx.textAlign = "right"; ctx.fillStyle = "#94a3b8"; ctx.font = "700 22px Arial, sans-serif";
+                ctx.fillText(k, 845, y);
+                ctx.textAlign = "left";
+                ctx.fillStyle = i === 4 ? "#34d399" : (i === 5 ? "#fbbf24" : "#ffffff");
+                ctx.font = "900 24px Arial, sans-serif";
+                ctx.fillText(v, 55, y);
+                y += 56;
+            });
+
+            ctx.fillStyle = "rgba(16, 185, 129, 0.16)";
+            ctx.fillRect(55, 530, 790, 44);
+            ctx.textAlign = "center"; ctx.fillStyle = "#6ee7b7"; ctx.font = "700 18px Arial, sans-serif";
+            ctx.fillText(`✅ تم تأكيد حجز الموعد بنجاح — ${state.data.phone || "ASHOUR SCHOOL"}`, 450, 559);
+
+            const a = document.createElement("a");
+            a.download = `ASHOUR-Receipt-${c.id || Date.now()}.png`;
+            a.href = canvas.toDataURL("image/png");
+            a.click();
+            showToast("تم حفظ إيصال العربون كصورة PNG جاهزة للواتساب ✓");
+        };
+
+        // 9. Track 30-Day JSON Backup Reminder + Collapsible Sidebar Groups
+        const __origExportBackup = window.exportCmsBackupJson;
+        window.exportCmsBackupJson = () => {
+            try { localStorage.setItem("ashour_last_backup_ts", String(Date.now())); } catch {}
+            __origExportBackup();
+            renderAdminHomeTab();
+        };
+
+        const __origRenderHomeBackup = renderAdminHomeTab;
+        renderAdminHomeTab = function() {
+            __origRenderHomeBackup();
+            const hBox = document.getElementById("adm-home-health");
+            if (hBox) {
+                const lastB = Number((() => { try { return localStorage.getItem("ashour_last_backup_ts"); } catch { return 0; } })()) || 0;
+                const daysSince = lastB ? Math.floor((Date.now() - lastB) / 86400000) : 999;
+                if (daysSince >= 30) {
+                    hBox.insertAdjacentHTML("beforeend", `<div class="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 flex items-center justify-between gap-2 text-amber-200 font-bold"><span>💾 لم تحفظ نسخة JSON احتياطية منذ أكثر من 30 يوم</span><button type="button" onclick="exportCmsBackupJson()" class="px-2.5 py-1 rounded-lg bg-amber-500 text-black font-black shrink-0">حفظ الآن</button></div>`);
+                } else {
+                    hBox.insertAdjacentHTML("beforeend", `<div class="p-2 rounded-xl bg-emerald-500/10 border border-emerald-400/25 text-emerald-300 font-bold">💾 آخر نسخة احتياطية JSON: منذ ${daysSince} يوم ✓</div>`);
+                }
+            }
+        };
+
+        // Collapsible Sidebar Groups (Accordion)
+        function initSidebarAccordions() {
+            document.querySelectorAll("#admin-sidebar nav > div").forEach((grp, idx) => {
+                const title = grp.querySelector(".sb-group-title");
+                if (!title || title.dataset.accInit) return;
+                title.dataset.accInit = "1";
+                title.classList.add("cursor-pointer", "flex", "items-center", "justify-between", "hover:text-white", "select-none");
+                title.insertAdjacentHTML("beforeend", `<span class="sb-acc-arrow text-[10px] opacity-70">▾</span>`);
+                title.addEventListener("click", () => {
+                    const collapsed = grp.dataset.collapsed === "1";
+                    grp.dataset.collapsed = collapsed ? "0" : "1";
+                    grp.querySelectorAll(".admin-tab-btn").forEach((btn) => btn.classList.toggle("hidden", !collapsed));
+                    const arr = title.querySelector(".sb-acc-arrow");
+                    if (arr) arr.textContent = collapsed ? "▾" : "◂";
+                });
+            });
+        }
+        setTimeout(initSidebarAccordions, 300);
+
         function initAdminV18CloudListeners() {
             if (!isFirebaseReady || !db) return;
             try {
