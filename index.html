@@ -478,9 +478,8 @@
 
         /* Clean Smooth Header on Scroll */
         header { transition: box-shadow 0.28s ease, background-color 0.28s ease; }
-        header.header-scrolled > div:first-child { height: 4.75rem !important; }
-        header.header-scrolled #main-navbar-logo svg,
-        header.header-scrolled #main-navbar-logo img { height: 2.75rem !important; transition: height 0.25s ease; }
+        header.header-scrolled > div:first-child { /* fixed height to prevent scroll lag */ }
+        /* keep logo size constant on scroll — zero reflow lag */
         header.header-scrolled { box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.75); }
 
         /* Viewfinder Corners on Hover */
@@ -600,7 +599,7 @@
 
         /* Floating Pill Navbar on Scroll (Desktop) */
         header {
-            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: background-color 0.2s ease, box-shadow 0.2s ease;
         }
         @media (min-width: 1024px) {
             header.header-scrolled {
@@ -617,7 +616,6 @@
                 border-color: rgba(105, 25, 176, 0.2) !important;
             }
             header.header-scrolled > div:first-child {
-                height: 4.1rem !important;
                 padding-inline: 1.5rem;
             }
         }
@@ -1108,44 +1106,49 @@
             border-bottom: 1px solid rgba(105, 25, 176, 0.18) !important;
             box-shadow: 0 10px 28px -14px rgba(20, 11, 36, 0.14) !important;
         }
-        header > div:first-child {
-            height: 4.75rem !important;
+        header > div:first-child,
+        header.header-scrolled > div:first-child {
+            height: 5.25rem !important;
             padding-inline: 1rem !important;
         }
         @media (min-width: 640px) {
-            header > div:first-child {
-                height: 5rem !important;
+            header > div:first-child,
+            header.header-scrolled > div:first-child {
+                height: 5.75rem !important;
                 padding-inline: 1.5rem !important;
             }
         }
-        header.header-scrolled > div:first-child {
-            height: 4.25rem !important;
-        }
-        /* Guarantee crisp ASHOUR logo proportions in Safari & Chrome flex */
+        /* Larger crisp ASHOUR logo locked on scroll (zero lag, zero shrink) */
         #main-navbar-logo {
             display: inline-flex !important;
             align-items: center !important;
             flex-shrink: 0 !important;
+            will-change: auto;
         }
         #main-navbar-logo svg,
-        #main-navbar-logo img {
-            height: 2.75rem !important;
+        #main-navbar-logo img,
+        header.header-scrolled #main-navbar-logo svg,
+        header.header-scrolled #main-navbar-logo img {
+            height: 3.35rem !important;
             width: auto !important;
-            min-width: 108px !important;
             aspect-ratio: 620 / 156;
-            transition: height 0.25s ease !important;
+            display: block !important;
+        }
+        @media (min-width: 640px) {
+            #main-navbar-logo svg,
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo img {
+                height: 3.8rem !important;
+            }
         }
         @media (min-width: 1024px) {
             #main-navbar-logo svg,
-            #main-navbar-logo img {
-                height: 3.1rem !important;
-                min-width: 123px !important;
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo img {
+                height: 4.2rem !important;
             }
-        }
-        header.header-scrolled #main-navbar-logo svg,
-        header.header-scrolled #main-navbar-logo img {
-            height: 2.55rem !important;
-            min-width: 102px !important;
         }
 
     
@@ -1171,31 +1174,59 @@
             user-select: none;
             text-shadow: 0 2px 12px rgba(0,0,0,0.45);
         }
+        @keyframes aiFabFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes aiIconWiggle {
+            0%, 82%, 100% { transform: rotate(0deg) scale(1); }
+            86% { transform: rotate(-10deg) scale(1.08); }
+            92% { transform: rotate(10deg) scale(1.08); }
+            96% { transform: rotate(-4deg) scale(1.04); }
+        }
+        @keyframes aiPulseGlow {
+            0%, 100% { box-shadow: 0 12px 30px rgba(105, 25, 176, 0.52), 0 0 0 0 rgba(34, 211, 238, 0.45); }
+            50% { box-shadow: 0 16px 36px rgba(6, 182, 212, 0.52), 0 0 0 9px rgba(34, 211, 238, 0); }
+        }
         #ashour-ai-fab {
             position: fixed;
-            bottom: 5.25rem;
+            bottom: 5.2rem;
             left: 1.25rem;
             z-index: 86;
-            width: 3.25rem;
-            height: 3.25rem;
+            height: 3.1rem;
+            padding: 0 1.05rem 0 0.75rem;
             border-radius: 9999px;
-            background: linear-gradient(135deg, #6919b0, #06b6d4);
+            background: linear-gradient(135deg, #6919b0 0%, #7b1fe8 48%, #06b6d4 100%);
             color: #ffffff;
-            border: 1px solid rgba(255,255,255,0.28);
-            box-shadow: 0 12px 32px rgba(105, 25, 176, 0.55);
-            display: flex;
+            border: 1.5px solid rgba(255,255,255,0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 900;
+            white-space: nowrap;
+            animation: aiFabFloat 3.6s ease-in-out infinite, aiPulseGlow 2.8s ease-in-out infinite;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        #ashour-ai-fab:hover { transform: scale(1.06) translateY(-2px); animation-play-state: paused; }
+        #ashour-ai-fab .ai-fab-icon-wrap {
+            position: relative;
+            width: 1.9rem;
+            height: 1.9rem;
+            border-radius: 9999px;
+            background: rgba(255,255,255,0.18);
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            animation: aiIconWiggle 4s ease-in-out infinite;
         }
-        #ashour-ai-fab:hover { transform: scale(1.08); box-shadow: 0 16px 38px rgba(6, 182, 212, 0.5); }
         #ashour-ai-drawer {
             position: fixed;
-            bottom: 9rem;
+            bottom: 8.9rem;
             left: 1.25rem;
             z-index: 120;
-            width: min(370px, calc(100vw - 2rem));
+            width: min(375px, calc(100vw - 2rem));
             max-height: 70vh;
             flex-direction: column;
             overflow: hidden;
@@ -1203,10 +1234,11 @@
         #ashour-ai-drawer.hidden { display: none !important; }
         #ashour-ai-drawer:not(.hidden) { display: flex; }
         @media (max-width: 639px) {
-            #floating-wa-btn { bottom: 4.35rem !important; left: 0.85rem !important; padding: 0.7rem !important; }
-            #ashour-ai-fab { bottom: 7.75rem; left: 0.85rem; width: 2.85rem; height: 2.85rem; }
-            #ashour-ai-drawer { bottom: 11.15rem; left: 0.85rem; }
-            #back-to-top-btn { bottom: 4.35rem !important; right: 0.85rem !important; padding: 0.65rem !important; }
+            #floating-wa-btn { bottom: 4.45rem !important; left: 0.8rem !important; padding: 0.65rem !important; }
+            #ashour-ai-fab { bottom: 7.9rem; left: 0.8rem; height: 2.75rem; padding: 0 0.85rem 0 0.55rem; font-size: 0.72rem; }
+            #ashour-ai-fab .ai-fab-icon-wrap { width: 1.65rem; height: 1.65rem; }
+            #ashour-ai-drawer { bottom: 11.2rem; left: 0.8rem; }
+            #back-to-top-btn { bottom: 4.45rem !important; right: 0.8rem !important; padding: 0.65rem !important; }
         }
         .matcher-chip-active {
             background: linear-gradient(135deg, #6919b0, #06b6d4) !important;
@@ -2799,23 +2831,25 @@
 
     <!-- Custom ASHOUR AI Assistant Floating Widget -->
     <button type="button" id="ashour-ai-fab" onclick="toggleAshourAiWidget()" title="مساعد ASHOUR الذكي" aria-label="ASHOUR AI Assistant">
-        <i data-lucide="bot" class="w-6 h-6"></i>
+        <span class="ai-fab-icon-wrap">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute -top-0.5 -right-0.5"></span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400 absolute -top-0.5 -right-0.5 border border-black/40"></span>
+            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+        </span>
+        <span id="ashour-ai-fab-label" class="tracking-wide">مساعد ذكي</span>
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-cyan-200"></i>
     </button>
     <div id="ashour-ai-drawer" style="display:none" class="hidden glass-panel rounded-3xl border border-cyan-400/45 shadow-2xl bg-[#0d0919]/95">
         <div class="px-4 py-3 bg-gradient-to-r from-ashour-700/80 to-cyan-700/60 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-xs sm:text-sm font-black text-white">مساعد ASHOUR الذكي</span>
+                <i data-lucide="bot" class="w-4 h-4 text-cyan-200"></i>
+                <span id="ashour-ai-header-title" class="text-xs sm:text-sm font-black text-white">مساعد ASHOUR الذكي</span>
             </div>
             <button type="button" onclick="toggleAshourAiWidget(false)" class="p-1 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs">✕</button>
         </div>
         <div id="ashour-ai-messages" class="flex-1 overflow-y-auto p-3.5 space-y-2.5 min-h-[240px] max-h-[320px] text-xs"></div>
-        <div class="px-3 pb-2 flex flex-wrap gap-1.5">
-            <button type="button" onclick="askAshourAiQuick('الأسعار والتكلفة')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200">💰 الأسعار</button>
-            <button type="button" onclick="askAshourAiQuick('التصوير الجوي بالدرون')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200">🚁 درون</button>
-            <button type="button" onclick="askAshourAiQuick('أقرب موعد متاح للحجز')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200">📅 أقرب موعد</button>
-            <button type="button" onclick="askAshourAiQuick('مدة التسليم')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200">⚡ التسليم</button>
-        </div>
+        <div id="ashour-ai-quick-btns" class="px-3 pb-2 flex flex-wrap gap-1.5"></div>
         <div class="p-2.5 border-t border-white/10 flex items-center gap-2 bg-black/30">
             <input id="ashour-ai-input" type="text" onkeydown="if(event.key==='Enter') sendAshourAiMessage()" class="flex-1 px-3 py-2 rounded-xl bg-white/5 border border-white/15 text-xs text-white focus:outline-none focus:border-cyan-400" placeholder="اسأل عن الأسعار، المواعيد، الدرون..." />
             <button type="button" onclick="sendAshourAiMessage()" class="px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">إرسال</button>
@@ -3379,15 +3413,17 @@
             }
         }
 
-        function mergeCloudAndLegacy(cloudArr, legacyArr, fallbackArr) {
+        function mergeCloudAndLegacy(cloudArr, legacyArr, fallbackArr, hasCloudLoaded = false) {
             const map = new Map();
+            const deletedSet = new Set(Array.isArray(state.data?.deletedIds) ? state.data.deletedIds : []);
             (legacyArr || []).forEach((item) => {
-                if (item && item.id) map.set(item.id, item);
+                if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
             });
             (cloudArr || []).forEach((item) => {
-                if (item && item.id) map.set(item.id, item);
+                if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
             });
             const combined = Array.from(map.values()).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
+            if (hasCloudLoaded) return combined;
             return combined.length ? combined : (fallbackArr || []);
         }
 
@@ -3418,10 +3454,10 @@
                 onSnapshot(doc(db, "ashour_school", "main_config"), (snap) => {
                     if (!snap.exists()) return;
                     const remote = snap.data();
-                    if (Array.isArray(remote.portfolio) && remote.portfolio.length) legacyConfigPortfolio = remote.portfolio;
-                    if (Array.isArray(remote.reviews) && remote.reviews.length) legacyConfigReviews = remote.reviews;
-                    if (Array.isArray(remote.partners) && remote.partners.length) legacyConfigPartners = remote.partners;
-                    if (Array.isArray(remote.trainingPlaces) && remote.trainingPlaces.length) legacyConfigTraining = remote.trainingPlaces;
+                    legacyConfigPortfolio = Array.isArray(remote.portfolio) ? remote.portfolio : [];
+                    legacyConfigReviews = Array.isArray(remote.reviews) ? remote.reviews : [];
+                    legacyConfigPartners = Array.isArray(remote.partners) ? remote.partners : [];
+                    legacyConfigTraining = Array.isArray(remote.trainingPlaces) ? remote.trainingPlaces : [];
                     if (Array.isArray(remote.customPitches) && remote.customPitches.length) legacyConfigPitches = remote.customPitches;
                     if (Array.isArray(remote.callSheets) && remote.callSheets.length) legacyConfigCallSheets = remote.callSheets;
                     if (Array.isArray(remote.storyboards) && remote.storyboards.length) legacyConfigStoryboards = remote.storyboards;
@@ -3437,10 +3473,10 @@
                         aboutBioAr: remote.aboutBioAr || remote.about?.bioAr || DEFAULT_DATA.aboutBioAr,
                         aboutBioEn: remote.aboutBioEn || remote.about?.bioEn || DEFAULT_DATA.aboutBioEn,
                         aboutAvatar: remote.aboutAvatar || remote.about?.avatar || DEFAULT_DATA.aboutAvatar,
-                        portfolio: mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio),
-                        reviews: mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews),
-                        partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners),
-                        trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces),
+                        portfolio: mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio, hasCloudPortfolioLoaded),
+                        reviews: mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews, hasCloudReviewsLoaded),
+                        partners: mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners, hasCloudPartnersLoaded),
+                        trainingPlaces: mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces, hasCloudTrainingLoaded),
                         bookings: cloudBookingsDocs.length ? cloudBookingsDocs : (state.data.bookings || []),
                         contracts: cloudContractsDocs.length ? cloudContractsDocs : (state.data.contracts || []),
                         customPitches: mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches),
@@ -3462,7 +3498,7 @@
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
                     hasCloudPortfolioLoaded = true;
                     cloudPortfolioDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order || b.createdAt || 0) - (a.order || a.createdAt || 0));
-                    state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio);
+                    state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio, hasCloudPortfolioLoaded);
                     safeCacheSave(state.data);
                     applyDeepLinkFromUrl();
                     renderPortfolio();
@@ -3475,7 +3511,7 @@
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
                     hasCloudReviewsLoaded = true;
                     cloudReviewsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews);
+                    state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews, hasCloudReviewsLoaded);
                     safeCacheSave(state.data);
                     renderReviews();
                     populateAdminLists();
@@ -3485,7 +3521,7 @@
                 onSnapshot(collection(db, "ashour_partners"), (snap) => {
                     hasCloudPartnersLoaded = true;
                     cloudPartnersDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners);
+                    state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners, hasCloudPartnersLoaded);
                     safeCacheSave(state.data);
                     renderPartners();
                     populateAdminLists();
@@ -3494,7 +3530,7 @@
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
                     hasCloudTrainingLoaded = true;
                     cloudTrainingDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
-                    state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces);
+                    state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces, hasCloudTrainingLoaded);
                     safeCacheSave(state.data);
                     renderTrainingShowcase();
                     populateAdminLists();
@@ -4177,6 +4213,7 @@
             renderPublicQaWall();
             renderReferralWelcomeBanner();
             renderPolicyAboutFaq();
+            if (typeof syncAshourAiUi === "function") syncAshourAiUi();
             if (window.lucide) lucide.createIcons();
         }
 
@@ -10940,9 +10977,42 @@ ${url.toString()}`;
             if (window.lucide) lucide.createIcons();
         };
 
-        // 7. Custom ASHOUR AI Assistant Widget (Reads state.data.aiConfig.knowledge)
+        // 7. Custom ASHOUR AI Assistant Widget (Full Dashboard Control: Labels + Basic Replies + Custom KB)
+        const DEFAULT_AI_QUICK_REPLIES = [
+            { id: "price", enabled: true, label: "💰 الأسعار", prompt: "الأسعار والتكلفة", keywords: "سعر|اسعار|بكام|تكلف|price|cost|quote", reply: "💰 تقدر تحسب التكلفة التقديرية لمشروعك فوراً من «حاسبة التكلفة» في قسم التواصل، أو تبعتلنا تفاصيل يوم التصوير على واتساب ونبعتلك عرض سعر رسمي PDF في دقائق!" },
+            { id: "drone", enabled: true, label: "🚁 درون", prompt: "التصوير الجوي بالدرون", keywords: "درون|جوي|طيار|drone|aerial", reply: "🚁 أيوة! بنوفّر تصوير جوي بالدرون بجودة 4K للمشاريع العقارية، المدارس، والإيفنتات المفتوحة." },
+            { id: "slot", enabled: true, label: "📅 أقرب موعد", prompt: "أقرب موعد متاح للحجز", keywords: "موعد|متاح|فاضي|امتي|امتى|slot|available", reply: "📅 {slot}. تقدر تحجز موعدك مباشرة من قسم «احجز معنا» أسفل الصفحة!" },
+            { id: "delivery", enabled: true, label: "⚡ التسليم", prompt: "مدة التسليم", keywords: "تسليم|تعديل|مدة|deliver|revision", reply: "⚡ تسليم الصور خلال 3-5 أيام عمل والفيديوهات خلال 5-10 أيام عمل عبر بوابة تسليم خاصة بالعميل، مع جولتين تعديل مجاناً." },
+            { id: "training", enabled: true, label: "🎓 التدريب", prompt: "التدريب والورش", keywords: "تدريب|كورس|ورش|training|workshop|course", reply: "🎓 بنقدّم ورش وتدريبات عملية في التصوير والإضاءة والمونتاج للمبتدئين وللمدارس والشركات في موقعكم — راجع قسم «التدريب مع عاشور» في الصفحة." }
+        ];
+        function getResolvedAiQuickReplies() {
+            const saved = state.data.aiConfig?.quickReplies;
+            if (Array.isArray(saved) && saved.length) {
+                return DEFAULT_AI_QUICK_REPLIES.map((def) => {
+                    const hit = saved.find((x) => x && x.id === def.id);
+                    return hit ? { ...def, ...hit } : { ...def };
+                });
+            }
+            return DEFAULT_AI_QUICK_REPLIES.map((d) => ({ ...d }));
+        }
+        function syncAshourAiUi() {
+            const cfg = state.data.aiConfig || {};
+            const isAr = state.lang === "ar";
+            const fabLbl = document.getElementById("ashour-ai-fab-label");
+            const hdrLbl = document.getElementById("ashour-ai-header-title");
+            const qBox = document.getElementById("ashour-ai-quick-btns");
+            const inp = document.getElementById("ashour-ai-input");
+            if (fabLbl) fabLbl.textContent = isAr ? (cfg.fabLabelAr || "مساعد ذكي") : (cfg.fabLabelEn || "AI Assistant");
+            if (hdrLbl) hdrLbl.textContent = isAr ? (cfg.assistantName || "مساعد ASHOUR الذكي") : (cfg.assistantNameEn || "ASHOUR AI Assistant");
+            if (inp) inp.placeholder = isAr ? (cfg.inputPlaceholderAr || "اسأل عن الأسعار، المواعيد، الدرون...") : "Ask about pricing, slots, drone...";
+            if (qBox) {
+                const items = getResolvedAiQuickReplies().filter((r) => r.enabled !== false);
+                qBox.innerHTML = items.map((r) => `<button type="button" onclick="askAshourAiQuick('${escHtml(String(r.prompt || r.label || "").replace(/'/g, ""))}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200 transition-colors">${escHtml(r.label)}</button>`).join("");
+            }
+        }
         let __aiGreeted = false;
         window.toggleAshourAiWidget = (forceState) => {
+            syncAshourAiUi();
             const drawer = document.getElementById("ashour-ai-drawer");
             if (!drawer) return;
             const open = typeof forceState === "boolean" ? forceState : drawer.classList.contains("hidden");
@@ -10962,24 +11032,29 @@ ${url.toString()}`;
             if (!box) return;
             const div = document.createElement("div");
             div.className = who === "user"
-                ? "mr-auto max-w-[85%] px-3 py-2 rounded-2xl bg-gradient-to-r from-ashour-600 to-cyan-600 text-white font-bold leading-relaxed"
-                : "ml-auto max-w-[90%] px-3 py-2 rounded-2xl bg-white/10 border border-white/10 text-slate-100 leading-relaxed";
+                ? "mr-auto max-w-[85%] px-3 py-2 rounded-2xl bg-gradient-to-r from-ashour-600 to-cyan-600 text-white font-bold leading-relaxed whitespace-pre-line"
+                : "ml-auto max-w-[90%] px-3 py-2 rounded-2xl bg-white/10 border border-white/10 text-slate-100 leading-relaxed whitespace-pre-line";
             div.textContent = text;
             box.appendChild(div);
             box.scrollTop = box.scrollHeight;
         }
         function getAshourAiReply(question) {
             const q = normalizeArabicText(question);
+            const slotTxt = document.getElementById("hero-availability-text")?.textContent || "متاح لحجوزات هذا الشهر";
             // 1. Check Custom Knowledge Box trained from Dashboard
             const customKb = (state.data.aiConfig && Array.isArray(state.data.aiConfig.knowledge)) ? state.data.aiConfig.knowledge : [];
             for (const item of customKb) {
                 const keys = String(item.q || "").split("|").map((k) => normalizeArabicText(k)).filter(Boolean);
-                if (keys.some((k) => q.includes(k))) return item.a;
+                if (keys.some((k) => q.includes(k))) return String(item.a || "").replace(/\{slot\}/g, slotTxt);
             }
-            // 2. Check Live Next Slot
-            if (q.includes("موعد") || q.includes("متاح") || q.includes("فاضي") || q.includes("امتي") || q.includes("امتى")) {
-                const slotTxt = document.getElementById("hero-availability-text")?.textContent || "متاح لحجوزات هذا الشهر";
-                return `📅 ${slotTxt}. تقدر تحجز موعدك مباشرة من قسم "احجز معنا" أسفل الصفحة!`;
+            // 2. Check Editable Core Quick Replies from Dashboard
+            const coreReplies = getResolvedAiQuickReplies();
+            for (const item of coreReplies) {
+                const keys = String(item.keywords || "").split("|").map((k) => normalizeArabicText(k)).filter(Boolean);
+                const pNorm = normalizeArabicText(item.prompt || "");
+                if ((pNorm && q.includes(pNorm)) || keys.some((k) => q.includes(k))) {
+                    return String(item.reply || "").replace(/\{slot\}/g, slotTxt);
+                }
             }
             // 3. Check FAQ entries dynamically
             for (const f of (state.data.faq || [])) {
@@ -10987,20 +11062,9 @@ ${url.toString()}`;
                 const words = q.split(" ").filter((w) => w.length > 3);
                 if (words.some((w) => fq.includes(w))) return f.aAr || f.aEn;
             }
-            // 4. Built-in smart studio answers
-            if (q.includes("سعر") || q.includes("اسعار") || q.includes("بكام") || q.includes("تكلف")) {
-                return "💰 تقدر تحسب التكلفة التقديرية لمشروعك فوراً من «حاسبة التكلفة» في قسم التواصل، أو تبعتلنا تفاصيل يوم التصوير على واتساب ونبعتلك عرض سعر رسمي PDF في دقائق!";
-            }
-            if (q.includes("درون") || q.includes("جوي") || q.includes("طيار")) {
-                return "🚁 أيوة! بنوفّر تصوير جوي بالدرون بجودة 4K للمشاريع العقارية، المدارس، والإيفنتات المفتوحة.";
-            }
-            if (q.includes("تسليم") || q.includes("تعديل")) {
-                return "⚡ تسليم الصور خلال 3-5 أيام عمل والفيديوهات خلال 5-10 أيام عمل عبر بوابة تسليم خاصة بالعميل، مع جولتين تعديل مجاناً.";
-            }
-            if (q.includes("تدريب") || q.includes("كورس") || q.includes("ورش")) {
-                return "🎓 بنقدّم ورش وتدريبات عملية في التصوير والإضاءة والمونتاج للمبتدئين وللمدارس والشركات في موقعكم — راجع قسم «التدريب مع عاشور» في الصفحة.";
-            }
-            return "سؤال ممتاز! عشان أديك أدق تفاصيل لمشروعك، اضغط على زرار واتساب أو املا فورم الحجز وهيتواصل معاك فريق ASHOUR SCHOOL فوراً.";
+            // 4. Editable fallback reply
+            const fb = (state.data.aiConfig?.fallbackReply || "").trim();
+            return fb || "سؤال ممتاز! عشان أديك أدق تفاصيل لمشروعك، اضغط على زرار واتساب أو املا فورم الحجز وهيتواصل معاك فريق ASHOUR SCHOOL فوراً.";
         }
         window.askAshourAiQuick = (txt) => {
             const inp = document.getElementById("ashour-ai-input");
@@ -11014,7 +11078,7 @@ ${url.toString()}`;
             if (!q) return;
             appendAiBubble(q, "user");
             inp.value = "";
-            setTimeout(() => appendAiBubble(getAshourAiReply(q), "bot"), 300);
+            setTimeout(() => appendAiBubble(getAshourAiReply(q), "bot"), 250);
         };
 
         // 8. Wrap openCustomPitchById to support optional 4-digit PIN Lock + Activity Logging
@@ -11133,7 +11197,7 @@ ${url.toString()}`;
             setTxt("#project-matcher-box .text-cyan-300", "🎯 مساعد اختيار المشروع في 3 ضغطات", "🎯 3-Click Project Matcher");
             setTxt("#project-matcher-box .text-slate-400", "اختر مجالك والمطلوب وهنعرضلك أقرب 3 أعمال من شغلنا لمشروعك فوراً", "Pick your niche & format to preview our 3 closest matching projects");
             setTxt("#matcher-result-label", "أقرب 3 أعمال لمشروعك:", "Top 3 matching works:");
-            setTxt("#ashour-ai-drawer .text-white", "مساعد ASHOUR الذكي", "ASHOUR AI Assistant");
+            syncAshourAiUi();
             const aiInp = document.getElementById("ashour-ai-input");
             if (aiInp) aiInp.placeholder = isAr ? "اسأل عن الأسعار، المواعيد، الدرون..." : "Ask about pricing, slots, drone...";
             setTxt("#ashour-qa-wall h3", "حائط أسئلة المصورين (ASHOUR Q&A)", "Filmmakers Q&A Wall (ASHOUR Q&A)");
