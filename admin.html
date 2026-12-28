@@ -5168,9 +5168,11 @@
             return parts.join(" - ");
         }
 
+        const __LOADING_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='16' height='9' fill='%23160d29'/%3E%3C/svg%3E";
         function getItemCover(item) {
             if (item.coverImage && item.coverImage.trim()) return item.coverImage.trim();
-            return item.type === "video" ? getVideoThumb(item.url, item.thumb) : item.url;
+            const src = item.type === "video" ? getVideoThumb(item.url, item.thumb) : (item.url || "");
+            return (src && src.trim()) ? src.trim() : __LOADING_THUMB;
         }
 
         function groupItemsByFolder(items) {
@@ -6308,6 +6310,7 @@
             else if (__tab === "pdfdeck") window.renderAdminDeckPicker();
             else if (__tab === "episodes") window.renderAdminEpisodesList();
             updateCmsCacheHealth();
+            autoOptimizeBase64PortfolioSilent();
         }
 
         function syncAdminSubcategories() {
@@ -15157,6 +15160,64 @@ ${url.toString()}`;
                     el.textContent += ` • ⚠️ ${b64Count} Base64`;
                 }
             };
+        }
+
+
+        // === V20.5 AUTOMATIC SILENT BACKGROUND OPTIMIZER (Zero Buttons, Zero Popups) ===
+        let __autoOptRunning = false;
+        let __autoOptDone = false;
+
+        async function uploadDataUrlToStorage(dataUrl) {
+            const res = await fetch(dataUrl);
+            const blob = await res.blob();
+            const ext = (blob.type || "").includes("webp") ? "webp" : "jpg";
+            const fileRef = ref(storage, `uploads/opt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`);
+            await uploadBytes(fileRef, blob, { contentType: blob.type || "image/jpeg" });
+            return await getDownloadURL(fileRef);
+        }
+
+        async function autoOptimizeBase64PortfolioSilent() {
+            if (__autoOptRunning || __autoOptDone) return;
+            if (!isFirebaseReady || !storage || !auth?.currentUser || !hasCloudPortfolioLoaded) return;
+
+            const targets = (state.data.portfolio || []).filter((it) =>
+                String(it?.url || "").startsWith("data:image/") ||
+                String(it?.coverImage || "").startsWith("data:image/") ||
+                String(it?.folderCover || "").startsWith("data:image/") ||
+                String(it?.subfolderCover || "").startsWith("data:image/")
+            );
+            if (!targets.length) { __autoOptDone = true; return; }
+
+            __autoOptRunning = true;
+            let done = 0;
+            try {
+                // Process silently in background batches of 3 (non-blocking)
+                for (let i = 0; i < targets.length; i += 3) {
+                    const batch = targets.slice(i, i + 3);
+                    await Promise.all(batch.map(async (orig) => {
+                        const it = { ...orig };
+                        let changed = false;
+                        for (const field of ["url", "coverImage", "folderCover", "subfolderCover"]) {
+                            if (String(it[field] || "").startsWith("data:image/")) {
+                                it[field] = await uploadDataUrlToStorage(it[field]);
+                                changed = true;
+                            }
+                        }
+                        if (changed) {
+                            await saveCollectionDoc("ashour_portfolio_items", "portfolio", it, true);
+                            done++;
+                        }
+                    }));
+                }
+                __autoOptDone = true;
+                if (done > 0) {
+                    showToast(`✅ تم تسريع المعرض تلقائياً (${done} صورة) — التحميل الآن فوري`);
+                }
+            } catch (err) {
+                console.warn("Silent background optimization paused:", err?.message || err);
+            } finally {
+                __autoOptRunning = false;
+            }
         }
 
         function bootApp() {
