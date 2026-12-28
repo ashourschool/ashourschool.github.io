@@ -76,7 +76,7 @@
 
     <!-- Lucide Icons & Three.js -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js removed from admin.html for faster dashboard boot -->
 
     <style>
         :root {
@@ -1245,6 +1245,20 @@
             body.printing-receipt #admin-deposit-receipt-modal * { visibility: visible !important; }
             body.printing-receipt #admin-deposit-receipt-modal { position: absolute !important; inset: 0 !important; background: #fff !important; padding: 0 !important; }
             body.printing-receipt #admin-deposit-receipt-modal .no-print { display: none !important; }
+        }
+
+    
+        /* === V20.1 DASHBOARD PERFORMANCE BOOST === */
+        #admin-dashboard-view .glass-panel {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            background: rgba(17, 12, 31, 0.94) !important;
+        }
+        #adm-portfolio-list > div,
+        #adm-reviews-list > div,
+        #adm-folders-manager > div {
+            content-visibility: auto;
+            contain-intrinsic-size: 240px;
         }
 
     </style>
@@ -4341,15 +4355,19 @@
         const STORAGE_KEY = "ashour_school_cms_v3";
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, coverflowIdx: 0, adminPfShowAll: false, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all", adminBkSearch: "", adminBkStatusFilter: "all", pitchMode: false, directorMonitorOpen: false, shutterSound: false, lbLoupeActive: false, reelPhoneFrame: false, qaFilter: "all", epSeriesFilter: "all", activeEpisodeId: null, adminPfSortMode: "manual", adminCtStatusFilter: "all", selectedPfIds: [], slideshowTimer: null, adminUnsaved: false, adminPfMissingEn: false, lastSubmitTs: 0, activeAdminTab: "general",
+            pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, coverflowIdx: 0, adminPfShowAll: false, adminPfLimit: 24, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all", adminBkSearch: "", adminBkStatusFilter: "all", pitchMode: false, directorMonitorOpen: false, shutterSound: false, lbLoupeActive: false, reelPhoneFrame: false, qaFilter: "all", epSeriesFilter: "all", activeEpisodeId: null, adminPfSortMode: "manual", adminCtStatusFilter: "all", selectedPfIds: [], slideshowTimer: null, adminUnsaved: false, adminPfMissingEn: false, lastSubmitTs: 0, activeAdminTab: "general",
             reviewFilter: "all", reviewsLimit: 4, selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
             _folderKeys: [], _subfolderKeys: [], _trainingPhotos: [], _partnerPhotos: [], _adminFolderMap: []
         };
 
         // Safe localStorage helpers
+        let __cacheSaveTimer = null;
         function safeCacheSave(data) {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-            catch (err) { console.warn("Local cache save skipped:", err); }
+            clearTimeout(__cacheSaveTimer);
+            __cacheSaveTimer = setTimeout(() => {
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+                catch (err) { console.warn("Local cache save skipped:", err); }
+            }, 900);
         }
 
         try {
@@ -4795,7 +4813,7 @@
                             cloudBookingsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                             state.data.bookings = cloudBookingsDocs;
                             safeCacheSave(state.data);
-                            populateAdminLists();
+                            scheduleAdminListsRefresh(140);
                             updateBookingsBadge();
             renderAdminBusyDates();
                         }, (err) => console.warn("Bookings listener:", err));
@@ -4804,7 +4822,7 @@
                             cloudContractsDocs = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                             state.data.contracts = cloudContractsDocs;
                             safeCacheSave(state.data);
-                            populateAdminLists();
+                            scheduleAdminListsRefresh(140);
                             updateContractsBadge();
                         }, (err) => console.warn("Contracts listener:", err));
                     }
@@ -4852,7 +4870,7 @@
                     applyDeepLinkFromUrl();
                 renderAllSections();
                     populateAdminInputs();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => console.warn("Config listener:", err));
 
                 onSnapshot(collection(db, "ashour_portfolio_items"), (snap) => {
@@ -4861,7 +4879,7 @@
                     state.data.portfolio = mergeCloudAndLegacy(cloudPortfolioDocs, legacyConfigPortfolio, state.data.portfolio, hasCloudPortfolioLoaded);
                     safeCacheSave(state.data);
                     renderPortfolio();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => console.warn("Portfolio listener:", err));
 
                 onSnapshot(collection(db, "ashour_reviews"), (snap) => {
@@ -4870,7 +4888,7 @@
                     state.data.reviews = mergeCloudAndLegacy(cloudReviewsDocs, legacyConfigReviews, state.data.reviews, hasCloudReviewsLoaded);
                     safeCacheSave(state.data);
                     renderReviews();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                     updatePendingReviewBadges();
                 }, (err) => console.warn("Reviews listener:", err));
 
@@ -4880,7 +4898,7 @@
                     state.data.partners = mergeCloudAndLegacy(cloudPartnersDocs, legacyConfigPartners, state.data.partners, hasCloudPartnersLoaded);
                     safeCacheSave(state.data);
                     renderPartners();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => console.warn("Partners listener:", err));
 
                 onSnapshot(collection(db, "ashour_training_places"), (snap) => {
@@ -4889,7 +4907,7 @@
                     state.data.trainingPlaces = mergeCloudAndLegacy(cloudTrainingDocs, legacyConfigTraining, state.data.trainingPlaces, hasCloudTrainingLoaded);
                     safeCacheSave(state.data);
                     renderTrainingShowcase();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => console.warn("Training listener:", err));
 
                 onSnapshot(collection(db, "ashour_pitches"), (snap) => {
@@ -4898,7 +4916,7 @@
                     state.data.customPitches = mergeCloudAndLegacy(cloudPitchesDocs, legacyConfigPitches, state.data.customPitches, hasCloudPitchesLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudPitchesLoaded = true; console.warn("Pitches listener:", err?.message || err); });
 
                 onSnapshot(collection(db, "ashour_callsheets"), (snap) => {
@@ -4907,7 +4925,7 @@
                     state.data.callSheets = mergeCloudAndLegacy(cloudCallSheetsDocs, legacyConfigCallSheets, state.data.callSheets, hasCloudCallSheetsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudCallSheetsLoaded = true; console.warn("CallSheets listener:", err?.message || err); });
 
                 onSnapshot(collection(db, "ashour_storyboards"), (snap) => {
@@ -4916,7 +4934,7 @@
                     state.data.storyboards = mergeCloudAndLegacy(cloudStoryboardsDocs, legacyConfigStoryboards, state.data.storyboards, hasCloudStoryboardsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudStoryboardsLoaded = true; console.warn("Storyboards listener:", err?.message || err); });
 
                 onSnapshot(collection(db, "ashour_briefs"), (snap) => {
@@ -4925,7 +4943,7 @@
                     state.data.briefRequests = mergeCloudAndLegacy(cloudBriefsDocs, legacyConfigBriefs, state.data.briefRequests, hasCloudBriefsLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudBriefsLoaded = true; console.warn("Briefs listener:", err?.message || err); });
 
                 onSnapshot(collection(db, "ashour_referrals"), (snap) => {
@@ -4935,7 +4953,7 @@
                     safeCacheSave(state.data);
                     if (typeof renderReferralWelcomeBanner === "function") renderReferralWelcomeBanner();
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudReferralsLoaded = true; console.warn("Referrals listener:", err?.message || err); });
 
                 onSnapshot(collection(db, "ashour_deliveries"), (snap) => {
@@ -4944,7 +4962,7 @@
                     state.data.deliveries = mergeCloudAndLegacy(cloudDeliveriesDocs, legacyConfigDeliveries, state.data.deliveries, hasCloudDeliveriesLoaded);
                     safeCacheSave(state.data);
                     if (typeof applyDeepLinkFromUrl === "function") applyDeepLinkFromUrl();
-                    populateAdminLists();
+                    scheduleAdminListsRefresh(140);
                 }, (err) => { hasCloudDeliveriesLoaded = true; console.warn("Deliveries listener:", err?.message || err); });
             } catch (err) {
                 console.error("Firebase init failed:", err);
@@ -5845,7 +5863,7 @@
                             return `
                             <div class="glass-panel rounded-2xl p-4 border border-cyan-400/25 space-y-3">
                                 <div class="flex items-center gap-3">
-                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
+                                    <img loading="lazy" decoding="async" src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
                                     <div class="min-w-0 flex-1">
                                         <div class="text-sm font-black text-white truncate">📁 ${escHtml(f.folderAr)}</div>
                                         <div class="text-[11px] text-slate-400">${f.items.length} عناصر ${f.subfoldersList.length ? `• ${f.subfoldersList.length} ساب فولدر` : ""}</div>
@@ -5873,7 +5891,7 @@
                             return `
                             <div class="glass-panel rounded-2xl p-4 border border-ashour-400/30 space-y-3">
                                 <div class="flex items-center gap-3">
-                                    <img src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
+                                    <img loading="lazy" decoding="async" src="${escHtml(thumb)}" class="w-16 h-12 rounded-xl object-cover bg-black/50 shrink-0 border border-white/10" />
                                     <div class="min-w-0 flex-1">
                                         <div class="text-sm font-black text-cyan-200 truncate">📂 ${escHtml(sf.subfolderAr)}</div>
                                         <div class="text-[11px] text-slate-400 truncate">${sf.items.length} عناصر ${sf.descAr ? `• ${escHtml(sf.descAr)}` : ""}</div>
@@ -5921,13 +5939,16 @@
             const pfCount = document.getElementById("adm-pf-count");
             const pfList = document.getElementById("adm-portfolio-list");
             if (pfCount) pfCount.textContent = String(pfSorted.length);
+            const pfLimit = Math.max(24, Number(state.adminPfLimit) || 24);
+            const pfVisible = pfSorted.slice(0, pfLimit);
+            const pfRemaining = Math.max(0, pfSorted.length - pfVisible.length);
             if (pfList) {
                 pfList.innerHTML = pfSorted.length === 0
                     ? `<p class="text-xs text-slate-400 col-span-full">لا توجد عناصر هنا حالياً.</p>`
-                    : pfSorted.map((item, idx) => `
+                    : pfVisible.map((item, idx) => `
                     <div draggable="true" ondragstart="onCmsCardDragStart(event, 'portfolio', '${escHtml(item.id)}')" ondragend="onCmsCardDragEnd(event)" ondragover="onCmsCardDragOver(event)" ondragleave="onCmsCardDragLeave(event)" ondrop="onCmsCardDrop(event, 'portfolio', '${escHtml(item.id)}')" class="cms-draggable glass-panel rounded-2xl p-3 border border-white/10 space-y-2.5">
                         <div class="relative">
-                            <img src="${escHtml(getItemCover(item))}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
+                            <img loading="lazy" decoding="async" src="${escHtml(getItemCover(item))}" class="w-full aspect-video object-cover rounded-xl bg-black/40" />
                             <span class="absolute top-2 right-2 px-2 py-0.5 rounded-lg bg-black/75 text-[10px] font-black text-cyan-300">${item.type === "video" ? "🎬 فيديو" : "📷 صورة"}</span>
                             <label class="absolute top-2 left-2 w-6 h-6 rounded-lg bg-black/75 flex items-center justify-center cursor-pointer"><input type="checkbox" ${state.selectedPfIds.includes(item.id) ? "checked" : ""} onchange="togglePortfolioBulkSelect('${escHtml(item.id)}', this.checked)" class="w-3.5 h-3.5 accent-cyan-400" /></label>
                         </div>
@@ -5964,7 +5985,7 @@
                     <div class="glass-panel rounded-2xl p-4 border border-amber-400/40 space-y-3">
                         <div class="text-xs font-black text-amber-300">بانتظار الموافقة — ${escHtml(r.nameAr || "بدون اسم")}</div>
                         ${r.quoteAr ? `<p class="text-xs text-slate-300">${escHtml(r.quoteAr)}</p>` : ""}
-                        ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-40 object-contain rounded-xl bg-black/40" />` : ""}
+                        ${r.feedbackImage ? `<img loading="lazy" decoding="async" src="${escHtml(r.feedbackImage)}" class="w-full max-h-40 object-contain rounded-xl bg-black/40" />` : ""}
                         ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
                         ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
                         <div class="flex gap-2">
@@ -5974,6 +5995,12 @@
                         </div>
                     </div>
                 `).join("");
+                if (pfRemaining > 0) {
+                    pfList.insertAdjacentHTML("beforeend", `<div class="col-span-full flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                        <button type="button" onclick="loadMoreAdminPortfolio(24)" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">عرض 24 عنصر إضافي (${pfRemaining} متبقي)</button>
+                        <button type="button" onclick="loadMoreAdminPortfolio(9999)" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-white/20 text-cyan-200">عرض الكل (${pfSorted.length})</button>
+                    </div>`);
+                }
             }
 
             const selRevCat = document.getElementById("adm-rev-category")?.value || "clients";
@@ -6022,7 +6049,7 @@
                             </div>
                             ${renderOrderNumberInput("reviews", escHtml(r.id), idx + 1, filteredApprovedRevs.length)}
                         </div>
-                        ${r.feedbackImage ? `<img src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
+                        ${r.feedbackImage ? `<img loading="lazy" decoding="async" src="${escHtml(r.feedbackImage)}" class="w-full max-h-36 object-contain rounded-xl bg-black/35" />` : ""}
                         ${r.videoUrl ? `<div class="text-[11px] text-cyan-300 truncate" dir="ltr">🎬 ${escHtml(r.videoUrl)}</div>` : ""}
                         ${(r.audioUrl || r.voiceUrl) ? `<audio controls class="w-full h-9 rounded-xl"><source src="${escHtml(r.audioUrl || r.voiceUrl)}" /></audio>` : ""}
                         <div class="flex items-center gap-1.5 flex-wrap pt-2 border-t border-white/10">
@@ -6220,7 +6247,7 @@
                                 <div><span class="text-slate-400">العربون:</span> <strong class="sensitive-val text-white">${escHtml(c.deposit || "-")}</strong></div>
                                 <div><span class="text-slate-400">التسليم:</span> <strong class="text-white truncate">${escHtml(c.delivery || "-")}</strong></div>
                             </div>
-                            ${isSigned && c.signatureImg ? `<div class="p-2 rounded-xl bg-white flex items-center justify-between gap-2"><img src="${escHtml(c.signatureImg)}" class="h-10 object-contain" /><span class="text-[10px] font-bold text-slate-700">${escHtml(c.signerName || "")}</span></div>` : ""}
+                            ${isSigned && c.signatureImg ? `<div class="p-2 rounded-xl bg-white flex items-center justify-between gap-2"><img loading="lazy" decoding="async" src="${escHtml(c.signatureImg)}" class="h-10 object-contain" /><span class="text-[10px] font-bold text-slate-700">${escHtml(c.signerName || "")}</span></div>` : ""}
                             <div class="flex items-center gap-1.5 flex-wrap pt-1">
                                 <button type="button" onclick="copyContractLink('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-cyan-600/30 text-cyan-200 hover:bg-cyan-600/50">🔗 نسخ الرابط</button>
                                 <button type="button" onclick="sendContractWhatsApp('${escHtml(c.id)}')" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-emerald-600/30 text-emerald-200 hover:bg-emerald-600/50">واتساب</button>${!isSigned ? ` <button type="button" onclick="sendContractReminderWhatsApp('${escHtml(c.id)}')" class="px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold bg-amber-500/25 text-amber-200 hover:bg-amber-500/40">🔔 تذكير</button>` : ""}
@@ -6251,24 +6278,20 @@
                 const fromForm = allBks.length - fromCalc;
                 bkSrcEl.innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300">🧮 من حاسبة التكلفة: ${fromCalc}</span><span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-300">📝 من فورم الحجز: ${fromForm}</span>`;
             }
-            renderAdminEgyptMapManager();
-            renderAdminWorkshopRegs();
-            renderAdminPitchesList();
-            renderAdminPitchPicker();
-            renderAdminCallSheetsList();
-            initCallSheetEditorRowsIfEmpty();
-            renderAdminReferralsList();
-            renderAdminBriefsTab();
-            renderAdminDeliveriesTab();
-            renderAdminFinanceTab();
-            renderDailyStudioHub();
-            renderAdminStoryboardsList();
-            initStoryboardScenesIfEmpty();
-            renderAdminQaManager();
-            initLightingPadIfEmpty();
-            window.renderAdminDeckPicker();
-            window.recalcMediaBatteryPlan();
-            window.renderAdminEpisodesList();
+            const __tab = state.activeAdminTab || "home";
+            if (__tab === "partners") renderAdminEgyptMapManager();
+            else if (__tab === "sections") { renderAdminWorkshopRegs(); renderAdminQaManager(); }
+            else if (__tab === "pitches") { renderAdminPitchesList(); renderAdminPitchPicker(); }
+            else if (__tab === "callsheets") { renderAdminCallSheetsList(); initCallSheetEditorRowsIfEmpty(); window.recalcMediaBatteryPlan(); }
+            else if (__tab === "referrals") renderAdminReferralsList();
+            else if (__tab === "briefs") renderAdminBriefsTab();
+            else if (__tab === "deliveries") renderAdminDeliveriesTab();
+            else if (__tab === "finance") renderAdminFinanceTab();
+            else if (__tab === "daily") renderDailyStudioHub();
+            else if (__tab === "storyboards") { renderAdminStoryboardsList(); initStoryboardScenesIfEmpty(); }
+            else if (__tab === "lighting") initLightingPadIfEmpty();
+            else if (__tab === "pdfdeck") window.renderAdminDeckPicker();
+            else if (__tab === "episodes") window.renderAdminEpisodesList();
             updateCmsCacheHealth();
         }
 
@@ -6705,7 +6728,7 @@
             e.target.reset();
         };
 
-        window.setAdminBkSearch = (v) => { state.adminBkSearch = v; populateAdminLists(); };
+        window.setAdminBkSearch = (v) => { state.adminBkSearch = v; scheduleAdminListsRefresh(200); };
         window.setAdminBkStatusFilter = (v) => { state.adminBkStatusFilter = v; populateAdminLists(); };
         window.updateBookingStatus = async (id, newStatus) => {
             const bk = (state.data.bookings || []).find((b) => b.id === id);
@@ -6992,8 +7015,8 @@
             renderPortfolio();
             populateAdminLists();
         };
-        window.setAdminPfSearch = (v) => { state.adminPfSearch = v; populateAdminLists(); };
-        window.setAdminRevSearch = (v) => { state.adminRevSearch = v; populateAdminLists(); };
+        window.setAdminPfSearch = (v) => { state.adminPfSearch = v; state.adminPfLimit = 24; scheduleAdminListsRefresh(200); };
+        window.setAdminRevSearch = (v) => { state.adminRevSearch = v; scheduleAdminListsRefresh(200); };
         window.setAdminRevMediaFilter = (v) => { state.adminRevMediaFilter = v; populateAdminLists(); };
 
         window.adminOpenMainFolder = (fIdx) => {
@@ -15075,6 +15098,48 @@ ${url.toString()}`;
         window.renderAdminCallSheetsList = renderAdminCallSheetsList;
         window.renderAdminPitchesList = renderAdminPitchesList;
         window.renderAdminAiKbAndTelegram = renderAdminAiKbAndTelegram;
+
+
+        // === V20.1 PERFORMANCE ENGINE: Debounced Refresh + Pagination + Debounced Lucide + Base64 Detector ===
+        let __admListTimer = null;
+        function scheduleAdminListsRefresh(delay = 140) {
+            clearTimeout(__admListTimer);
+            __admListTimer = setTimeout(() => {
+                if (typeof populateAdminLists === "function") populateAdminLists();
+            }, delay);
+        }
+        window.scheduleAdminListsRefresh = scheduleAdminListsRefresh;
+
+        window.loadMoreAdminPortfolio = (step = 24) => {
+            state.adminPfLimit = (Number(state.adminPfLimit) || 24) + Number(step || 24);
+            populateAdminLists();
+        };
+
+        // Debounce lucide.createIcons() globally in admin.html to prevent repeated full-DOM scans
+        if (window.lucide && typeof window.lucide.createIcons === "function" && !window.lucide.__debounced) {
+            const __origLucide = window.lucide.createIcons.bind(window.lucide);
+            let __lucideTimer = null;
+            window.lucide.createIcons = (...args) => {
+                clearTimeout(__lucideTimer);
+                __lucideTimer = setTimeout(() => { try { __origLucide(...args); } catch (e) {} }, 120);
+            };
+            window.lucide.__debounced = true;
+        }
+
+        // Detect Base64 images in portfolio/reviews and show a quick indicator in cache health
+        const __origUpdateCacheHealth = typeof updateCmsCacheHealth === "function" ? updateCmsCacheHealth : null;
+        if (__origUpdateCacheHealth) {
+            updateCmsCacheHealth = function() {
+                __origUpdateCacheHealth();
+                const el = document.getElementById("cms-cache-health");
+                if (!el) return;
+                const b64Count = (state.data.portfolio || []).filter((x) => String(x?.url || "").startsWith("data:image/")).length
+                    + (state.data.reviews || []).filter((x) => String(x?.feedbackImage || "").startsWith("data:image/")).length;
+                if (b64Count > 0 && !el.textContent.includes("Base64")) {
+                    el.textContent += ` • ⚠️ ${b64Count} Base64`;
+                }
+            };
+        }
 
         function bootApp() {
             initPwaManifestAndPrompt();
