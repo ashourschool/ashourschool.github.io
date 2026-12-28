@@ -4461,7 +4461,7 @@
         const CLOUDINARY_PRESET = "w0f2ojgy";
         async function uploadBlobToCloudinary(blobOrDataUrl, filename = "ashour.webp") {
             const fd = new FormData();
-            fd.append("file", blobOrDataUrl, typeof blobOrDataUrl === "string" ? undefined : filename);
+            if (typeof blobOrDataUrl === "string") fd.append("file", blobOrDataUrl); else fd.append("file", blobOrDataUrl, filename);
             fd.append("upload_preset", CLOUDINARY_PRESET);
             fd.append("folder", "ashour_school");
             const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
@@ -15176,7 +15176,7 @@ ${url.toString()}`;
         }
 
 
-        // === V20.6 AUTOMATIC CLOUDINARY BACKGROUND MIGRATOR (Portfolio + Reviews + Partners + Training) ===
+        // === V20.7 AUTOMATIC CLOUDINARY BACKGROUND MIGRATOR (Resilient + Live Progress) ===
         let __autoOptRunning = false;
         let __autoOptDone = false;
 
@@ -15217,41 +15217,52 @@ ${url.toString()}`;
 
             __autoOptRunning = true;
             let done = 0;
+            let failed = 0;
+            const healthEl = document.getElementById("cms-cache-health");
+            showToast(`⏳ جاري تسريع ونقل ${jobs.length} عنصر على Cloudinary في الخلفية...`);
             try {
                 for (let i = 0; i < jobs.length; i += 3) {
                     const batch = jobs.slice(i, i + 3);
                     await Promise.all(batch.map(async (job) => {
-                        const it = { ...job.item };
-                        let changed = false;
-                        for (const field of job.fields) {
-                            if (String(it[field] || "").startsWith("data:image/")) {
-                                it[field] = await uploadDataUrlToStorage(it[field]);
-                                changed = true;
-                            }
-                        }
-                        if (job.arrayField && Array.isArray(it[job.arrayField])) {
-                            const newArr = [...it[job.arrayField]];
-                            for (let k = 0; k < newArr.length; k++) {
-                                if (String(newArr[k] || "").startsWith("data:image/")) {
-                                    newArr[k] = await uploadDataUrlToStorage(newArr[k]);
+                        try {
+                            const it = { ...job.item };
+                            let changed = false;
+                            for (const field of job.fields) {
+                                if (String(it[field] || "").startsWith("data:image/")) {
+                                    it[field] = await uploadDataUrlToStorage(it[field]);
                                     changed = true;
                                 }
                             }
-                            it[job.arrayField] = newArr;
-                        }
-                        if (changed) {
-                            await saveCollectionDoc(job.col, job.key, it, true);
-                            done++;
+                            if (job.arrayField && Array.isArray(it[job.arrayField])) {
+                                const newArr = [...it[job.arrayField]];
+                                for (let k = 0; k < newArr.length; k++) {
+                                    if (String(newArr[k] || "").startsWith("data:image/")) {
+                                        newArr[k] = await uploadDataUrlToStorage(newArr[k]);
+                                        changed = true;
+                                    }
+                                }
+                                it[job.arrayField] = newArr;
+                            }
+                            if (changed) {
+                                await saveCollectionDoc(job.col, job.key, it, true);
+                                done++;
+                            }
+                        } catch (itemErr) {
+                            failed++;
+                            console.warn("Cloudinary item skipped:", itemErr?.message || itemErr);
                         }
                     }));
-                    updateCmsCacheHealth();
+                    if (healthEl) {
+                        healthEl.innerHTML = `<span class="text-cyan-300 font-bold">🚀 جاري النقل: ${done}/${jobs.length}</span>`;
+                    }
                 }
                 __autoOptDone = true;
+                updateCmsCacheHealth();
                 if (done > 0) {
                     showToast(`🚀 تم نقل وتسريع ${done} عنصر على Cloudinary بنجاح — الموقع الآن صاروخ!`);
+                } else if (failed > 0) {
+                    showToast(`⚠️ تعذر الاتصال بـ Cloudinary (${failed} خطأ) — تأكد أن الـ Preset هو Unsigned`);
                 }
-            } catch (err) {
-                console.warn("Cloudinary background optimization paused:", err?.message || err);
             } finally {
                 __autoOptRunning = false;
             }
