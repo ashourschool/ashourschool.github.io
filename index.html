@@ -3247,7 +3247,7 @@
         const CLOUDINARY_PRESET = "w0f2ojgy";
         async function uploadBlobToCloudinary(blobOrDataUrl, filename = "ashour.webp") {
             const fd = new FormData();
-            fd.append("file", blobOrDataUrl, typeof blobOrDataUrl === "string" ? undefined : filename);
+            if (typeof blobOrDataUrl === "string") fd.append("file", blobOrDataUrl); else fd.append("file", blobOrDataUrl, filename);
             fd.append("upload_preset", CLOUDINARY_PRESET);
             fd.append("folder", "ashour_school");
             const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
