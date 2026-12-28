@@ -3242,6 +3242,24 @@
             return "https://placehold.co/900x600/140b24/67e8f9?text=ASHOUR+VIDEO";
         }
 
+        // === CLOUDINARY FAST CDN UPLOADER (ds6hgmry / w0f2ojgy) ===
+        const CLOUDINARY_CLOUD = "ds6hgmry";
+        const CLOUDINARY_PRESET = "w0f2ojgy";
+        async function uploadBlobToCloudinary(blobOrDataUrl, filename = "ashour.webp") {
+            const fd = new FormData();
+            fd.append("file", blobOrDataUrl, typeof blobOrDataUrl === "string" ? undefined : filename);
+            fd.append("upload_preset", CLOUDINARY_PRESET);
+            fd.append("folder", "ashour_school");
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+                method: "POST",
+                body: fd
+            });
+            if (!res.ok) throw new Error("Cloudinary upload failed: " + res.status);
+            const json = await res.json();
+            if (!json.secure_url) throw new Error("No secure_url from Cloudinary");
+            return json.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+        }
+
         function compressImageFile(file, maxDim = 1200, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -3261,19 +3279,14 @@
                         const supportsWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
                         const mime = supportsWebp ? "image/webp" : "image/jpeg";
                         const ext = supportsWebp ? "webp" : "jpg";
-                        if (isFirebaseReady && storage) {
-                            canvas.toBlob(async (blob) => {
-                                try {
-                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
-                                    await uploadBytes(fileRef, blob, { contentType: mime });
-                                    resolve(await getDownloadURL(fileRef));
-                                } catch (err) {
-                                    resolve(canvas.toDataURL(mime, quality));
-                                }
-                            }, mime, quality);
-                        } else {
-                            resolve(canvas.toDataURL(mime, quality));
-                        }
+                        canvas.toBlob(async (blob) => {
+                            try {
+                                const url = await uploadBlobToCloudinary(blob, `img_${Date.now()}.${ext}`);
+                                resolve(url);
+                            } catch (err) {
+                                resolve(canvas.toDataURL(mime, quality));
+                            }
+                        }, mime, quality);
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
