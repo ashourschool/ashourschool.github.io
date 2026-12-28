@@ -1254,12 +1254,7 @@
             -webkit-backdrop-filter: none !important;
             background: rgba(17, 12, 31, 0.94) !important;
         }
-        #adm-portfolio-list > div,
-        #adm-reviews-list > div,
-        #adm-folders-manager > div {
-            content-visibility: auto;
-            contain-intrinsic-size: 240px;
-        }
+
 
     </style>
 
@@ -4365,8 +4360,10 @@
         function safeCacheSave(data) {
             clearTimeout(__cacheSaveTimer);
             __cacheSaveTimer = setTimeout(() => {
-                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-                catch (err) { console.warn("Local cache save skipped:", err); }
+                try {
+                    const slim = JSON.stringify(data, (k, v) => (typeof v === "string" && v.startsWith("data:image/") && v.length > 4000) ? "" : v);
+                    localStorage.setItem(STORAGE_KEY, slim);
+                } catch (err) { console.warn("Local cache save skipped:", err); }
             }, 900);
         }
 
@@ -5768,6 +5765,8 @@
         }
 
         function populateAdminLists() {
+            const __curTab = state.activeAdminTab || "home";
+            if (__curTab === "portfolio") {
             const selType = document.getElementById("adm-pf-type")?.value || "photo";
             const selSubcat = document.getElementById("adm-pf-subcat")?.value || "";
             const allPfSorted = getSortedPortfolio();
@@ -5967,9 +5966,19 @@
                         </div>
                     </div>
                 `).join("");
+                if (pfRemaining > 0) {
+                    pfList.insertAdjacentHTML("beforeend", `<div class="col-span-full flex flex-wrap items-center justify-center gap-2.5 pt-2">
+                        <button type="button" onclick="loadMoreAdminPortfolio(24)" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">عرض 24 عنصر إضافي (${pfRemaining} متبقي)</button>
+                        <button type="button" onclick="loadMoreAdminPortfolio(9999)" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-white/20 text-cyan-200">عرض الكل (${pfSorted.length})</button>
+                    </div>`);
+                }
+            }
+
             }
 
             // Reviews Admin with Full Control
+            updatePendingReviewBadges();
+            if (__curTab === "reviews") {
             const allRevs = [...(state.data.reviews || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
             const pendingRevs = allRevs.filter((r) => r.status === "pending");
             const approvedRevs = allRevs.filter((r) => (r.status || "approved") === "approved");
@@ -5995,12 +6004,6 @@
                         </div>
                     </div>
                 `).join("");
-                if (pfRemaining > 0) {
-                    pfList.insertAdjacentHTML("beforeend", `<div class="col-span-full flex flex-wrap items-center justify-center gap-2.5 pt-2">
-                        <button type="button" onclick="loadMoreAdminPortfolio(24)" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow">عرض 24 عنصر إضافي (${pfRemaining} متبقي)</button>
-                        <button type="button" onclick="loadMoreAdminPortfolio(9999)" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-white/10 hover:bg-white/20 text-cyan-200">عرض الكل (${pfSorted.length})</button>
-                    </div>`);
-                }
             }
 
             const selRevCat = document.getElementById("adm-rev-category")?.value || "clients";
@@ -6060,6 +6063,8 @@
                     </div>
                 `).join("");
             }
+            }
+            if (__curTab === "partners") {
             const partnersSorted = getSortedPartners();
             const pList = document.getElementById("adm-partners-list");
             if (pList) {
@@ -6078,6 +6083,8 @@
                 `).join("");
             }
 
+            }
+            if (__curTab === "sections") {
             const trSorted = getSortedTrainingPlaces();
             const trList = document.getElementById("adm-training-places-list");
             if (trList) {
@@ -6129,6 +6136,8 @@
                 `).join("");
             }
 
+            }
+            if (__curTab === "aboutfaq") {
             const faqAdmList = document.getElementById("adm-faq-list");
             if (faqAdmList) {
                 const fArr = state.data.faq || [];
@@ -6145,6 +6154,9 @@
                     </div>
                 `).join("");
             }
+            }
+            updateBookingsBadge();
+            if (__curTab === "bookings") {
             const bkListEl = document.getElementById("adm-bookings-list");
             const bkCountEl = document.getElementById("adm-bookings-count");
             if (bkListEl) {
@@ -6221,6 +6233,9 @@
             }
             updateBookingsBadge();
 
+            }
+            updateContractsBadge();
+            if (__curTab === "contracts") {
             const ctListEl = document.getElementById("adm-contracts-list");
             const ctCountEl = document.getElementById("adm-contracts-count");
             if (ctListEl) {
@@ -6259,7 +6274,7 @@
                         </div>`;
                     }).join("");
             }
-            updateContractsBadge();
+            }
             const setK = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = String(v); };
             const pfFolderCounts = getPortfolioFolderCounts();
             setK("cms-kpi-portfolio", pfFolderCounts.total);
@@ -6818,6 +6833,9 @@
             window.toggleAdminMobileSidebar(false);
             const scrollEl = document.getElementById("admin-main-scroll");
             if (scrollEl) scrollEl.scrollTop = 0;
+            if (["portfolio","reviews","partners","sections","aboutfaq","bookings","contracts","pitches","callsheets","referrals","briefs","deliveries","finance","daily","storyboards","lighting","pdfdeck","episodes"].includes(tabName)) {
+                if (typeof populateAdminLists === "function") populateAdminLists();
+            }
         };
 
         window.saveGeneralFromAdmin = async () => {
