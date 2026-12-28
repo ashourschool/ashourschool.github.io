@@ -4456,6 +4456,24 @@
             return "https://placehold.co/900x600/140b24/67e8f9?text=ASHOUR+VIDEO";
         }
 
+        // === CLOUDINARY FAST CDN UPLOADER (ds6hgmry / w0f2ojgy) ===
+        const CLOUDINARY_CLOUD = "ds6hgmry";
+        const CLOUDINARY_PRESET = "w0f2ojgy";
+        async function uploadBlobToCloudinary(blobOrDataUrl, filename = "ashour.webp") {
+            const fd = new FormData();
+            fd.append("file", blobOrDataUrl, typeof blobOrDataUrl === "string" ? undefined : filename);
+            fd.append("upload_preset", CLOUDINARY_PRESET);
+            fd.append("folder", "ashour_school");
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/image/upload`, {
+                method: "POST",
+                body: fd
+            });
+            if (!res.ok) throw new Error("Cloudinary upload failed: " + res.status);
+            const json = await res.json();
+            if (!json.secure_url) throw new Error("No secure_url from Cloudinary");
+            return json.secure_url.replace("/upload/", "/upload/f_auto,q_auto/");
+        }
+
         function compressImageFile(file, maxDim = 1200, quality = 0.82) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -4475,19 +4493,14 @@
                         const supportsWebp = canvas.toDataURL("image/webp").startsWith("data:image/webp");
                         const mime = supportsWebp ? "image/webp" : "image/jpeg";
                         const ext = supportsWebp ? "webp" : "jpg";
-                        if (isFirebaseReady && storage) {
-                            canvas.toBlob(async (blob) => {
-                                try {
-                                    const fileRef = ref(storage, `uploads/img_${Date.now()}_${Math.random().toString(36).slice(2, 6)}.${ext}`);
-                                    await uploadBytes(fileRef, blob, { contentType: mime });
-                                    resolve(await getDownloadURL(fileRef));
-                                } catch (err) {
-                                    resolve(canvas.toDataURL(mime, quality));
-                                }
-                            }, mime, quality);
-                        } else {
-                            resolve(canvas.toDataURL(mime, quality));
-                        }
+                        canvas.toBlob(async (blob) => {
+                            try {
+                                const url = await uploadBlobToCloudinary(blob, `img_${Date.now()}.${ext}`);
+                                resolve(url);
+                            } catch (err) {
+                                resolve(canvas.toDataURL(mime, quality));
+                            }
+                        }, mime, quality);
                     };
                     img.onerror = reject;
                     img.src = e.target.result;
@@ -15163,58 +15176,82 @@ ${url.toString()}`;
         }
 
 
-        // === V20.5 AUTOMATIC SILENT BACKGROUND OPTIMIZER (Zero Buttons, Zero Popups) ===
+        // === V20.6 AUTOMATIC CLOUDINARY BACKGROUND MIGRATOR (Portfolio + Reviews + Partners + Training) ===
         let __autoOptRunning = false;
         let __autoOptDone = false;
 
         async function uploadDataUrlToStorage(dataUrl) {
-            const res = await fetch(dataUrl);
-            const blob = await res.blob();
-            const ext = (blob.type || "").includes("webp") ? "webp" : "jpg";
-            const fileRef = ref(storage, `uploads/opt_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`);
-            await uploadBytes(fileRef, blob, { contentType: blob.type || "image/jpeg" });
-            return await getDownloadURL(fileRef);
+            return await uploadBlobToCloudinary(dataUrl);
         }
 
         async function autoOptimizeBase64PortfolioSilent() {
             if (__autoOptRunning || __autoOptDone) return;
-            if (!isFirebaseReady || !storage || !auth?.currentUser || !hasCloudPortfolioLoaded) return;
+            if (!isFirebaseReady || !auth?.currentUser || !hasCloudPortfolioLoaded) return;
 
-            const targets = (state.data.portfolio || []).filter((it) =>
-                String(it?.url || "").startsWith("data:image/") ||
-                String(it?.coverImage || "").startsWith("data:image/") ||
-                String(it?.folderCover || "").startsWith("data:image/") ||
-                String(it?.subfolderCover || "").startsWith("data:image/")
-            );
-            if (!targets.length) { __autoOptDone = true; return; }
+            const jobs = [];
+            (state.data.portfolio || []).forEach((it) => {
+                if (["url", "coverImage", "folderCover", "subfolderCover"].some((k) => String(it?.[k] || "").startsWith("data:image/"))) {
+                    jobs.push({ col: "ashour_portfolio_items", key: "portfolio", item: it, fields: ["url", "coverImage", "folderCover", "subfolderCover"] });
+                }
+            });
+            (state.data.reviews || []).forEach((it) => {
+                if (["feedbackImage", "workPhoto", "avatar"].some((k) => String(it?.[k] || "").startsWith("data:image/"))) {
+                    jobs.push({ col: "ashour_reviews", key: "reviews", item: it, fields: ["feedbackImage", "workPhoto", "avatar"] });
+                }
+            });
+            (state.data.partners || []).forEach((it) => {
+                const hasLogo = String(it?.logo || "").startsWith("data:image/");
+                const hasPhotos = Array.isArray(it?.photos) && it.photos.some((p) => String(p || "").startsWith("data:image/"));
+                if (hasLogo || hasPhotos) {
+                    jobs.push({ col: "ashour_partners", key: "partners", item: it, fields: ["logo"], arrayField: "photos" });
+                }
+            });
+            (state.data.trainingPlaces || []).forEach((it) => {
+                const hasPhotos = Array.isArray(it?.photos) && it.photos.some((p) => String(p || "").startsWith("data:image/"));
+                if (hasPhotos) {
+                    jobs.push({ col: "ashour_training_places", key: "trainingPlaces", item: it, fields: [], arrayField: "photos" });
+                }
+            });
+
+            if (!jobs.length) { __autoOptDone = true; return; }
 
             __autoOptRunning = true;
             let done = 0;
             try {
-                // Process silently in background batches of 3 (non-blocking)
-                for (let i = 0; i < targets.length; i += 3) {
-                    const batch = targets.slice(i, i + 3);
-                    await Promise.all(batch.map(async (orig) => {
-                        const it = { ...orig };
+                for (let i = 0; i < jobs.length; i += 3) {
+                    const batch = jobs.slice(i, i + 3);
+                    await Promise.all(batch.map(async (job) => {
+                        const it = { ...job.item };
                         let changed = false;
-                        for (const field of ["url", "coverImage", "folderCover", "subfolderCover"]) {
+                        for (const field of job.fields) {
                             if (String(it[field] || "").startsWith("data:image/")) {
                                 it[field] = await uploadDataUrlToStorage(it[field]);
                                 changed = true;
                             }
                         }
+                        if (job.arrayField && Array.isArray(it[job.arrayField])) {
+                            const newArr = [...it[job.arrayField]];
+                            for (let k = 0; k < newArr.length; k++) {
+                                if (String(newArr[k] || "").startsWith("data:image/")) {
+                                    newArr[k] = await uploadDataUrlToStorage(newArr[k]);
+                                    changed = true;
+                                }
+                            }
+                            it[job.arrayField] = newArr;
+                        }
                         if (changed) {
-                            await saveCollectionDoc("ashour_portfolio_items", "portfolio", it, true);
+                            await saveCollectionDoc(job.col, job.key, it, true);
                             done++;
                         }
                     }));
+                    updateCmsCacheHealth();
                 }
                 __autoOptDone = true;
                 if (done > 0) {
-                    showToast(`✅ تم تسريع المعرض تلقائياً (${done} صورة) — التحميل الآن فوري`);
+                    showToast(`🚀 تم نقل وتسريع ${done} عنصر على Cloudinary بنجاح — الموقع الآن صاروخ!`);
                 }
             } catch (err) {
-                console.warn("Silent background optimization paused:", err?.message || err);
+                console.warn("Cloudinary background optimization paused:", err?.message || err);
             } finally {
                 __autoOptRunning = false;
             }
