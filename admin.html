@@ -12686,14 +12686,34 @@ ${url.toString()}`;
 
         function renderOrderNumberInput(kind, key, currentPos, total, extra = "") {
             const safeTotal = Math.max(1, Number(total) || 1);
-            return `<div class="inline-flex items-center gap-1 px-2 py-1 rounded-xl bg-black/45 border border-cyan-400/35 shrink-0" title="اكتب رقم الترتيب (1 - ${safeTotal}) واضغط Enter">
-                <span class="text-[10px] font-black text-cyan-300">#</span>
-                <input type="number" min="1" max="${safeTotal}" value="${currentPos}"
+            const cur = Number(currentPos) || 1;
+            return `<div class="inline-flex items-center gap-0.5 px-1.5 py-1 rounded-xl bg-black/55 border border-cyan-400/40 shrink-0" onclick="event.stopPropagation()" title="اكتب رقم الترتيب (1 - ${safeTotal}) واضغط Enter">
+                <button type="button" onclick="setItemOrderPosition('${kind}', '${key}', ${Math.max(1, cur - 1)}, '${extra}')" ${cur <= 1 ? "disabled" : ""} class="w-5 h-5 rounded-md bg-white/10 hover:bg-cyan-500/30 disabled:opacity-30 text-[10px] font-black text-cyan-200 flex items-center justify-center">▲</button>
+                <span class="text-[10px] font-black text-cyan-300 mr-0.5">#</span>
+                <input type="number" min="1" max="${safeTotal}" value="${cur}"
+                    data-order-kind="${kind}" data-order-key="${key}" data-order-extra="${extra}"
                     onchange="setItemOrderPosition('${kind}', '${key}', this.value, '${extra}')"
-                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); this.blur(); }"
-                    onclick="event.stopPropagation()"
-                    class="w-10 bg-transparent text-center text-xs font-black text-white focus:outline-none" dir="ltr" />
+                    onkeydown="if(event.key==='Enter'){ event.preventDefault(); setItemOrderPosition('${kind}', '${key}', this.value, '${extra}'); }"
+                    class="w-11 bg-white/5 rounded text-center text-xs font-black text-white focus:outline-none focus:ring-1 focus:ring-cyan-400" dir="ltr" />
+                <button type="button" onclick="setItemOrderPosition('${kind}', '${key}', ${Math.min(safeTotal, cur + 1)}, '${extra}')" ${cur >= safeTotal ? "disabled" : ""} class="w-5 h-5 rounded-md bg-white/10 hover:bg-cyan-500/30 disabled:opacity-30 text-[10px] font-black text-cyan-200 flex items-center justify-center">▼</button>
             </div>`;
+        }
+
+                async function batchSavePortfolioOrders(orderedItems) {
+            const base = Date.now();
+            const updated = orderedItems.map((item, idx) => ({ ...item, order: base - idx * 100 }));
+            const orderMap = new Map(updated.map((it) => [it.id, it.order]));
+            state.data.portfolio = (state.data.portfolio || []).map((it) =>
+                orderMap.has(it.id) ? { ...it, order: orderMap.get(it.id) } : it
+            );
+            safeCacheSave(state.data);
+            for (let i = 0; i < updated.length; i += 15) {
+                await Promise.all(
+                    updated.slice(i, i + 15).map((item) =>
+                        saveCollectionDoc("ashour_portfolio_items", "portfolio", item, true)
+                    )
+                );
+            }
         }
 
         window.setItemOrderPosition = async (kind, key, rawPos, extra = "") => {
@@ -12709,12 +12729,7 @@ ${url.toString()}`;
                 if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
-                const base = Date.now();
-                for (let i = 0; i < list.length; i += 10) {
-                    await Promise.all(list.slice(i, i + 10).map((item, j) =>
-                        saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...item, order: base - (i + j) * 100 }, true)
-                    ));
-                }
+                await batchSavePortfolioOrders(list);
                 showToast(`تم نقل العنصر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12727,14 +12742,9 @@ ${url.toString()}`;
                 if (isNaN(curIdx) || curIdx < 0 || curIdx >= folders.length || curIdx === newIdx) return populateAdminLists();
                 const [movedF] = folders.splice(curIdx, 1);
                 folders.splice(newIdx, 0, movedF);
-                const base = Date.now();
-                let step = 0;
-                for (const f of folders) {
-                    for (const it of f.items) {
-                        await saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...it, order: base - step * 100 }, true);
-                        step++;
-                    }
-                }
+                const flat = [];
+                folders.forEach((f) => (f.items || []).forEach((it) => flat.push(it)));
+                await batchSavePortfolioOrders(flat);
                 showToast(`تم نقل الفولدر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12750,30 +12760,23 @@ ${url.toString()}`;
                 if (isNaN(curIdx) || curIdx < 0 || curIdx >= sfs.length || curIdx === newIdx) return populateAdminLists();
                 const [movedSf] = sfs.splice(curIdx, 1);
                 sfs.splice(newIdx, 0, movedSf);
-                const base = Date.now();
-                let step = 0;
-                for (const sf of sfs) {
-                    for (const it of sf.items) {
-                        await saveCollectionDoc("ashour_portfolio_items", "portfolio", { ...it, order: base - step * 100 }, true);
-                        step++;
-                    }
-                }
+                const flat = [];
+                sfs.forEach((sf) => (sf.items || []).forEach((it) => flat.push(it)));
+                await batchSavePortfolioOrders(flat);
                 showToast(`تم نقل الساب فولدر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
             }
 
             if (kind === "reviews") {
-                const list = [...(state._adminDisplayedRevs || [])];
+                const list = [...getSortedApprovedReviews()];
                 const curIdx = list.findIndex((x) => x.id === key);
                 const newIdx = clampIdx(list.length);
                 if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
                 const base = Date.now();
-                for (let i = 0; i < list.length; i++) {
-                    await saveCollectionDoc("ashour_reviews", "reviews", { ...list[i], order: base - i * 100 }, true);
-                }
+                await Promise.all(list.map((rev, idx) => saveCollectionDoc("ashour_reviews", "reviews", { ...rev, order: base - idx * 100 }, true)));
                 showToast(`تم نقل الفيدباك للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12787,10 +12790,8 @@ ${url.toString()}`;
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
                 const base = Date.now();
-                for (let i = 0; i < list.length; i++) {
-                    await saveCollectionDoc("ashour_partners", "partners", { ...list[i], order: base - i * 100 }, true);
-                }
-                showToast(`تم نقل شريك النجاح للترتيب #${newIdx + 1} ✓`);
+                await Promise.all(list.map((p, idx) => saveCollectionDoc("ashour_partners", "partners", { ...p, order: base - idx * 100 }, true)));
+                showToast(`تم نقل الشريك للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
             }
@@ -12803,9 +12804,7 @@ ${url.toString()}`;
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
                 const base = Date.now();
-                for (let i = 0; i < list.length; i++) {
-                    await saveCollectionDoc("ashour_training_places", "trainingPlaces", { ...list[i], order: base - i * 100 }, true);
-                }
+                await Promise.all(list.map((t, idx) => saveCollectionDoc("ashour_training_places", "trainingPlaces", { ...t, order: base - idx * 100 }, true)));
                 showToast(`تم نقل مكان التدريب للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12815,18 +12814,18 @@ ${url.toString()}`;
                 const list = [...getSortedEpisodes()];
                 const curIdx = list.findIndex((x) => x.id === key);
                 const newIdx = clampIdx(list.length);
-                if (curIdx < 0 || curIdx === newIdx) return window.renderAdminEpisodesList();
+                if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
                 const base = Date.now();
-                state.data.episodes = list.map((ep, i) => ({ ...ep, order: base - i * 100 }));
+                state.data.episodes = list.map((ep, idx) => ({ ...ep, order: base - idx * 100 }));
                 await persistSiteConfig(true);
                 showToast(`تم نقل الحلقة للترتيب #${newIdx + 1} ✓`);
-                window.renderAdminEpisodesList();
+                populateAdminLists();
                 return;
             }
 
-            if (kind === "config") {
+            if (kind === "config" && extra) {
                 const arr = [...(state.data[extra] || [])];
                 const curIdx = parseInt(key, 10);
                 const newIdx = clampIdx(arr.length);
@@ -12835,32 +12834,10 @@ ${url.toString()}`;
                 arr.splice(newIdx, 0, moved);
                 state.data[extra] = arr;
                 await persistSiteConfig(true);
-                showToast(`تم التحديث للترتيب #${newIdx + 1} ✓`);
-                populateAdminLists();
-                return;
-            }
-
-            if (kind === "innerMedia") {
-                if (!activeReorderTarget) return;
-                const { kind: entKind, id } = activeReorderTarget;
-                const colName = entKind === "partner" ? "ashour_partners" : "ashour_training_places";
-                const stateKey = entKind === "partner" ? "partners" : "trainingPlaces";
-                const entity = (state.data[stateKey] || []).find((x) => x.id === id);
-                if (!entity) return;
-                const arr = [...(entity[extra] || [])];
-                const curIdx = parseInt(key, 10);
-                const newIdx = clampIdx(arr.length);
-                if (isNaN(curIdx) || curIdx < 0 || curIdx >= arr.length || curIdx === newIdx) return renderMediaReorderModalBody();
-                const [moved] = arr.splice(curIdx, 1);
-                arr.splice(newIdx, 0, moved);
-                await saveCollectionDoc(colName, stateKey, { ...entity, [extra]: arr }, true);
-                showToast(`تم التحديث للترتيب #${newIdx + 1} ✓`);
-                renderMediaReorderModalBody();
+                showToast(`تم تحديث الترتيب إلى #${newIdx + 1} ✓`);
                 populateAdminLists();
             }
         };
-
-
         // =========================================================
         // UNIVERSAL BRANDED PDF EXPORT ENGINE (CLIENTS, SALES, PRODUCTION & TRAINING)
         // =========================================================
