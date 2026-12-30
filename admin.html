@@ -12699,21 +12699,44 @@ ${url.toString()}`;
             </div>`;
         }
 
-                async function batchSavePortfolioOrders(orderedItems) {
+                let __pfOrderSyncTimer = null;
+        let __pfOrderPendingMap = new Map();
+
+        function schedulePortfolioOrderSync() {
+            clearTimeout(__pfOrderSyncTimer);
+            __pfOrderSyncTimer = setTimeout(async () => {
+                const itemsToSync = Array.from(__pfOrderPendingMap.values());
+                __pfOrderPendingMap.clear();
+                if (!itemsToSync.length) return;
+                try {
+                    for (let i = 0; i < itemsToSync.length; i += 20) {
+                        await Promise.all(
+                            itemsToSync.slice(i, i + 20).map((item) =>
+                                saveCollectionDoc("ashour_portfolio_items", "portfolio", item, true)
+                            )
+                        );
+                    }
+                    showToast("تم حفظ الترتيب على Firebase ✓");
+                } catch (err) {
+                    console.warn("Background order sync error:", err);
+                }
+            }, 650);
+        }
+
+        function batchSavePortfolioOrders(orderedItems) {
             const base = Date.now();
-            const updated = orderedItems.map((item, idx) => ({ ...item, order: base - idx * 100 }));
-            const orderMap = new Map(updated.map((it) => [it.id, it.order]));
+            const orderMap = new Map();
+            orderedItems.forEach((item, idx) => {
+                const newOrder = base - idx * 100;
+                const updatedItem = { ...item, order: newOrder };
+                orderMap.set(item.id, newOrder);
+                __pfOrderPendingMap.set(item.id, updatedItem);
+            });
             state.data.portfolio = (state.data.portfolio || []).map((it) =>
                 orderMap.has(it.id) ? { ...it, order: orderMap.get(it.id) } : it
             );
             safeCacheSave(state.data);
-            for (let i = 0; i < updated.length; i += 15) {
-                await Promise.all(
-                    updated.slice(i, i + 15).map((item) =>
-                        saveCollectionDoc("ashour_portfolio_items", "portfolio", item, true)
-                    )
-                );
-            }
+            schedulePortfolioOrderSync();
         }
 
         window.setItemOrderPosition = async (kind, key, rawPos, extra = "") => {
@@ -12729,7 +12752,7 @@ ${url.toString()}`;
                 if (curIdx < 0 || curIdx === newIdx) return populateAdminLists();
                 const [moved] = list.splice(curIdx, 1);
                 list.splice(newIdx, 0, moved);
-                await batchSavePortfolioOrders(list);
+                batchSavePortfolioOrders(list);
                 showToast(`تم نقل العنصر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12744,7 +12767,7 @@ ${url.toString()}`;
                 folders.splice(newIdx, 0, movedF);
                 const flat = [];
                 folders.forEach((f) => (f.items || []).forEach((it) => flat.push(it)));
-                await batchSavePortfolioOrders(flat);
+                batchSavePortfolioOrders(flat);
                 showToast(`تم نقل الفولدر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
@@ -12762,7 +12785,7 @@ ${url.toString()}`;
                 sfs.splice(newIdx, 0, movedSf);
                 const flat = [];
                 sfs.forEach((sf) => (sf.items || []).forEach((it) => flat.push(it)));
-                await batchSavePortfolioOrders(flat);
+                batchSavePortfolioOrders(flat);
                 showToast(`تم نقل الساب فولدر للترتيب #${newIdx + 1} ✓`);
                 populateAdminLists();
                 return;
