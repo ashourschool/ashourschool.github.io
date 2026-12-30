@@ -1663,10 +1663,10 @@
                 padding: 1rem !important;
                 border-radius: 1.25rem !important;
             }
-            /* Egypt Map SVG fit */
-            #egypt-shoot-map-block .glass-panel {
-                padding: 0.9rem !important;
-                min-height: 260px !important;
+            /* Egypt Map SVG container fit (only the SVG box, NOT the pills!) */
+            #egypt-shoot-map-block > div:last-child > div:first-child {
+                padding: 0.85rem !important;
+                min-height: 240px !important;
             }
             /* All full-screen & overlay modals mobile padding */
             #partner-detail-modal, #digital-card-modal, #smart-search-modal,
@@ -2357,7 +2357,7 @@
                         <div class="lg:col-span-7">
                             <div id="cinema-compare-box" class="cinema-compare-wrap relative aspect-video rounded-3xl border border-cyan-400/35 shadow-2xl bg-black">
                                 <img id="wcm-after-img" src="https://placehold.co/960x540/20053b/67e8f9?text=ASHOUR+4K+CINEMA" alt="Cinema Production" class="w-full h-full object-cover cinema-compare-grade-filter block" />
-                                <span class="keep-dark-surface absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-ashour-600/90 border border-white/25 text-[11px] font-black text-white">🎬 إنتاج سينمائي 4K</span>
+                                
                                 <div id="wcm-before-layer" class="cinema-compare-before" style="clip-path: inset(0 0 0 50%);">
                                     <img id="wcm-before-img" src="https://placehold.co/960x540/20053b/67e8f9?text=ASHOUR+4K+CINEMA" alt="Normal Phone Capture" class="w-full h-full object-cover cinema-compare-raw-filter block" />
                                     <span class="keep-dark-surface absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-black/75 border border-white/20 text-[11px] font-black text-slate-200">📱 تصوير عادي (بدون إضاءة وتلوين)</span>
@@ -7662,7 +7662,7 @@ ${url.toString()}`;
             // 2. Shrinking Header on Scroll + Auto-close Mobile Menu on scroll
             const hdr = document.querySelector("header");
             window.addEventListener("scroll", () => {
-                if (hdr) hdr.classList.toggle("header-scrolled", window.scrollY > 60);
+                if (hdr && window.innerWidth >= 640) hdr.classList.toggle("header-scrolled", window.scrollY > 60);
                 const mobMenu = document.getElementById("mobile-nav-menu");
                 if (mobMenu && !mobMenu.classList.contains("hidden")) mobMenu.classList.add("hidden");
             }, { passive: true });
@@ -11967,35 +11967,46 @@ ${url.toString()}`;
 <!-- === MOBILE PRO PATCH (V22 — Mobile Only) === -->
 <style>
 @media (max-width: 639px) {
-    /* 1. تثبيت التايتل بار العلوي ومنع الاهتزاز والـ Lag أثناء السكرول */
+    /* 1. تثبيت التايتل بار العلوي بشكل Fixed حقيقي لمنع أي اهتزاز أو Lag أثناء السكرول */
+    #main-site-wrapper {
+        padding-top: 4.5rem !important;
+    }
     header,
     header.header-scrolled {
-        position: sticky !important;
+        position: fixed !important;
         top: 0 !important;
         left: 0 !important;
         right: 0 !important;
-        z-index: 45 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        z-index: 50 !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
-        background: rgba(7, 5, 14, 0.98) !important;
-        border-bottom: 1px solid rgba(150, 56, 255, 0.22) !important;
-        box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.75) !important;
+        background: #07050e !important;
+        border-bottom: 1px solid rgba(150, 56, 255, 0.25) !important;
+        box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.8) !important;
         transition: none !important;
-        transform: translate3d(0, 0, 0) !important;
-        -webkit-transform: translate3d(0, 0, 0) !important;
-        backface-visibility: hidden !important;
-        -webkit-backface-visibility: hidden !important;
-        will-change: transform;
+        transform: none !important;
+        -webkit-transform: none !important;
+        will-change: auto !important;
     }
     html:not(.dark) header,
     html:not(.dark) header.header-scrolled {
-        background: rgba(255, 255, 255, 0.98) !important;
+        background: #ffffff !important;
         border-bottom: 1px solid rgba(105, 25, 176, 0.16) !important;
     }
     header > div:first-child,
     header.header-scrolled > div:first-child {
         height: 4.5rem !important;
         transition: none !important;
+    }
+    #mobile-nav-menu {
+        max-height: calc(100dvh - 4.5rem) !important;
+        overflow-y: auto !important;
+        background: #0b0716 !important;
+    }
+    html:not(.dark) #mobile-nav-menu {
+        background: #ffffff !important;
     }
 
     /* 2. ضبط مقاسات الكلام والهوامش على الموبايل لمنع تآكل أو قص النص */
@@ -12043,22 +12054,38 @@ ${url.toString()}`;
         flex-wrap: wrap !important;
     }
 
-    /* 4. خريطة المحافظات: أزرار صغيرة منظمة جنب بعض + التفاصيل تحتها + الخريطة أسفلهم */
+    /* 4. خريطة المحافظات: أزرار صغيرة منظمة جنب بعض + التفاصيل تحتها مباشرة + الخريطة أسفلهم */
+    #egypt-shoot-map-block {
+        padding-top: 1.25rem !important;
+    }
+    #egypt-shoot-map-block > div:first-child {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 0.85rem !important;
+    }
     #egypt-map-pills {
         display: flex !important;
         flex-wrap: wrap !important;
         justify-content: center !important;
-        gap: 0.35rem !important;
+        align-items: center !important;
+        gap: 0.4rem !important;
         width: 100% !important;
+        padding: 0.25rem 0 !important;
     }
-    #egypt-map-pills button {
+    #egypt-map-pills button,
+    #egypt-map-pills button.glass-panel {
+        min-height: 0 !important;
+        height: auto !important;
         width: auto !important;
         flex: 0 0 auto !important;
-        padding: 0.35rem 0.65rem !important;
+        padding: 0.38rem 0.75rem !important;
         font-size: 11px !important;
-        line-height: 1.25 !important;
-        border-radius: 0.75rem !important;
+        font-weight: 800 !important;
+        line-height: 1.3 !important;
+        border-radius: 9999px !important;
         white-space: nowrap !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
     }
     #egypt-shoot-map-block > div:last-child {
         display: flex !important;
@@ -12066,12 +12093,22 @@ ${url.toString()}`;
         gap: 0.9rem !important;
     }
     #egypt-map-detail-card {
+        min-height: 0 !important;
+        height: auto !important;
         padding: 1rem !important;
         width: 100% !important;
         min-width: 0 !important;
+        border-radius: 1.25rem !important;
+    }
+    #egypt-shoot-map-block > div:last-child > div:first-child {
+        min-height: 240px !important;
+        padding: 0.85rem !important;
+        border-radius: 1.25rem !important;
     }
     #egypt-shoot-map-block #egypt-svg-map {
-        max-width: 290px !important;
+        max-width: 280px !important;
+        width: 100% !important;
+        height: auto !important;
     }
 
     /* 5. المعدات: 3 تحت بعض بعرض الشاشة بدون قص كلام + عرض المزيد في مكانه */
