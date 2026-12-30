@@ -1422,8 +1422,8 @@
                     <button type="button" onclick="switchAdminTab('analytics')" data-admintab="analytics" title="التحليلات وفحص الصور" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
                         <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">التحليلات وفحص الصور</span>
                     </button>
-                    <button type="button" onclick="switchAdminTab('aikb')" data-admintab="aikb" title="تدريب المساعد وتليجرام" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
-                        <i data-lucide="bot" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">المساعد الذكي وتليجرام</span>
+                    <button type="button" onclick="switchAdminTab('aikb')" data-admintab="aikb" title="المساعد الذكي وبوتات واتساب" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
+                        <i data-lucide="bot" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">المساعد الذكي وبوتات واتساب</span>
                     </button>
                     <button type="button" onclick="switchAdminTab('archive')" data-admintab="archive" title="الأرشيف وسلة المهملات" class="admin-tab-btn w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-extrabold text-slate-300 hover:bg-white/5 transition-all">
                         <i data-lucide="archive" class="w-4 h-4 shrink-0"></i><span class="sb-label truncate">الأرشيف والسلة (30 يوم)</span>
@@ -3302,19 +3302,25 @@
                     <div id="adm-ai-test-output" class="hidden p-3 rounded-xl bg-white/5 border border-cyan-400/30 text-xs text-slate-100 leading-relaxed whitespace-pre-line"></div>
                 </div>
 
-                <!-- 5. Secure Telegram Webhook Proxy -->
+                <!-- 5. WhatsApp Bots Settings (Bot 1: Updates Webhook + Bot 2: Client Auto-Reply Number) -->
                 <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-emerald-400/35 space-y-4">
                     <div>
-                        <h2 class="text-base sm:text-lg font-black text-emerald-300">📲 إشعارات تليجرام الآمنة (Secure Webhook Proxy)</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">حفاظاً على أمان حسابك، لا يُحفظ توكن البوت الخام في ملف الموقع العام أبداً. الصق رابط Webhook آمن (Cloudflare Worker أو Make.com) لاستلام إشعارات الحجز والفيدباك فورياً.</p>
+                        <h2 class="text-base sm:text-lg font-black text-emerald-300">📲 إعدادات بوتات واتساب (التحديثات + الرد الآلي)</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">اربط بوت التحديثات لاستلام إشعارات الحجز والفيدباك على واتساب، وحدد الرقم التاني الخاص ببوت الرد الآلي للعملاء.</p>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-400 mb-1">رابط الـ Webhook الآمن (HTTPS)</label>
-                        <input id="adm-tg-proxy" type="url" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-white/15 text-xs font-mono" placeholder="https://your-worker.workers.dev/notify" />
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold text-emerald-300 mb-1">1️⃣ بوت التحديثات (رابط WhatsApp Webhook — Make / CallMeBot)</label>
+                            <input id="adm-tg-proxy" type="url" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-emerald-400/30 text-xs font-mono" placeholder="https://hook.eu2.make.com/..." />
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-cyan-300 mb-1">2️⃣ رقم بوت الرد الآلي للعملاء على واتساب (الرقم التاني بصيغة 2010...)</label>
+                            <input id="adm-wa-bot-number" type="text" dir="ltr" class="w-full px-3.5 py-2.5 rounded-xl bg-black/30 border border-cyan-400/30 text-xs font-mono" placeholder="2010XXXXXXXX" />
+                        </div>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="saveTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ الرابط الآمن ✓</button>
-                        <button type="button" onclick="testTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white">إرسال إشعار تجريبي 📲</button>
+                        <button type="button" onclick="saveTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white">حفظ إعدادات بوتات واتساب ✓</button>
+                        <button type="button" onclick="testTelegramConfigFromAdmin()" class="px-5 py-2.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white">إرسال إشعار تجريبي لواتساب 📲</button>
                     </div>
                 </div>
             </div>
@@ -7006,7 +7012,7 @@
             calendar: "التقويم الشهري المرئي",
             clients: "دليل ملفات العملاء الموحّدة",
             analytics: "التحليلات السريعة وفاحص الصور",
-            aikb: "تدريب المساعد الذكي وإشعارات تليجرام",
+            aikb: "المساعد الذكي وبوتات واتساب",
             archive: "الأرشيف وسلة المهملات (30 يوم)",
             general: "الإعدادات والتواصل والهيرو",
             portfolio: "معرض الأعمال (صور وفيديو)",
@@ -13829,7 +13835,7 @@ ${url.toString()}`;
                     { ok: state.data.whatsapp && state.data.whatsapp !== "201000000000", lbl: "رقم الواتساب الحقيقي مضبوط في الإعدادات" },
                     { ok: Boolean(state.data.showreelUrl && state.data.showreelUrl.length > 10), lbl: "رابط الشوريل مضاف ويعمل" },
                     { ok: (state.data.portfolio || []).every((p) => Boolean(getItemCover(p))), lbl: "كل أعمال المعرض لها صورة غلاف" },
-                    { ok: Boolean(tg.token && tg.chatId), lbl: "إشعارات تليجرام الفورية مفعّلة" },
+                    { ok: Boolean((state.data.telegramProxyUrl || "").trim()), lbl: "إشعارات بوت واتساب للتحديثات مفعّلة" },
                     { ok: (state.data.reviews || []).filter((r) => r.status === "pending").length === 0, lbl: "لا يوجد فيدباك منتظر المراجعة" }
                 ];
                 hBox.innerHTML = checks.map((c) => `<div class="flex items-center gap-2 p-2 rounded-xl bg-white/5"><span>${c.ok ? "✅" : "⚠️"}</span><span class="${c.ok ? "text-slate-200" : "text-amber-300 font-bold"}">${c.lbl}</span></div>`).join("");
@@ -14509,22 +14515,25 @@ ${url.toString()}`;
         window.addEventListener("error", (ev) => console.warn("ASHOUR CMS Guard:", ev?.message || ev));
         window.addEventListener("unhandledrejection", (ev) => console.warn("ASHOUR CMS Async Guard:", ev?.reason?.message || ev?.reason));
 
-        // 1. Safe Telegram Webhook Proxy (Zero raw tokens in public DB)
+        // 1. WhatsApp Bots Config (Updates Webhook + Auto-Reply Client Bot Number)
         window.saveTelegramConfigFromAdmin = async () => {
             state.data.telegramProxyUrl = (document.getElementById("adm-tg-proxy")?.value || "").trim();
+            state.data.waBotNumber = (document.getElementById("adm-wa-bot-number")?.value || "").replace(/[^0-9]/g, "");
             delete state.data.telegramConfig;
             await persistSiteConfig(false);
             renderAdminHomeTab();
+            showToast("تم حفظ إعدادات بوتات واتساب بنجاح ✓");
         };
         window.testTelegramConfigFromAdmin = async () => {
             await window.saveTelegramConfigFromAdmin();
             const url = (state.data.telegramProxyUrl || "").trim();
-            if (!url || !/^https:\/\//i.test(url)) return showToast("أدخل رابط Webhook آمن يبدأ بـ https:// أولاً");
+            if (!url || !/^https:\/\//i.test(url)) return showToast("أدخل رابط WhatsApp Webhook يبدأ بـ https:// أولاً");
+            const msg = "🎬 ASHOUR SCHOOL — تجربة إشعار بوت التحديثات على واتساب بنجاح ✅";
             fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ text: "🎬 ASHOUR SCHOOL — تجربة إشعار آمن بنجاح ✅" })
-            }).then((r) => showToast(r.ok ? "تم إرسال الإشعار التجريبي بنجاح 📲" : "تأكد من إعداد رابط الـ Webhook"))
+                body: JSON.stringify({ text: msg, message: msg, channel: "whatsapp", source: "ASHOUR_SCHOOL_ADMIN" })
+            }).then((r) => showToast(r.ok ? "تم إرسال الإشعار التجريبي لواتساب بنجاح 📲" : "تأكد من إعداد رابط الـ Webhook"))
               .catch(() => showToast("تعذر الاتصال برابط الـ Webhook"));
         };
 
@@ -14536,6 +14545,7 @@ ${url.toString()}`;
             setV("adm-wcm-before-url", state.data.wcmBeforeImg || "");
             setV("adm-wcm-after-url", state.data.wcmAfterImg || "");
             setV("adm-tg-proxy", state.data.telegramProxyUrl || "");
+            setV("adm-wa-bot-number", state.data.waBotNumber || "");
         };
         const __origSaveGenV19 = window.saveGeneralFromAdmin;
         window.saveGeneralFromAdmin = async () => {
@@ -15328,6 +15338,7 @@ ${url.toString()}`;
             setV("adm-ai-kb-welcome-en", cfg.welcomeEn || "Welcome to ASHOUR SCHOOL 👋 Ask me about pricing, portfolio works, availability, or training!");
             setV("adm-ai-fallback", cfg.fallbackReply || "سؤال ممتاز! عشان أديك أدق تفاصيل لمشروعك، اضغط على زرار واتساب أو املا فورم الحجز وهيتواصل معاك فريق ASHOUR SCHOOL فوراً.");
             setV("adm-tg-proxy", state.data.telegramProxyUrl || "");
+            setV("adm-wa-bot-number", state.data.waBotNumber || "");
 
             // Render 5 editable core replies
             const coreBox = document.getElementById("adm-ai-core-replies-list");
