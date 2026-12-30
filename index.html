@@ -2903,18 +2903,27 @@
     </div>
 
     
-    <!-- Clean Fullscreen Photo Viewer (Image + Next/Prev ONLY) -->
-    <div id="clean-fullscreen-viewer" class="hidden fixed inset-0 z-[160] bg-black/98 flex items-center justify-center p-2 sm:p-4 select-none" onclick="if(event.target===this) closeCleanFullscreenViewer()">
-        <button type="button" onclick="closeCleanFullscreenViewer()" aria-label="إغلاق" class="fixed top-4 left-4 z-[165] p-3 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
+    <!-- Clean Fullscreen Photo Viewer (Image + Next/Prev ONLY — Mobile & Desktop) -->
+    <div id="clean-fullscreen-viewer" class="hidden fixed inset-0 z-[160] bg-black/98 flex flex-col items-center justify-center p-2 sm:p-4 select-none" onclick="if(event.target===this) closeCleanFullscreenViewer()" ontouchstart="window.__cfvTouchX=event.touches[0].clientX" ontouchend="if(window.__cfvTouchX!==undefined){const dx=event.changedTouches[0].clientX-window.__cfvTouchX; if(Math.abs(dx)>45) stepCleanFullscreenViewer(dx>0?-1:1); window.__cfvTouchX=undefined;}">
+        <button type="button" onclick="closeCleanFullscreenViewer()" aria-label="إغلاق" class="fixed top-4 left-4 z-[165] p-3 rounded-full bg-black/70 border border-white/25 hover:bg-white/25 text-white backdrop-blur-md shadow-xl transition-all">
             <i data-lucide="x" class="w-6 h-6"></i>
         </button>
-        <button type="button" onclick="stepCleanFullscreenViewer(-1)" aria-label="السابق" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[165] p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
-            <i data-lucide="chevron-right" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        <button type="button" onclick="stepCleanFullscreenViewer(-1)" aria-label="السابق" class="hidden sm:flex fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-[165] p-3.5 rounded-full bg-black/70 border border-white/25 hover:bg-white/25 text-white backdrop-blur-md shadow-xl transition-all">
+            <i data-lucide="chevron-right" class="w-7 h-7"></i>
         </button>
-        <img id="clean-fullscreen-img" src="" alt="" class="max-w-[96vw] max-h-[94vh] object-contain rounded-lg shadow-2xl" />
-        <button type="button" onclick="stepCleanFullscreenViewer(1)" aria-label="التالي" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[165] p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
-            <i data-lucide="chevron-left" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        <img id="clean-fullscreen-img" src="" alt="" class="max-w-[96vw] max-h-[82vh] sm:max-h-[92vh] object-contain rounded-lg shadow-2xl" />
+        <button type="button" onclick="stepCleanFullscreenViewer(1)" aria-label="التالي" class="hidden sm:flex fixed left-4 sm:left-6 top-1/2 -translate-y-1/2 z-[165] p-3.5 rounded-full bg-black/70 border border-white/25 hover:bg-white/25 text-white backdrop-blur-md shadow-xl transition-all">
+            <i data-lucide="chevron-left" class="w-7 h-7"></i>
         </button>
+        <!-- Always-visible Mobile Bottom Next/Prev Controls -->
+        <div class="sm:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[165] flex items-center gap-4 px-4 py-2 rounded-full bg-black/75 border border-white/25 backdrop-blur-md shadow-2xl">
+            <button type="button" onclick="stepCleanFullscreenViewer(-1)" class="px-4 py-2 rounded-full bg-white/10 active:bg-white/25 text-white text-xs font-black flex items-center gap-1">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i><span>السابق</span>
+            </button>
+            <button type="button" onclick="stepCleanFullscreenViewer(1)" class="px-4 py-2 rounded-full bg-white/10 active:bg-white/25 text-white text-xs font-black flex items-center gap-1">
+                <span>التالي</span><i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+        </div>
     </div>
 
     <!-- Digital Business Card & QR Modal (?card=1) -->
@@ -3878,7 +3887,7 @@
         function renderAllLogos() {
             const isDark = document.documentElement.classList.contains("dark");
             const colorClass = isDark ? "text-white" : "text-[#6919b0]";
-            const customUrl = state.data.customLogoUrl || "";
+            const customUrl = ""; // Force crisp full-size original SVG logo (ignore padded customLogoUrl)
             [
                 { id: "main-navbar-logo", size: "h-12 sm:h-16 lg:h-[72px] xl:h-[78px]" },
                 { id: "footer-logo", size: "h-11 sm:h-12" },
