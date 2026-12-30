@@ -11246,10 +11246,11 @@ ${url.toString()}`;
             try {
                 const proxyUrl = (state.data.telegramProxyUrl || "").trim();
                 if (!proxyUrl || !/^https:\/\//i.test(proxyUrl)) return;
+                const fullMsg = `🎬 ASHOUR SCHOOL\n${message}`;
                 fetch(proxyUrl, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ text: `🎬 ASHOUR SCHOOL\n${message}` })
+                    body: JSON.stringify({ text: fullMsg, message: fullMsg, channel: "whatsapp", source: "ASHOUR_SCHOOL_WEB" })
                 }).catch(() => {});
             } catch {}
         }
@@ -11700,6 +11701,11 @@ ${url.toString()}`;
             if (qBox) {
                 const items = getResolvedAiQuickReplies().filter((r) => r.enabled !== false);
                 qBox.innerHTML = items.map((r) => `<button type="button" onclick="askAshourAiQuick('${escHtml(String(r.prompt || r.label || "").replace(/'/g, ""))}')" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-[10px] font-bold text-cyan-200 transition-colors">${escHtml(r.label)}</button>`).join("");
+                const waBotNum = String(state.data.waBotNumber || state.data.whatsapp || "201000000000").replace(/[^0-9]/g, "");
+                if (waBotNum) {
+                    const waLabel = isAr ? "💬 بوت الرد الآلي (واتساب)" : "💬 WhatsApp Auto-Reply Bot";
+                    qBox.innerHTML += `<a href="https://wa.me/${waBotNum}?text=${encodeURIComponent(isAr ? "أهلاً، عايز أستفسر عن خدمات ASHOUR SCHOOL" : "Hello, I want to inquire about ASHOUR SCHOOL")}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-emerald-600/80 hover:bg-emerald-500 text-white text-[10px] font-black transition-all">${waLabel}</a>`;
+                }
             }
         }
         let __aiGreeted = false;
