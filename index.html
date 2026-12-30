@@ -1298,6 +1298,114 @@
             background: rgba(255, 255, 255, 0.95) !important;
         }
 
+    
+        /* === V20.9 MOBILE RESPONSIVE FIT + CRISP LARGE LOGO FIX === */
+        html, body {
+            max-width: 100%;
+            overflow-x: clip !important;
+        }
+        #main-site-wrapper {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: clip;
+        }
+        header > div:first-child,
+        header.header-scrolled > div:first-child {
+            height: 4.5rem !important;
+            padding-inline: 0.75rem !important;
+            max-width: 100%;
+        }
+        @media (min-width: 640px) {
+            header > div:first-child,
+            header.header-scrolled > div:first-child {
+                height: 5.5rem !important;
+                padding-inline: 1.5rem !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            header > div:first-child,
+            header.header-scrolled > div:first-child {
+                height: 6.25rem !important;
+            }
+        }
+        /* Guaranteed Large & Crisp ASHOUR Logo (Explicit SVG Width+Height so iOS/Android never shrinks it) */
+        #main-navbar-logo {
+            display: inline-flex !important;
+            align-items: center !important;
+            flex-shrink: 0 !important;
+            max-width: 58vw !important;
+        }
+        #main-navbar-logo svg,
+        header.header-scrolled #main-navbar-logo svg {
+            height: 44px !important;
+            width: 175px !important;
+            min-width: 155px !important;
+            max-width: 58vw !important;
+            display: block !important;
+        }
+        #main-navbar-logo img,
+        header.header-scrolled #main-navbar-logo img {
+            height: 50px !important;
+            width: auto !important;
+            max-width: 58vw !important;
+            object-fit: contain !important;
+            display: block !important;
+        }
+        @media (min-width: 390px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 48px !important;
+                width: 191px !important;
+            }
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo img {
+                height: 56px !important;
+            }
+        }
+        @media (min-width: 640px) {
+            #main-navbar-logo { max-width: none !important; }
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 58px !important;
+                width: 231px !important;
+                max-width: none !important;
+            }
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo img {
+                height: 66px !important;
+                max-width: 280px !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 66px !important;
+                width: 262px !important;
+            }
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo img {
+                height: 74px !important;
+                max-width: 310px !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 76px !important;
+                width: 302px !important;
+            }
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo img {
+                height: 84px !important;
+                max-width: 350px !important;
+            }
+        }
+        /* Mobile typography & card fit */
+        @media (max-width: 639px) {
+            .section-zone { border-radius: 1.35rem !important; padding: 1.1rem !important; }
+            .hero-headline { font-size: 1.6rem !important; line-height: 1.45 !important; }
+            #mobile-quick-jump { max-width: calc(100vw - 1.5rem); overflow-x: auto; }
+        }
     </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
@@ -1484,10 +1592,10 @@
                         <i data-lucide="search" class="w-4 h-4 text-cyan-400"></i>
                         <span class="hidden xl:inline text-[11px]">بحث</span>
                     </button>
-                    <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-full text-[11px] font-black bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] transition-all">
+                    <button type="button" onclick="toggleLanguage()" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-[11px] font-black bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] transition-all">
                         <span id="lang-toggle-label">EN</span>
                     </button>
-                    <button type="button" onclick="toggleThemeMode()" class="p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] transition-all" aria-label="Toggle theme">
+                    <button type="button" onclick="toggleThemeMode()" class="hidden sm:inline-flex p-2 rounded-full bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.08] transition-all" aria-label="Toggle theme">
                         <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-300"></i>
                     </button>
 
@@ -1529,9 +1637,11 @@
                 <a href="#policy" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5" data-i18n="nav_policy">سياسة التعامل</a>
                 <a href="#about" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5" data-i18n="nav_about">نبذة عن</a>
                 <a href="#faq" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/5" data-i18n="nav_faq">أسئلة شائعة</a>
-                <div class="pt-2 flex items-center gap-2">
-                    <button type="button" onclick="toggleMobileMenu(); openDigitalCardModal()" class="flex-1 py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-xs font-black text-slate-200">QR كارت</button>
-                    <a href="#contact" onclick="toggleMobileMenu(); switchContactHubTab('booking')" class="flex-1 py-2.5 px-3 rounded-xl bg-ashour-600 text-white text-center text-xs font-black" data-i18n="nav_book">احجز معنا</a>
+                <div class="pt-2 grid grid-cols-2 gap-2">
+                    <button type="button" onclick="toggleLanguage()" class="py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-xs font-black text-cyan-300">🌐 تغيير اللغة (EN/AR)</button>
+                    <button type="button" onclick="toggleThemeMode()" class="py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-xs font-black text-amber-300">🌓 الوضع الليلي / النهاري</button>
+                    <button type="button" onclick="toggleMobileMenu(); openDigitalCardModal()" class="py-2.5 px-3 rounded-xl bg-white/5 border border-white/10 text-xs font-black text-slate-200">QR كارت</button>
+                    <a href="#contact" onclick="toggleMobileMenu(); switchContactHubTab('booking')" class="py-2.5 px-3 rounded-xl bg-ashour-600 text-white text-center text-xs font-black" data-i18n="nav_book">احجز معنا</a>
                 </div>
             </div>
         </header>
@@ -1642,10 +1752,10 @@
         <section id="trust-pillars-section" class="pb-8 sm:pb-12 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto reveal-item space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-panel border border-ashour-400/30 text-[11px] font-black text-cyan-300">✦ <span data-i18n="trust_badge">ليه ASHOUR SCHOOL؟</span></span>
-                    <span class="text-xs text-slate-400 font-bold" data-i18n="trust_sub">تنظيم استوديو كامل من أول رسالة لحد التسليم النهائي</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-panel border border-ashour-400/30 text-[11px] font-black text-cyan-300">✦ <span id="trust-pillars-badge" data-i18n="trust_badge">ليه ASHOUR SCHOOL؟</span></span>
+                    <span id="trust-pillars-sub" class="text-xs text-slate-400 font-bold" data-i18n="trust_sub">تنظيم استوديو كامل من أول رسالة لحد التسليم النهائي</span>
                 </div>
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+                <div id="trust-pillars-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
                     <div class="spotlight-card glass-panel rounded-2xl p-4 border border-white/10 space-y-1.5">
                         <div class="text-xl">⏱️</div>
                         <h3 class="text-xs sm:text-sm font-black text-white" data-i18n="tp1_t">التزام تام بالمواعيد</h3>
@@ -1694,7 +1804,7 @@
                 </div>
                 
                 <!-- 3-STEP PROJECT MATCHER -->
-                <div id="project-matcher-box" class="glass-panel rounded-3xl p-4 sm:p-5 border border-cyan-400/30 space-y-4">
+                <div id="project-matcher-box" style="display:none !important" class="hidden glass-panel rounded-3xl p-4 sm:p-5 border border-cyan-400/30 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <div class="text-xs font-black text-cyan-300">🎯 مساعد اختيار المشروع في 3 ضغطات</div>
@@ -2951,6 +3061,7 @@
             { id: "realestate", ar: "عقارات", en: "Real Estate" },
             { id: "schools", ar: "مدارس", en: "Schools" },
             { id: "events", ar: "إيفينت", en: "Events" },
+            { id: "parties", ar: "حفلات ومهرجانات", en: "Parties & Festivals" },
             { id: "reels", ar: "ريلز", en: "Reels" },
             { id: "ministries", ar: "وزارات مصرية", en: "Egyptian Ministries" }
         ];
@@ -3080,6 +3191,19 @@
                 { val: "+500", labelAr: "متدرب في الورش العملية", labelEn: "Hands-on Trainees", icon: "graduation-cap" },
                 { val: "4.9/5", labelAr: "متوسط تقييم العملاء", labelEn: "Average Client Rating", icon: "star" }
             ],
+            trustPillars: {
+                enabled: true,
+                badgeAr: "ليه ASHOUR SCHOOL؟",
+                badgeEn: "Why ASHOUR SCHOOL?",
+                subAr: "تنظيم استوديو كامل من أول رسالة لحد التسليم النهائي",
+                subEn: "Full studio workflow from first message to final delivery",
+                items: [
+                    { icon: "⏱️", titleAr: "التزام تام بالمواعيد", titleEn: "On-Time Commitment", descAr: "جدول تصوير واضح (Call Sheet) وتسليم في الميعاد بدون تأخير.", descEn: "Clear Call Sheet schedule and reliable delivery without delays." },
+                    { icon: "🎥", titleAr: "معدات 4K ودرون", titleEn: "4K & Drone Gear", descAr: "كاميرات Full-Frame، جيمبال سينمائي، إضاءة مدروسة وتصوير جوي.", descEn: "Full-frame cinema rigs, gimbals, pro lighting, and aerial drone." },
+                    { icon: "⚡", titleAr: "تسليم منظم وسريع", titleEn: "Organized Delivery", descAr: "بوابة مراجعة وتسليم خاصة لكل عميل برقم سري وتنظيم واضح للملفات.", descEn: "Private PIN-protected client proofing and delivery portal." },
+                    { icon: "✨", titleAr: "تعديلات بدون تعقيد", titleEn: "Smooth Revisions", descAr: "ملاحظات دقيقة بالتوقيت مباشرة على الفيديو لضمان أعلى نتيجة.", descEn: "Timestamped video notes so every edit hits the mark." }
+                ]
+            },
             portfolio: [
                 { id: "p-ev-1", type: "photo", subcat: "events", folderAr: "مؤتمر الإبداع السنوي", folderEn: "Annual Creative Summit", titleAr: "إضاءة المسرح الرئيسية", titleEn: "Main Stage Lighting", url: "https://placehold.co/900x600/20053b/ffffff?text=Event+Stage+01" },
                 { id: "p-ev-2", type: "photo", subcat: "events", folderAr: "مؤتمر الإبداع السنوي", folderEn: "Annual Creative Summit", titleAr: "لحظات التكريم والجمهور", titleEn: "Awards & Crowd Moment", url: "https://placehold.co/900x600/111827/67e8f9?text=Event+Moments+02" },
@@ -3805,7 +3929,33 @@
             if (typeof window.recalcQuote === "function") window.recalcQuote();
         }
 
+        function renderTrustPillars() {
+            const sec = document.getElementById("trust-pillars-section");
+            const grid = document.getElementById("trust-pillars-grid");
+            if (!sec || !grid) return;
+            const tp = { ...DEFAULT_DATA.trustPillars, ...(state.data.trustPillars || {}) };
+            if (tp.enabled === false) {
+                sec.classList.add("hidden");
+                return;
+            }
+            sec.classList.remove("hidden");
+            const isAr = state.lang === "ar";
+            const bEl = document.getElementById("trust-pillars-badge");
+            const sEl = document.getElementById("trust-pillars-sub");
+            if (bEl) bEl.textContent = isAr ? (tp.badgeAr || DEFAULT_DATA.trustPillars.badgeAr) : (tp.badgeEn || tp.badgeAr || DEFAULT_DATA.trustPillars.badgeEn);
+            if (sEl) sEl.textContent = isAr ? (tp.subAr || DEFAULT_DATA.trustPillars.subAr) : (tp.subEn || tp.subAr || DEFAULT_DATA.trustPillars.subEn);
+            const items = (Array.isArray(tp.items) && tp.items.length) ? tp.items : DEFAULT_DATA.trustPillars.items;
+            grid.innerHTML = items.map((it) => `
+                <div class="spotlight-card glass-panel rounded-2xl p-4 border border-white/10 space-y-1.5">
+                    <div class="text-xl">${escHtml(it.icon || "✦")}</div>
+                    <h3 class="text-xs sm:text-sm font-black text-white">${escHtml(isAr ? (it.titleAr || it.titleEn || "") : (it.titleEn || it.titleAr || ""))}</h3>
+                    <p class="text-[11px] text-slate-400 leading-relaxed">${escHtml(isAr ? (it.descAr || it.descEn || "") : (it.descEn || it.descAr || ""))}</p>
+                </div>
+            `).join("");
+        }
+
         function renderStats() {
+            renderTrustPillars();
             const grid = document.getElementById("stats-grid");
             if (!grid) return;
             const isAr = state.lang === "ar";
@@ -3936,21 +4086,33 @@
                     }
                 } else {
                     state.pfOpenFolder = activeFolder.key;
-                    const hasSubfolders = activeFolder.subfoldersList.length > 0;
-                    const activeSubfolder = state.pfOpenSubfolder ? activeFolder.subfoldersList.find((sf) => sf.key === state.pfOpenSubfolder) : null;
+                    const looseItems = activeFolder.items.filter((i) => !(i.subfolderAr || i.subfolderEn || "").trim());
+                    const allSubfolders = [...activeFolder.subfoldersList];
+                    if (allSubfolders.length > 0 && looseItems.length > 0) {
+                        allSubfolders.push({
+                            key: "__GENERAL__",
+                            subfolderAr: "لقطات عامة",
+                            subfolderEn: "General Shots",
+                            descAr: "",
+                            cover: getItemCover(looseItems[0]),
+                            items: looseItems
+                        });
+                    }
+                    const hasSubfolders = allSubfolders.length > 0;
+                    const activeSubfolder = state.pfOpenSubfolder ? allSubfolders.find((sf) => sf.key === state.pfOpenSubfolder) : null;
                     if (state.pfOpenSubfolder && !activeSubfolder) state.pfOpenSubfolder = null;
 
                     if (hasSubfolders && !activeSubfolder) {
-                        state._subfolderKeys = activeFolder.subfoldersList.map((sf) => sf.key);
-                        const looseItems = activeFolder.items.filter((i) => !(i.subfolderAr || i.subfolderEn || "").trim());
+                        state._subfolderKeys = allSubfolders.map((sf) => sf.key);
                         html += `<div class="sticky top-20 sm:top-24 z-20 flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-ashour-400/35 shadow-xl backdrop-blur-xl">
                             <div class="flex items-center gap-2 text-xs sm:text-sm font-black">
                                 <button type="button" onclick="backToPortfolioFolders()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-300">← ${isAr ? "العودة للفولدرات" : "All Folders"}</button>
                                 <span class="text-white">📁 ${escHtml(isAr ? activeFolder.folderAr : activeFolder.folderEn)}</span>
                             </div>
+                            <span class="text-[11px] font-bold text-cyan-300">${allSubfolders.length} ${isAr ? "أحداث / أقسام" : "Events"}</span>
                         </div>`;
 
-                        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${activeFolder.subfoldersList.map((sf, sfIdx) => {
+                        html += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">${allSubfolders.map((sf, sfIdx) => {
                             const c1 = sf.cover || getItemCover(sf.items[0]);
                             const c2 = sf.items[1] ? getItemCover(sf.items[1]) : c1;
                             return `<div onclick="openPortfolioSubfolderByIdx(${sfIdx})" data-cursor="OPEN" class="folder-3d-card cursor-pointer glass-panel rounded-3xl p-4 border border-cyan-400/35 space-y-3">
@@ -3970,26 +4132,6 @@
                                 </div>
                             </div>`;
                         }).join("")}</div>`;
-
-                        if (looseItems.length) {
-                            html += `<div class="pt-4 space-y-3"><h4 class="text-xs font-black text-slate-300">${isAr ? "عناصر عامة داخل الفولدر" : "General Folder Items"}</h4><div class="editorial-masonry columns-1 sm:columns-2 lg:columns-3">${looseItems.map((item) => {
-                                const thumb = getItemCover(item);
-                                const title = isAr ? (item.titleAr || item.folderAr) : (item.titleEn || item.folderEn);
-                                const isReel = item.type === "video" && (item.subcat === "reels" || String(item.url || "").includes("/shorts/"));
-                                const mediaBoxCls = item.type === "video" ? (isReel ? "aspect-[9/16]" : "aspect-video") : "";
-                                const imgCls = item.type === "video" ? "w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" : "w-full h-auto block object-cover group-hover:scale-[1.03] transition-transform duration-500";
-                                return `<div onclick="openMediaFromPortfolio('${escHtml(item.id)}')" data-cursor="${item.type === "video" ? "PLAY" : "ZOOM"}" class="cursor-pointer glass-panel rounded-2xl overflow-hidden border border-white/10 hover:border-ashour-400/50 group">
-                                    <div class="relative ${mediaBoxCls} bg-black/50 overflow-hidden">
-                                        <img src="${escHtml(thumb)}" alt="${escHtml(buildAutoAltText(item))}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='https://placehold.co/900x600/20053b/67e8f9?text=ASHOUR+SCHOOL'" class="${imgCls}" />
-                                        ${item.type === "video" ? `<div class="absolute inset-0 bg-black/30 flex items-center justify-center"><div class="w-12 h-12 rounded-full bg-ashour-600/90 border border-white/25 flex items-center justify-center"><i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i></div></div>` : ""}
-                                    </div>
-                                    <div class="p-3.5 flex items-center justify-between gap-2">
-                                        <span class="text-xs sm:text-sm font-extrabold text-white truncate">${escHtml(title)}</span>
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/5 text-cyan-300 shrink-0">${item.type === "video" ? (isReel ? "9:16 Reel" : "16:9 Cinema") : "Photo"}</span>
-                                    </div>
-                                </div>`;
-                            }).join("")}</div></div>`;
-                        }
                     } else {
                         const itemsToShow = activeSubfolder ? activeSubfolder.items : activeFolder.items;
                         html += `<div class="sticky top-20 sm:top-24 z-20 flex flex-wrap items-center justify-between gap-3 glass-panel p-3.5 rounded-2xl border border-ashour-400/35 shadow-xl backdrop-blur-xl">
@@ -4448,7 +4590,10 @@
             }
             document.getElementById("lb-pip-btn")?.classList.toggle("hidden", item.type !== "video");
             renderDirectorMonitorBar(item);
-            document.getElementById("media-modal").classList.remove("hidden");
+            const mmEl = document.getElementById("media-modal");
+            const wasHidden = mmEl && mmEl.classList.contains("hidden");
+            mmEl?.classList.remove("hidden");
+            if (wasHidden) pushUiHistory("lightbox");
             document.body.classList.add("modal-open");
             if (window.lucide) lucide.createIcons();
         }
@@ -4509,7 +4654,7 @@
             renderEgyptShootMap();
         };
         window.toggleMobileMenu = () => document.getElementById("mobile-nav-menu")?.classList.toggle("hidden");
-        window.openStandalonePortfolio = () => { document.getElementById("standalone-portfolio-view")?.classList.remove("hidden"); renderPortfolioInto("standalone-portfolio-mount"); };
+        window.openStandalonePortfolio = () => { const el = document.getElementById("standalone-portfolio-view"); if (el && el.classList.contains("hidden")) pushUiHistory("standalone"); el?.classList.remove("hidden"); renderPortfolioInto("standalone-portfolio-mount"); };
         window.exitStandalonePortfolio = () => document.getElementById("standalone-portfolio-view")?.classList.add("hidden");
                 function buildPortfolioDirectUrl() {
             const url = new URL(window.location.href);
@@ -4771,7 +4916,10 @@
         window.setPortfolioSubcat = (s) => { state.pfSubcat = s; state.pfOpenFolder = null; state.pfOpenSubfolder = null; syncUrlFromPortfolio(); trackAnalyticsEvent("portfolio_filter", { type: state.pfType, subcat: s }); renderPortfolio(); };
         window.setPortfolioViewMode = (m) => { state.pfViewMode = m; renderPortfolio(); };
         window.loadMorePortfolioItems = (step = 18) => { state.pfItemsLimit = (Number(state.pfItemsLimit) || 18) + Number(step || 18); renderPortfolio(); };
-        window.openPortfolioFolder = (k) => { state.pfOpenFolder = k; state.pfItemsLimit = 18; state.coverflowIdx = 0; try { localStorage.setItem("ashour_recent_folder", k); history.pushState({ folder: k }, "", buildPortfolioDirectUrl()); } catch(e){} renderRecentlyViewedBar(); trackAnalyticsEvent("portfolio_folder_open", { folder: k, type: state.pfType }); renderPortfolio(); };
+        function pushUiHistory(tag, urlOverride = null) {
+            try { history.pushState({ ashourUi: tag, ts: Date.now() }, "", urlOverride || window.location.href); } catch (e) {}
+        }
+        window.openPortfolioFolder = (k) => { state.pfOpenFolder = k; state.pfOpenSubfolder = null; state.pfItemsLimit = 18; state.coverflowIdx = 0; try { localStorage.setItem("ashour_recent_folder", k); } catch(e){} pushUiHistory("folder", buildPortfolioDirectUrl()); renderRecentlyViewedBar(); trackAnalyticsEvent("portfolio_folder_open", { folder: k, type: state.pfType }); renderPortfolio(); };
         window.openPortfolioFolderByIdx = (idx) => {
             const k = (state._folderKeys || [])[idx];
             if (k !== undefined) window.openPortfolioFolder(k);
@@ -4795,7 +4943,15 @@
         window.stepCoverflow = (d) => { state.coverflowIdx = Math.max(0, state.coverflowIdx + d); renderPortfolio(); };
 
         window.openMediaFromPortfolio = (id) => {
-            const filtered = getFilteredItems().filter((i) => !state.pfOpenFolder || (i.folderAr || i.folderEn || "أعمال عامة").trim() === state.pfOpenFolder);
+            const filtered = getFilteredItems().filter((i) => {
+                if (state.pfOpenFolder && (i.folderAr || i.folderEn || "أعمال عامة").trim() !== state.pfOpenFolder) return false;
+                if (state.pfOpenSubfolder) {
+                    const sf = (i.subfolderAr || i.subfolderEn || "").trim();
+                    if (state.pfOpenSubfolder === "__GENERAL__") return sf === "";
+                    return sf === state.pfOpenSubfolder;
+                }
+                return true;
+            });
             let idx = filtered.findIndex((i) => i.id === id);
             if (idx >= 0) {
                 state.lightboxList = filtered;
@@ -4916,7 +5072,9 @@
                         : `<video controls class="w-full aspect-video rounded-2xl border border-white/15 bg-black"><source src="${escHtml(vUrl)}" /></video>`;
                 }).join("")}</div></div>` : ""}
             `;
-            document.getElementById("partner-detail-modal")?.classList.remove("hidden");
+            const pmEl = document.getElementById("partner-detail-modal");
+            if (pmEl && pmEl.classList.contains("hidden")) pushUiHistory("partner");
+            pmEl?.classList.remove("hidden");
             if (window.lucide) lucide.createIcons();
         };
         window.closePartnerModal = () => document.getElementById("partner-detail-modal")?.classList.add("hidden");
@@ -5209,7 +5367,7 @@
         window.toggleAdminReviewsShowAll = () => { state.adminRevShowAll = !state.adminRevShowAll; populateAdminLists(); };
         window.openPortfolioSubfolderByIdx = (idx) => {
             const k = (state._subfolderKeys || [])[idx];
-            if (k !== undefined) { state.pfOpenSubfolder = k; state.pfItemsLimit = 18; state.coverflowIdx = 0; syncUrlFromPortfolio(); renderPortfolio(); }
+            if (k !== undefined) { state.pfOpenSubfolder = k; state.pfItemsLimit = 18; state.coverflowIdx = 0; pushUiHistory("subfolder", buildPortfolioDirectUrl()); renderPortfolio(); }
         };
         window.backToMainFolderSubfolders = () => { state.pfOpenSubfolder = null; syncUrlFromPortfolio(); renderPortfolio(); };
 
@@ -7143,12 +7301,22 @@ ${url.toString()}`;
                 }, 42);
             }
 
-            // 7. Browser Back Button Support for Lightbox & Folders
+            // 7. Browser & Mobile Hardware Back Button Support for All Overlays & Folders
             window.addEventListener("popstate", () => {
-                const mm = document.getElementById("media-modal");
-                if (mm && !mm.classList.contains("hidden")) { window.closeMediaModal(); return; }
+                const isOpen = (id) => { const el = document.getElementById(id); return el && !el.classList.contains("hidden"); };
+                if (isOpen("media-modal")) { window.closeMediaModal(); return; }
+                if (isOpen("partner-detail-modal")) { window.closePartnerModal(); return; }
+                if (isOpen("smart-search-modal")) { window.closeSmartSearch?.(); return; }
+                if (isOpen("digital-card-modal")) { window.closeDigitalCardModal?.(); return; }
+                if (isOpen("digital-contract-modal")) { window.closeDigitalContractModal?.(); return; }
+                if (isOpen("creative-brief-modal")) { window.closeCreativeBriefModal?.(); return; }
+                if (isOpen("delivery-portal-modal")) { window.closeDeliveryPortalModal?.(); return; }
+                if (isOpen("callsheet-view-modal")) { window.closeCallSheetView?.(); return; }
+                if (isOpen("storyboard-view-modal")) { window.closeStoryboardView?.(); return; }
+                if (isOpen("custom-pitch-view")) { window.closeCustomPitchView?.(); return; }
                 if (state.pfOpenSubfolder) { window.backToMainFolderSubfolders(); return; }
                 if (state.pfOpenFolder) { window.backToPortfolioFolders(); return; }
+                if (isOpen("standalone-portfolio-view")) { window.exitStandalonePortfolio(); return; }
             });
 
             // 8. Auto-Lock Admin Dashboard after 30 min idle
