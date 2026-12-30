@@ -1406,6 +1406,285 @@
             .hero-headline { font-size: 1.6rem !important; line-height: 1.45 !important; }
             #mobile-quick-jump { max-width: calc(100vw - 1.5rem); overflow-x: auto; }
         }
+
+        /* === V21.0 CONSTANT LARGE LOGO ON SCROLL (ZERO SHRINK) === */
+        header,
+        header.header-scrolled {
+            top: 0 !important;
+            max-width: 100% !important;
+            border-radius: 0 !important;
+            margin-inline: 0 !important;
+        }
+        header > div:first-child,
+        header.header-scrolled > div:first-child {
+            height: 4.75rem !important;
+        }
+        @media (min-width: 640px) {
+            header > div:first-child,
+            header.header-scrolled > div:first-child {
+                height: 5.5rem !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            header > div:first-child,
+            header.header-scrolled > div:first-child {
+                height: 6rem !important;
+            }
+        }
+        #main-navbar-logo svg,
+        header.header-scrolled #main-navbar-logo svg {
+            height: 48px !important;
+            width: 191px !important;
+            min-width: 170px !important;
+            max-width: 58vw !important;
+            transition: none !important;
+        }
+        @media (min-width: 640px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 60px !important;
+                width: 238px !important;
+                min-width: 238px !important;
+                max-width: none !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 68px !important;
+                width: 270px !important;
+                min-width: 270px !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo svg {
+                height: 76px !important;
+                width: 302px !important;
+                min-width: 302px !important;
+            }
+        }
+
+        /* === V21.1 MOBILE PORTFOLIO & GLOBAL NO-CLIP FIX === */
+        @media (max-width: 639px) {
+            section, .section-zone {
+                max-width: 100% !important;
+                overflow-x: clip !important;
+            }
+            #portfolio {
+                padding-inline: 0.65rem !important;
+            }
+            #portfolio .section-zone {
+                padding: 0.9rem !important;
+                border-radius: 1.25rem !important;
+            }
+            #main-portfolio-mount,
+            #standalone-portfolio-mount {
+                width: 100% !important;
+                max-width: 100% !important;
+                overflow-x: clip !important;
+            }
+            /* Replace CSS columns with clean 1-col flex/grid on mobile so cards never clip */
+            #main-portfolio-mount .editorial-masonry,
+            #standalone-portfolio-mount .editorial-masonry {
+                columns: auto !important;
+                display: grid !important;
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 0.9rem !important;
+            }
+            #main-portfolio-mount .editorial-masonry > *,
+            #standalone-portfolio-mount .editorial-masonry > * {
+                margin-bottom: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+            }
+            /* Folder cards fit cleanly without 3D hover overflow on touch screens */
+            #main-portfolio-mount .folder-3d-card,
+            #standalone-portfolio-mount .folder-3d-card {
+                padding: 0.75rem !important;
+                border-radius: 1.25rem !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
+                transform: none !important;
+            }
+            #main-portfolio-mount .folder-3d-card:hover .folder-fan-back,
+            #standalone-portfolio-mount .folder-3d-card:hover .folder-fan-back {
+                transform: none !important;
+            }
+            #main-portfolio-mount .folder-3d-card img,
+            #standalone-portfolio-mount .folder-3d-card img,
+            #main-portfolio-mount .editorial-masonry img,
+            #standalone-portfolio-mount .editorial-masonry img {
+                max-width: 100% !important;
+                width: 100% !important;
+                height: auto !important;
+            }
+            #main-portfolio-mount .aspect-video img,
+            #standalone-portfolio-mount .aspect-video img,
+            #main-portfolio-mount .aspect-\[9\/16\] img,
+            #standalone-portfolio-mount .aspect-\[9\/16\] img {
+                height: 100% !important;
+            }
+            /* Sticky back bar inside folder fits mobile width cleanly */
+            #main-portfolio-mount .sticky,
+            #standalone-portfolio-mount .sticky {
+                top: 4.9rem !important;
+                padding: 0.65rem 0.75rem !important;
+                max-width: 100% !important;
+            }
+            /* Lightbox modal mobile fit — prevent button overflow */
+            #media-modal {
+                padding: 0.5rem !important;
+            }
+            #media-modal > div {
+                padding: 0.75rem !important;
+                border-radius: 1.25rem !important;
+                max-height: 96vh !important;
+                overflow-y: auto !important;
+            }
+            #media-modal > div > div:nth-child(2) {
+                flex-wrap: wrap !important;
+                gap: 0.5rem !important;
+            }
+            #media-modal > div > div:nth-child(2) > div:last-child {
+                flex-wrap: wrap !important;
+                width: 100% !important;
+                justify-content: flex-start !important;
+            }
+            #media-modal-body {
+                min-height: 200px !important;
+                max-height: 62vh !important;
+            }
+            #media-modal-body img {
+                max-height: 60vh !important;
+                width: 100% !important;
+                object-fit: contain !important;
+            }
+            /* Standalone portfolio view mobile padding */
+            #standalone-portfolio-view > div {
+                padding-inline: 0.65rem !important;
+            }
+        }
+
+        /* === V21.2 COMPACT AI ASSISTANT + FULL MOBILE POLISH === */
+        #ashour-ai-fab {
+            height: 2.35rem !important;
+            padding: 0 0.72rem 0 0.45rem !important;
+            font-size: 0.7rem !important;
+            gap: 0.35rem !important;
+            bottom: 4.6rem !important;
+            left: 1rem !important;
+        }
+        #ashour-ai-fab .ai-fab-icon-wrap {
+            width: 1.5rem !important;
+            height: 1.5rem !important;
+        }
+        #ashour-ai-fab svg {
+            width: 0.85rem !important;
+            height: 0.85rem !important;
+        }
+        #ashour-ai-drawer {
+            bottom: 7.4rem !important;
+            left: 1rem !important;
+            width: min(340px, calc(100vw - 1.5rem)) !important;
+        }
+
+        @media (max-width: 639px) {
+            /* Prevent iOS Safari auto-zoom on form focus */
+            input[type="text"], input[type="email"], input[type="tel"], input[type="number"],
+            input[type="date"], select, textarea {
+                font-size: 16px !important;
+            }
+            /* Compact floating buttons stacked cleanly above mobile-quick-jump */
+            #mobile-quick-jump {
+                bottom: 0.75rem !important;
+                padding: 0.3rem 0.45rem !important;
+                font-size: 11px !important;
+                gap: 0.2rem !important;
+            }
+            #floating-wa-btn {
+                bottom: 3.9rem !important;
+                left: 0.75rem !important;
+                padding: 0.55rem !important;
+            }
+            #ashour-ai-fab {
+                bottom: 7.1rem !important;
+                left: 0.75rem !important;
+                height: 2.15rem !important;
+                padding: 0 0.6rem 0 0.38rem !important;
+                font-size: 0.66rem !important;
+            }
+            #ashour-ai-fab .ai-fab-icon-wrap {
+                width: 1.35rem !important;
+                height: 1.35rem !important;
+            }
+            #ashour-ai-drawer {
+                bottom: 9.6rem !important;
+                left: 0.75rem !important;
+                max-height: 62vh !important;
+            }
+            #back-to-top-btn {
+                bottom: 3.9rem !important;
+                right: 0.75rem !important;
+                padding: 0.55rem !important;
+            }
+            /* Hero & Section spacing on mobile */
+            section {
+                padding-inline: 0.65rem !important;
+            }
+            .editorial-num {
+                font-size: 2.25rem !important;
+                top: 0.5rem !important;
+                inset-inline-end: 0.85rem !important;
+            }
+            /* Stats & Trust Pillars crisp 2-col fit */
+            #stats-grid, #trust-pillars-grid {
+                gap: 0.65rem !important;
+            }
+            #stats-grid > div, #trust-pillars-grid > div {
+                padding: 0.85rem !important;
+                border-radius: 1.15rem !important;
+            }
+            /* Contact Hub tabs wrap cleanly */
+            #chub-btn-booking, #chub-btn-quote, #chub-btn-concept {
+                padding: 0.55rem 0.75rem !important;
+                font-size: 0.72rem !important;
+            }
+            /* Quote Calculator header & total box full width */
+            #quote-calc > div:first-child > div:last-child {
+                width: 100% !important;
+                min-width: 0 !important;
+            }
+            /* Reviews & Forms comfortable padding */
+            #reviews .spotlight-card,
+            #booking, #quote-calc, #free-concept-drop {
+                padding: 1rem !important;
+                border-radius: 1.25rem !important;
+            }
+            /* Egypt Map SVG fit */
+            #egypt-shoot-map-block .glass-panel {
+                padding: 0.9rem !important;
+                min-height: 260px !important;
+            }
+            /* All full-screen & overlay modals mobile padding */
+            #partner-detail-modal, #digital-card-modal, #smart-search-modal,
+            #digital-contract-modal, #creative-brief-modal, #delivery-portal-modal,
+            #callsheet-view-modal, #storyboard-view-modal, #crew-portal-modal {
+                padding: 0.5rem !important;
+            }
+            #partner-detail-modal > div, #digital-contract-modal > div,
+            #creative-brief-modal > div, #delivery-portal-modal > div,
+            #callsheet-view-modal > div, #storyboard-view-modal > div {
+                padding: 1rem !important;
+                border-radius: 1.25rem !important;
+            }
+            /* Footer breathing room above mobile quick-jump */
+            footer {
+                padding-bottom: 5.5rem !important;
+            }
+        }
     </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
@@ -2557,14 +2836,11 @@
                     <button type="button" onclick="copyCurrentMediaDirectLink()" title="نسخ رابط العنصر" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-white/15 text-slate-200 hover:border-cyan-400 flex items-center gap-1">
                         <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-300"></i>
                     </button>
-                    <button type="button" id="director-monitor-toggle" onclick="toggleDirectorMonitor()" class="px-3 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/15 flex items-center gap-1.5">
-                        <i data-lucide="monitor-play" class="w-3.5 h-3.5"></i>
-                        <span>شاشة المخرج</span>
-                    </button>
+
                     <button onclick="closeMediaModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20"><i data-lucide="x" class="w-5 h-5"></i></button>
                 </div>
             </div>
-            <div id="director-monitor-bar" class="hidden rounded-2xl p-3.5 bg-[#0c0818]/90 border border-cyan-400/35 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs"></div>
+
             <div id="media-modal-body" class="rounded-2xl overflow-hidden bg-black flex items-center justify-center min-h-[280px] max-h-[82vh]"></div>
             <div id="media-color-palette" class="hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-[11px]"></div>
             <div id="lightbox-loupe-lens" aria-hidden="true"></div>
