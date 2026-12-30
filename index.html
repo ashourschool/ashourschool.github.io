@@ -2287,7 +2287,7 @@
                             <h3 class="text-xl sm:text-3xl font-black text-white" data-i18n="map_title">خريطة التصوير في مصر</h3>
                             <p class="text-xs sm:text-sm text-slate-400 mt-1" data-i18n="map_subtitle">اضغط على أي نقطة متوهجة لمشاهدة الأعمال والتغطيات في تلك المحافظة</p>
                         </div>
-                        <div id="egypt-map-pills" class="flex flex-wrap items-center gap-1.5"></div>
+                        <div id="egypt-map-pills" class="w-full sm:w-auto grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5"></div>
                     </div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -8126,7 +8126,7 @@ ${url.toString()}`;
 
             if (pillsEl) {
                 pillsEl.innerHTML = activeNodes.map((n) => `
-                    <button type="button" onclick="selectEgyptGovernorate('${escHtml(n.id)}')" class="px-3 py-1 rounded-xl text-[11px] font-extrabold transition-all ${n.id === activeEgyptGov ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow' : 'glass-panel text-slate-300 hover:border-cyan-400'}">${escHtml(isAr ? n.ar : n.en)}</button>
+                    <button type="button" onclick="selectEgyptGovernorate('${escHtml(n.id)}')" class="w-full sm:w-auto px-2.5 py-1.5 sm:px-3 sm:py-1 rounded-xl text-[11px] font-extrabold text-center truncate transition-all ${n.id === activeEgyptGov ? 'bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow' : 'glass-panel text-slate-300 hover:border-cyan-400'}">${escHtml(isAr ? n.ar : n.en)}</button>
                 `).join("");
             }
 
