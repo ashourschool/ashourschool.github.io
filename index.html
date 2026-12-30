@@ -1685,6 +1685,50 @@
                 padding-bottom: 5.5rem !important;
             }
         }
+
+        /* === V21.3 ULTIMATE LOGO LOCK (SVG + IMG) & MOBILE 3D BG === */
+        #main-navbar-logo svg,
+        #main-navbar-logo img,
+        header.header-scrolled #main-navbar-logo svg,
+        header.header-scrolled #main-navbar-logo img {
+            height: 52px !important;
+            width: auto !important;
+            min-width: 195px !important;
+            max-width: 58vw !important;
+            transition: none !important;
+        }
+        @media (min-width: 640px) {
+            #main-navbar-logo svg,
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo img {
+                height: 62px !important;
+                min-width: 245px !important;
+                max-width: none !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            #main-navbar-logo svg,
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo img {
+                height: 70px !important;
+                min-width: 278px !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            #main-navbar-logo svg,
+            #main-navbar-logo img,
+            header.header-scrolled #main-navbar-logo svg,
+            header.header-scrolled #main-navbar-logo img {
+                height: 78px !important;
+                min-width: 310px !important;
+            }
+        }
+        #cinema-3d-canvas {
+            display: block !important;
+            opacity: 0.78 !important;
+        }
     </style>
 
     <!-- Structured Data (SEO JSON-LD) -->
@@ -2227,9 +2271,10 @@
                     <h2 class="text-2xl sm:text-4xl font-black" data-i18n="partners_title">شركاء النجاح</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1.5" data-i18n="partners_subtitle">اضغط على أي لوجو لمشاهدة تفاصيل الشراكة والصور والفيديوهات الخاصة بالمكان</p>
                 </div>
-                <div id="partners-grid" class="mobile-snap-row focus-dim-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div id="partners-grid" class="focus-dim-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                     <div class="skeleton-box h-52"></div><div class="skeleton-box h-52"></div><div class="skeleton-box h-52"></div>
                 </div>
+                <div id="partners-more-wrap" class="hidden flex items-center justify-center gap-3 pt-1"></div>
 
                 <!-- Interactive Egypt Shoot Map -->
                 <div id="egypt-shoot-map-block" class="pt-8 mt-4 border-t border-white/10 space-y-6">
@@ -2833,6 +2878,10 @@
                     <button type="button" id="lb-loupe-btn" onclick="toggleLightboxLoupe()" title="عدسة تكبير التفاصيل 4K" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-cyan-400/40 text-cyan-300 hover:bg-cyan-500/20">🔍 عدسة 4K</button>
                     <button type="button" id="lb-phone-frame-btn" onclick="toggleReelPhoneFrame()" title="معاينة جوه إطار موبايل" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-ashour-400/40 text-ashour-200 hover:bg-ashour-500/20">📱 إطار موبايل</button>
                     <button type="button" id="lb-pip-btn" onclick="minimizeShowreelToMiniPlayer()" title="تصغير الفيديو" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-white/15 text-cyan-300 hover:border-cyan-400">↘</button>
+                    <button type="button" id="lb-clean-zoom-btn" onclick="openCleanFullscreenViewer()" title="تكبير الصورة فقط" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-black bg-cyan-600/30 hover:bg-cyan-600/50 border border-cyan-400/45 text-cyan-200 flex items-center gap-1">
+                        <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                        <span>تكبير</span>
+                    </button>
                     <button type="button" onclick="copyCurrentMediaDirectLink()" title="نسخ رابط العنصر" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold glass-panel border border-white/15 text-slate-200 hover:border-cyan-400 flex items-center gap-1">
                         <i data-lucide="link" class="w-3.5 h-3.5 text-cyan-300"></i>
                     </button>
@@ -2842,7 +2891,7 @@
             </div>
 
             <div id="media-modal-body" class="rounded-2xl overflow-hidden bg-black flex items-center justify-center min-h-[280px] max-h-[82vh]"></div>
-            <div id="media-color-palette" class="hidden flex flex-wrap items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-[11px]"></div>
+            
             <div id="lightbox-loupe-lens" aria-hidden="true"></div>
             <div class="flex items-center justify-between pt-1">
                 <button onclick="navigateMediaModal(-1)" class="px-4 py-2 rounded-xl text-xs font-extrabold glass-panel hover:border-cyan-400 flex items-center gap-1.5"><i data-lucide="chevron-right" class="w-4 h-4"></i><span>السابق</span></button>
@@ -2851,6 +2900,21 @@
             </div>
             <div id="media-modal-thumbs" class="hidden flex items-center gap-2 overflow-x-auto pb-1 pt-1"></div>
         </div>
+    </div>
+
+    
+    <!-- Clean Fullscreen Photo Viewer (Image + Next/Prev ONLY) -->
+    <div id="clean-fullscreen-viewer" class="hidden fixed inset-0 z-[160] bg-black/98 flex items-center justify-center p-2 sm:p-4 select-none" onclick="if(event.target===this) closeCleanFullscreenViewer()">
+        <button type="button" onclick="closeCleanFullscreenViewer()" aria-label="إغلاق" class="fixed top-4 left-4 z-[165] p-3 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <button type="button" onclick="stepCleanFullscreenViewer(-1)" aria-label="السابق" class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-[165] p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
+            <i data-lucide="chevron-right" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
+        <img id="clean-fullscreen-img" src="" alt="" class="max-w-[96vw] max-h-[94vh] object-contain rounded-lg shadow-2xl" />
+        <button type="button" onclick="stepCleanFullscreenViewer(1)" aria-label="التالي" class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-[165] p-3 sm:p-4 rounded-full bg-white/10 hover:bg-white/25 text-white backdrop-blur-md transition-all">
+            <i data-lucide="chevron-left" class="w-6 h-6 sm:w-7 sm:h-7"></i>
+        </button>
     </div>
 
     <!-- Digital Business Card & QR Modal (?card=1) -->
@@ -3537,7 +3601,7 @@
         let state = {
             lang: "ar", theme: "dark", data: JSON.parse(JSON.stringify(DEFAULT_DATA)),
             pfType: "photo", pfSubcat: "all", pfViewMode: "grid", pfOpenFolder: null, pfOpenSubfolder: null, pfItemsLimit: 18, coverflowIdx: 0, adminPfShowAll: false, adminRevShowAll: false, adminPfOpenFolder: null, adminPfOpenSubfolder: null, adminPfSearch: "", adminRevSearch: "", adminRevMediaFilter: "all", adminBkSearch: "", adminBkStatusFilter: "all", pitchMode: false, directorMonitorOpen: false, shutterSound: false, lbLoupeActive: false, reelPhoneFrame: false, qaFilter: "all", epSeriesFilter: "all", activeEpisodeId: null, adminPfSortMode: "manual", adminCtStatusFilter: "all", selectedPfIds: [], slideshowTimer: null, adminUnsaved: false, adminPfMissingEn: false, lastSubmitTs: 0, activeAdminTab: "general",
-            reviewFilter: "all", reviewsLimit: 4, selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
+            reviewFilter: "all", reviewsLimit: 4, partnersLimit: 4, selectedTrainingId: null, lightboxList: [], lightboxIdx: 0, logoClicks: 0, logoClickTimer: null,
             _folderKeys: [], _subfolderKeys: [], _trainingPhotos: [], _partnerPhotos: [], _adminFolderMap: []
         };
 
@@ -3816,7 +3880,7 @@
             const colorClass = isDark ? "text-white" : "text-[#6919b0]";
             const customUrl = state.data.customLogoUrl || "";
             [
-                { id: "main-navbar-logo", size: "h-14 sm:h-16 lg:h-[72px]" },
+                { id: "main-navbar-logo", size: "h-12 sm:h-16 lg:h-[72px] xl:h-[78px]" },
                 { id: "footer-logo", size: "h-11 sm:h-12" },
                 { id: "standalone-logo", size: "h-11 sm:h-12" },
                 { id: "admin-logo", size: "h-11 sm:h-12" },
@@ -4641,11 +4705,34 @@
             return [...(state.data.trainingPlaces || [])].sort((a, b) => (b.order ?? b.createdAt ?? 0) - (a.order ?? a.createdAt ?? 0));
         }
 
+        window.loadMorePartners = (step = 4) => { state.partnersLimit = (Number(state.partnersLimit) || 4) + Number(step || 4); renderPartners(); };
+        window.resetPartnersLimit = () => { state.partnersLimit = 4; renderPartners(); document.getElementById("partners")?.scrollIntoView({ behavior: "smooth" }); };
+
         function renderPartners() {
             const grid = document.getElementById("partners-grid");
             if (!grid) return;
             const isAr = state.lang === "ar";
-            const partners = getSortedPartners();
+            const allPartners = getSortedPartners();
+            const isMob = window.innerWidth < 640;
+            const lim = isMob ? Math.max(4, Number(state.partnersLimit) || 4) : allPartners.length;
+            const partners = allPartners.slice(0, lim);
+            const moreWrap = document.getElementById("partners-more-wrap");
+            if (moreWrap) {
+                const rem = allPartners.length - partners.length;
+                if (isMob && rem > 0) {
+                    moreWrap.classList.remove("hidden");
+                    moreWrap.innerHTML = `
+                        <button type="button" onclick="loadMorePartners(4)" class="px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-black bg-gradient-to-r from-ashour-600 to-cyan-600 text-white shadow-lg hover:opacity-95 transition-all">${isAr ? `عرض المزيد (+${Math.min(4, rem)} من ${rem} متبقي)` : `Show More (+${Math.min(4, rem)} of ${rem} left)`}</button>
+                        ${rem > 4 ? `<button type="button" onclick="loadMorePartners(999)" class="px-4 py-2.5 rounded-2xl text-xs font-extrabold glass-panel border border-cyan-400/35 text-cyan-300 hover:bg-cyan-500/15">${isAr ? `عرض الكل (${allPartners.length})` : `Show All (${allPartners.length})`}</button>` : ""}
+                    `;
+                } else if (isMob && allPartners.length > 4 && lim > 4) {
+                    moreWrap.classList.remove("hidden");
+                    moreWrap.innerHTML = `<button type="button" onclick="resetPartnersLimit()" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold glass-panel border border-white/15 text-slate-300 hover:text-white">${isAr ? "عرض أقل ↑" : "Show Less ↑"}</button>`;
+                } else {
+                    moreWrap.classList.add("hidden");
+                    moreWrap.innerHTML = "";
+                }
+            }
             grid.innerHTML = partners.map((p) => {
                 const photosCount = (p.photos || []).length;
                 const videosCount = (p.videos || []).length;
@@ -4849,7 +4936,7 @@
                     loupeBtn.classList.toggle("bg-cyan-500/30", Boolean(state.lbLoupeActive));
                 }
                 body.innerHTML = `<img id="lb-active-photo" src="${escHtml(item.url)}" alt="${escHtml(buildAutoAltText(item, item.titleAr || item.title))}" onclick="handleLightboxPhotoClick(this)" onmousemove="moveLightboxLoupe(event, this)" onmouseleave="hideLightboxLoupe()" onerror="this.onerror=null;this.src='https://placehold.co/900x600/20053b/67e8f9?text=ASHOUR+SCHOOL'" class="max-w-full max-h-[76vh] object-contain" />`;
-                extractAndRenderColorPalette(item.url, item.id || item.titleAr || "");
+                // color palette removed
             }
             const thumbsEl = document.getElementById("media-modal-thumbs");
             if (thumbsEl) {
@@ -4865,6 +4952,7 @@
                 }
             }
             document.getElementById("lb-pip-btn")?.classList.toggle("hidden", item.type !== "video");
+            document.getElementById("lb-clean-zoom-btn")?.classList.toggle("hidden", item.type !== "photo");
             renderDirectorMonitorBar(item);
             const mmEl = document.getElementById("media-modal");
             const wasHidden = mmEl && mmEl.classList.contains("hidden");
@@ -5258,6 +5346,33 @@
         window.navigateMediaModal = (d) => {
             if (!state.lightboxList.length) return;
             state.lightboxIdx = (state.lightboxIdx + d + state.lightboxList.length) % state.lightboxList.length;
+            renderMediaModalCurrent();
+        };
+
+        window.openCleanFullscreenViewer = () => {
+            const item = state.lightboxList[state.lightboxIdx];
+            if (!item || item.type !== "photo") return;
+            const el = document.getElementById("clean-fullscreen-viewer");
+            const img = document.getElementById("clean-fullscreen-img");
+            if (!el || !img) return;
+            img.src = item.url || "";
+            el.classList.remove("hidden");
+            if (window.lucide) lucide.createIcons();
+        };
+        window.closeCleanFullscreenViewer = () => {
+            document.getElementById("clean-fullscreen-viewer")?.classList.add("hidden");
+        };
+        window.stepCleanFullscreenViewer = (d) => {
+            if (!state.lightboxList.length) return;
+            let tries = 0;
+            let nextIdx = state.lightboxIdx;
+            do {
+                nextIdx = (nextIdx + d + state.lightboxList.length) % state.lightboxList.length;
+                tries++;
+            } while (state.lightboxList[nextIdx]?.type !== "photo" && tries < state.lightboxList.length);
+            state.lightboxIdx = nextIdx;
+            const img = document.getElementById("clean-fullscreen-img");
+            if (img && state.lightboxList[nextIdx]?.url) img.src = state.lightboxList[nextIdx].url;
             renderMediaModalCurrent();
         };
 
@@ -6977,7 +7092,7 @@
 
         // Three.js 3D Cinema Lens Background
         function initThreeBg() {
-            const isLite = window.innerWidth < 768 || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+            const isLite = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
             if (isLite) {
                 document.body.classList.add("lite-mobile-mode");
                 return;
